@@ -28,6 +28,17 @@
 .lx-card .lx-deck{font-size:.95rem;margin-bottom:6px}
 .lx-card .lx-kicker{margin-top:10px}
 
+/* Business sub-nav chips and the Technology subsection */
+.lx-subnav{display:flex;justify-content:center;gap:10px;margin:-8px 0 30px;flex-wrap:wrap}
+.lx-subnav a{font-family:"Playfair Display",Georgia,serif;font-size:1.05rem;font-weight:500;color:#111;text-decoration:none;border:1px solid #111;border-radius:999px;padding:6px 20px}
+.lx-subnav a:hover{background:#111;color:#fff}
+.lx-sub{margin-top:56px;scroll-margin-top:120px}
+.lx-sub-head{display:flex;align-items:center;gap:16px;margin:0 0 26px}
+.lx-sub-head::before,.lx-sub-head::after{content:"";flex:1;height:2px;background:#111}
+.lx-sub-head h2{font-family:"Playfair Display",Georgia,serif;font-size:2.2rem;font-weight:650;letter-spacing:-.02em;white-space:nowrap;color:#111}
+#business-news{scroll-margin-top:120px}
+html{scroll-behavior:smooth}
+
 /* "Also on" row on section pages */
 .lx-also{margin:40px 0 0}
 .lx-also-head{display:flex;align-items:center;gap:16px;margin:0 0 22px}
@@ -48,4 +59,6 @@
   .lx-row,.lx-also-row{grid-template-columns:1fr;gap:26px}
   .lx-row>.lx-card:last-child:nth-child(odd),.lx-also-row>.lx-card:last-child:nth-child(odd){grid-column:auto;width:auto}
   .lx-also-head h2{font-size:1.25rem}
+  .lx-sub-head h2{font-size:1.7rem}
+  .lx-sub{margin-top:44px}
 }
