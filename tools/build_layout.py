@@ -31,6 +31,7 @@ import update_seo as seo  # noqa: E402
 ROOT = seo.ROOT
 START, END = "<!-- layout:start -->", "<!-- layout:end -->"
 ASTART, AEND = "<!-- layout-also:start -->", "<!-- layout-also:end -->"
+NSTART, NEND = "<!-- layout-subnav:start -->", "<!-- layout-subnav:end -->"
 SSTART, SEND = "<!-- layout-sub:start -->", "<!-- layout-sub:end -->"
 
 # page file -> (heading label, file prefix)
@@ -149,6 +150,15 @@ def also_html(cards: list[Card]) -> str:
     )
 
 
+def subnav_html(page: str, page_label: str, anchor: str, label: str) -> str:
+    """Plain text sub-nav under the page title: the page itself, then each subsection."""
+    return (
+        '<nav class="lx-subnav" aria-label="' + html.escape(page_label) + ' sections">'
+        f'<a href="#{page}-news">{html.escape(page_label)}</a>'
+        f'<a href="#{anchor}">{html.escape(label)}</a></nav>'
+    )
+
+
 def sub_html(anchor: str, label: str, block: str) -> str:
     if not block:
         return ""
@@ -189,6 +199,7 @@ def main() -> None:
                 sub_cards = [c for c in cards if c.page == sub_prefix]
                 sub_body, sub_shown = render_block(sub_cards, "h3", f"More in {sub_label}")
                 new = replace_between(new, SSTART, SEND, sub_html(anchor, sub_label, sub_body), path.name)
+                new = replace_between(new, NSTART, NEND, subnav_html(page, label, anchor, sub_label), path.name)
                 print(f"  {sub_label} subsection: {len(sub_shown)} stories")
             if ASTART in new:
                 if sub:
