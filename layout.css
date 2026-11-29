@@ -96,6 +96,7 @@ html{scroll-behavior:smooth}
 
 .lx-picks{margin-top:44px}
 .lx-picks-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.lx-picks-row.lx-picks-3{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
 .lx-pick a,.lx-strip-row .lx-card a{display:flex;flex-direction:column;height:100%}
 .lx-pick .lx-kicker{margin-top:10px}
 .lx-pick h3{font-family:"Playfair Display",Georgia,serif;font-weight:650;color:#111;font-size:1.18rem;line-height:1.2;margin:5px 0 8px}
@@ -124,12 +125,14 @@ html{scroll-behavior:smooth}
   .lx-side{flex:none;padding:0 0 24px}
   .lx-side:last-child{padding:24px 0 0}
   .lx-picks-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lx-picks-row.lx-picks-3>.lx-pick:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 28px)/2)}
   .lx-strip-row{grid-template-columns:repeat(2,minmax(0,1fr))}
   .lx-strip-row>.lx-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 32px)/2)}
 }
 @media (max-width:700px){
   .lx-picks-row,.lx-strip-row{grid-template-columns:1fr;gap:26px}
-  .lx-strip-row>.lx-card:last-child:nth-child(odd){grid-column:auto;width:auto}
+  .lx-strip-row>.lx-card:last-child:nth-child(odd),
+  .lx-picks-row.lx-picks-3>.lx-pick:last-child:nth-child(odd){grid-column:auto;width:auto}
   .lx-sec-head{gap:10px;margin-bottom:16px}
   .lx-sec-head h2{font-size:1.25rem}
   .lx-more{font-size:.85rem}
