@@ -26,6 +26,7 @@ from __future__ import annotations
 import html
 import re
 import sys
+from itertools import permutations
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -61,16 +62,17 @@ ROW = 3
 HOME_SIDES = 2
 HOME_PICKS = 4
 HOME_STRIP = 3
-# Front-page section strips, in display order. Business includes tech- stories.
-# A strip is shown only when the section has at least HOME_STRIP stories.
+# Front-page section strips, in display order. Each story is assigned to
+# exactly one strip (opinion-kicker stories go to Opinion only; tech- stories
+# go to Business). A strip is shown only when it still has HOME_STRIP unused stories.
 HOME_SECTIONS = (
-    ("Politics", "/politics", lambda c: c.page == "politics"),
-    ("Opinion", "/opinion", lambda c: c.opinion),
-    ("U.S.", "/us", lambda c: c.page == "us"),
-    ("World", "/world", lambda c: c.page == "world"),
-    ("Business", "/business", lambda c: c.page in ("business", "tech")),
-    ("Sports", "/sports", lambda c: c.page == "sports"),
-    ("Life & Leisure", "/leisure", lambda c: c.page == "leisure"),
+    ("Politics", "/politics", "politics"),
+    ("Opinion", "/opinion", "opinion"),
+    ("U.S.", "/us", "us"),
+    ("World", "/world", "world"),
+    ("Business", "/business", "business"),
+    ("Sports", "/sports", "sports"),
+    ("Life & Leisure", "/leisure", "leisure"),
 )
 
 
@@ -155,17 +157,81 @@ def sec_head(name: str, more_href: str | None = None, more_label: str | None = N
     return f'<div class="{cls}"><h2>{html.escape(name, quote=False)}</h2><span class="lx-sec-rule"></span>{more}</div>'
 
 
+def home_bucket(c: Card) -> str:
+    """Primary home-page strip for a story. Opinion pieces are Opinion-only."""
+    if c.opinion:
+        return "opinion"
+    if c.page == "tech":
+        return "business"
+    return c.page
+
+
+def image_family(src: str) -> str:
+    """Group near-identical art so a strip can avoid placing two side by side."""
+    name = src.rsplit("/", 1)[-1].lower()
+    if name.startswith("nfl-") or name == "football-field.jpg":
+        return "nfl-art"
+    return name
+
+
+def choose_varied_row(candidates: list[Card], n: int) -> list[Card]:
+    """Pick n stories, preferring the newest, without adjacent similar images."""
+    if len(candidates) < n:
+        return []
+
+    def clashes(row: list[Card]) -> bool:
+        return any(image_family(row[i].src) == image_family(row[i + 1].src) for i in range(len(row) - 1))
+
+    def first_smooth(pool: list[Card]) -> list[Card] | None:
+        for perm in permutations(pool):
+            if not clashes(list(perm)):
+                return list(perm)
+        return None
+
+    newest = candidates[:n]
+    smooth = first_smooth(newest)
+    if smooth:
+        return smooth
+    # Swap in an older story from the same section to break a clash.
+    for extra in candidates[n:]:
+        for i in range(n):
+            trial = newest[:i] + [extra] + newest[i + 1 :]
+            smooth = first_smooth(trial)
+            if smooth:
+                return smooth
+    return newest
+
+
 def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
-    """Front page: lead + two sides, Editor's Picks, then section strips of three."""
+    """Front page: lead + two sides, section strips, then Editor's Picks from leftovers.
+
+    Each story URL appears once. Assignment order is the top band, then one
+    strip per section, then Editor's Picks from whatever remains. Visual order
+    stays lead, picks, strips.
+    """
     if not cards:
         return "", []
     lead = cards[0]
     sides = cards[1 : 1 + HOME_SIDES]
     if len(sides) < HOME_SIDES:
         sides = []
-    top_slugs = {lead.slug, *[c.slug for c in sides]}
-    picks = [c for c in cards if c.slug not in top_slugs][:HOME_PICKS]
-    if len(picks) < HOME_PICKS:
+    used = {lead.slug, *[c.slug for c in sides]}
+
+    strips: list[tuple[str, str, list[Card]]] = []
+    for name, href, bucket in HOME_SECTIONS:
+        unused = [c for c in cards if home_bucket(c) == bucket and c.slug not in used]
+        row = choose_varied_row(unused, HOME_STRIP)
+        if not row:
+            continue
+        strips.append((name, href, row))
+        used.update(c.slug for c in row)
+
+    leftover = [c for c in cards if c.slug not in used]
+    if len(leftover) >= HOME_PICKS:
+        picks = leftover[:HOME_PICKS]
+    elif len(leftover) >= 3:
+        picks = leftover[:3]
+    else:
         picks = []
 
     shown: list[Card] = [lead] + sides + picks
@@ -174,20 +240,12 @@ def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
         out.append(f'<div class="lx-sides">{"".join(side_html(c) for c in sides)}</div>')
     out.append("</section>")
     if picks:
+        row_cls = "lx-picks-row" + (" lx-picks-3" if len(picks) == 3 else "")
         out.append('<section class="lx-picks">')
         out.append(sec_head("Editor’s Picks", centered=True))
-        out.append(f'<div class="lx-picks-row">{"".join(pick_html(c) for c in picks)}</div>')
+        out.append(f'<div class="{row_cls}">{"".join(pick_html(c) for c in picks)}</div>')
         out.append("</section>")
-
-    for name, href, pred in HOME_SECTIONS:
-        members = [c for c in cards if pred(c)]
-        unused = [c for c in members if c.slug not in top_slugs]
-        if len(unused) >= HOME_STRIP:
-            row = unused[:HOME_STRIP]
-        elif len(members) >= HOME_STRIP:
-            row = members[:HOME_STRIP]
-        else:
-            continue
+    for name, href, row in strips:
         out.append('<section class="lx-strip">')
         out.append(sec_head(name, href, f"More {name} →"))
         out.append(f'<div class="lx-strip-row">{"".join(card_html(c) for c in row)}</div>')
