@@ -8,7 +8,7 @@ Usage (from the site root, before tools/update_seo.py):
 Layout: one lead story with a "Latest" rail beside it, then a row of three.
 Stories come from stories/*.html (newest first). The block between
 <!-- layout:start --> and <!-- layout:end --> in index.html, world.html, us.html,
-politics.html, business.html, tech.html, sports.html, leisure.html and
+politics.html, business.html (with its Technology subsection), sports.html, leisure.html and
 opinion.html is rewritten; nothing else on those pages is touched.
 
 Section membership
@@ -31,6 +31,7 @@ import update_seo as seo  # noqa: E402
 ROOT = seo.ROOT
 START, END = "<!-- layout:start -->", "<!-- layout:end -->"
 ASTART, AEND = "<!-- layout-also:start -->", "<!-- layout-also:end -->"
+SSTART, SEND = "<!-- layout-sub:start -->", "<!-- layout-sub:end -->"
 
 # page file -> (heading label, file prefix)
 SECTIONS = {
@@ -38,10 +39,12 @@ SECTIONS = {
     "us": ("U.S.", "us"),
     "politics": ("Politics", "politics"),
     "business": ("Business", "business"),
-    "tech": ("Technology", "tech"),
     "sports": ("Sports", "sports"),
     "leisure": ("Life & Leisure", "leisure"),
 }
+# Technology is a subsection of Business: tech- stories fill the block between
+# <!-- layout-sub:start --> and <!-- layout-sub:end --> on business.html (there is no tech page).
+SUBSECTIONS = {"business": ("technology", "Technology", "tech")}
 # story slug -> page it belongs to instead of its file prefix
 SECTION_OVERRIDE = {"us-heating-bill": "leisure"}
 # story slug -> extra pages it also appears on
@@ -146,6 +149,15 @@ def also_html(cards: list[Card]) -> str:
     )
 
 
+def sub_html(anchor: str, label: str, block: str) -> str:
+    if not block:
+        return ""
+    return (
+        f'<section class="lx-sub" id="{anchor}"><div class="lx-sub-head"><h2>{html.escape(label)}</h2></div>'
+        f"{block}</section>"
+    )
+
+
 def replace_between(doc: str, start: str, end: str, body: str, where: str) -> str:
     a, b = doc.find(start), doc.find(end)
     if a == -1 or b == -1 or b < a:
@@ -171,8 +183,17 @@ def main() -> None:
             label = SECTIONS[page][0] if page in SECTIONS else "Opinion"
             body, shown = render_block(members, "h3", f"More in {label}")
             new = replace_between(doc, START, END, body, path.name)
+            sub = SUBSECTIONS.get(page)
+            if sub:
+                anchor, sub_label, sub_prefix = sub
+                sub_cards = [c for c in cards if c.page == sub_prefix]
+                sub_body, sub_shown = render_block(sub_cards, "h3", f"More in {sub_label}")
+                new = replace_between(new, SSTART, SEND, sub_html(anchor, sub_label, sub_body), path.name)
+                print(f"  {sub_label} subsection: {len(sub_shown)} stories")
             if ASTART in new:
-                if len(shown) <= 1 + RAIL_MAX:  # no row of three of its own
+                if sub:
+                    also = ""
+                elif len(shown) <= 1 + RAIL_MAX:  # no row of three of its own
                     others = [c for c in cards if c not in members][:ROW]
                     also = also_html(others) if len(others) == ROW else ""
                 else:
