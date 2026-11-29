@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""Rebuild the story areas of the home page and the section pages.
+
+Usage (from the site root, before tools/update_seo.py):
+
+    python3 tools/build_layout.py
+
+Layout: one lead story with a "Latest" rail beside it, then a row of three.
+Stories come from stories/*.html (newest first). The block between
+<!-- layout:start --> and <!-- layout:end --> in index.html, world.html, us.html,
+politics.html, business.html, tech.html, sports.html, leisure.html and
+opinion.html is rewritten; nothing else on those pages is touched.
+
+Section membership
+  * a story belongs to the section named by its file prefix
+    (world-, us-, politics-, business-, tech-, sports-, leisure-);
+  * a story whose byline kicker is "Opinion" is also in Opinion;
+  * SECTION_OVERRIDE / EXTRA_SECTIONS below handle the few exceptions.
+Styles live in /layout.css.
+"""
+from __future__ import annotations
+
+import html
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import update_seo as seo  # noqa: E402
+
+ROOT = seo.ROOT
+START, END = "<!-- layout:start -->", "<!-- layout:end -->"
+ASTART, AEND = "<!-- layout-also:start -->", "<!-- layout-also:end -->"
+
+# page file -> (heading label, file prefix)
+SECTIONS = {
+    "world": ("World", "world"),
+    "us": ("U.S.", "us"),
+    "politics": ("Politics", "politics"),
+    "business": ("Business", "business"),
+    "tech": ("Technology", "tech"),
+    "sports": ("Sports", "sports"),
+    "leisure": ("Life & Leisure", "leisure"),
+}
+# story slug -> page it belongs to instead of its file prefix
+SECTION_OVERRIDE = {"us-heating-bill": "leisure"}
+# story slug -> extra pages it also appears on
+EXTRA_SECTIONS = {"tech-trump-veto": ["opinion"]}
+# story slug -> label shown above its headline
+LABEL_OVERRIDE = {"tech-trump-veto": "Opinion", "us-heating-bill": "Life & Leisure"}
+
+RAIL_MAX = 5
+ROW = 3
+
+
+class Card:
+    def __init__(self, story: seo.Story) -> None:
+        doc = seo.read_text(story.path)
+        self.story = story
+        self.slug = story.slug
+        self.title = html.escape(story.headline, quote=False)
+        m = re.search(r'<p class="deck">(.*?)</p>', doc, re.S)
+        self.deck = m.group(1).strip() if m else html.escape(story.description, quote=False)
+        m = re.search(r'<article\b[^>]*>.*?<img\s+([^>]*?)>', doc, re.S)
+        attrs = m.group(1) if m else ""
+        src = re.search(r'src="([^"]+)"', attrs)
+        alt = re.search(r'alt="([^"]*)"', attrs)
+        self.src = (src.group(1) if src else "og.jpg").removeprefix("../")
+        self.alt = alt.group(1) if alt else ""
+        self.label = LABEL_OVERRIDE.get(story.slug) or seo.section_label(story)
+        self.when = html.escape(re.sub(r"^(?:Opinion|Analysis)\s*·\s*", "", story.display_date), quote=False)
+        self.page = SECTION_OVERRIDE.get(story.slug, story.slug.split("-", 1)[0])
+        self.opinion = story.kicker == "Opinion" or "opinion" in EXTRA_SECTIONS.get(story.slug, [])
+
+    @property
+    def href(self) -> str:
+        return f"/stories/{self.slug}"
+
+    def img(self, eager: bool) -> str:
+        load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+        return f'<img src="{self.src}" alt="{self.alt}" width="1280" height="720" decoding="async" {load}>'
+
+    def meta(self) -> str:
+        return f'<span class="lx-when">{self.when}</span>'
+
+    def kicker(self) -> str:
+        return f'<span class="lx-kicker">{html.escape(self.label, quote=False)}</span>'
+
+
+def lead_html(c: Card, tag: str) -> str:
+    return (
+        f'<article class="lx-lead"><a href="{c.href}">{c.img(True)}{c.kicker()}'
+        f'<{tag} class="lx-lead-title">{c.title}</{tag}>'
+        f'<p class="lx-deck">{c.deck}</p>{c.meta()}</a></article>'
+    )
+
+
+def rail_html(cards: list[Card], title: str) -> str:
+    items = "".join(
+        f'<a class="lx-rail-item" href="{c.href}">{c.kicker()}<h4>{c.title}</h4>{c.meta()}</a>'
+        for c in cards
+    )
+    return f'<aside class="lx-rail" aria-label="{html.escape(title)}"><h3 class="lx-rail-title">{html.escape(title)}</h3>{items}</aside>'
+
+
+def card_html(c: Card, eager: bool = False) -> str:
+    return (
+        f'<article class="lx-card"><a href="{c.href}">{c.img(eager)}{c.kicker()}'
+        f'<h3>{c.title}</h3><p class="lx-deck lx-clamp">{c.deck}</p>{c.meta()}</a></article>'
+    )
+
+
+def split_counts(n: int) -> tuple[int, int]:
+    """Return (rail size, row size) for n stories after the lead, keeping the row at 0 or 3."""
+    if n <= RAIL_MAX:
+        return n, 0
+    for rail in (3, 4, 5):
+        if n - rail >= ROW and (n - rail) % ROW == 0:
+            return rail, ROW
+    return RAIL_MAX, ROW
+
+
+def render_block(cards: list[Card], lead_tag: str, rail_title: str) -> tuple[str, list[Card]]:
+    """Return the markup and the stories actually shown."""
+    cards = cards[: 1 + RAIL_MAX + ROW]
+    if not cards:
+        return "", []
+    lead, rest = cards[0], cards[1:]
+    rail_n, row_n = split_counts(len(rest))
+    rail, row = rest[:rail_n], rest[rail_n : rail_n + row_n]
+    shown = [lead] + rail + row
+    top_cls = "lx-top" + ("" if rail else " lx-solo")
+    out = f'<section class="{top_cls}">{lead_html(lead, lead_tag)}'
+    if rail:
+        out += rail_html(rail, rail_title)
+    out += "</section>"
+    if row:
+        out += '<section class="lx-row">' + "".join(card_html(c) for c in row) + "</section>"
+    return out, shown
+
+
+def also_html(cards: list[Card]) -> str:
+    return (
+        '<section class="lx-also"><div class="lx-also-head"><h2>Also on Prankster News</h2></div>'
+        '<div class="lx-also-row">' + "".join(card_html(c) for c in cards) + "</div></section>"
+    )
+
+
+def replace_between(doc: str, start: str, end: str, body: str, where: str) -> str:
+    a, b = doc.find(start), doc.find(end)
+    if a == -1 or b == -1 or b < a:
+        raise SystemExit(f"{where}: missing {start} / {end}")
+    return doc[: a + len(start)] + "\n" + body + "\n" + doc[b:]
+
+
+def main() -> None:
+    stories = [s for s in seo.load_stories() if not s.noindex]
+    cards = [Card(s) for s in stories]  # newest first
+    pages: dict[str, list[Card]] = {"index": cards}
+    for page, (_label, _prefix) in SECTIONS.items():
+        pages[page] = [c for c in cards if c.page == page]
+    pages["opinion"] = [c for c in cards if c.opinion]
+
+    for page, members in pages.items():
+        path = ROOT / f"{page}.html"
+        doc = seo.read_text(path)
+        if page == "index":
+            body, shown = render_block(members, "h2", "Latest")
+            new = replace_between(doc, START, END, body, path.name)
+        else:
+            label = SECTIONS[page][0] if page in SECTIONS else "Opinion"
+            body, shown = render_block(members, "h3", f"More in {label}")
+            new = replace_between(doc, START, END, body, path.name)
+            if ASTART in new:
+                if len(shown) <= 1 + RAIL_MAX:  # no row of three of its own
+                    others = [c for c in cards if c not in members][:ROW]
+                    also = also_html(others) if len(others) == ROW else ""
+                else:
+                    also = ""
+                new = replace_between(new, ASTART, AEND, also, path.name)
+        seo.write_text(path, new)
+        print(f"{path.name}: {len(shown)} stories")
+
+
+if __name__ == "__main__":
+    main()

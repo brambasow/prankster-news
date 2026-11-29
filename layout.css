@@ -1,0 +1,51 @@
+/* Prankster News story layout: lead story + Latest rail + row of three.
+   Generated markup comes from tools/build_layout.py. */
+.lx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lx-top,.lx-row,.lx-also{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.lx-top a,.lx-row a,.lx-also a{color:inherit;text-decoration:none}
+.lx-top img,.lx-row img,.lx-also img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:2px;background:#eee}
+.lx-top h2,.lx-top h3,.lx-top h4,.lx-row h3,.lx-also h3,.lx-also h2{font-family:"Playfair Display",Georgia,serif;font-weight:650;color:#111}
+.lx-kicker{display:block;color:#d7263d;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.lx-when{display:block;color:#777;font-size:.85rem}
+.lx-deck{color:#333;margin:0}
+.lx-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+
+/* lead + rail */
+.lx-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 40px;align-items:stretch;margin-bottom:0}
+.lx-lead .lx-kicker{margin-top:14px}
+.lx-lead-title{font-size:2.5rem;line-height:1.1;letter-spacing:-.02em;margin:6px 0 12px}
+.lx-lead .lx-deck{font-size:1.15rem;line-height:1.5;margin-bottom:12px}
+.lx-rail{border-left:1px solid #e3e3e3;padding-left:40px;display:flex;flex-direction:column}
+.lx-rail-title{font-size:1.2rem;border-bottom:2px solid #111;padding-bottom:8px;margin:0}
+.lx-rail-item{flex:1;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid #e3e3e3;padding:10px 0}
+.lx-rail-item:last-child{border-bottom:none}
+.lx-rail-item h4{font-size:1.2rem;line-height:1.22;margin:4px 0 5px}
+.lx-top.lx-solo{grid-template-columns:minmax(0,1fr);max-width:820px;margin-left:auto;margin-right:auto}
+
+/* row of three */
+.lx-row,.lx-also-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:40px;padding-top:30px;border-top:2px solid #111}
+.lx-card h3{font-size:1.35rem;line-height:1.18;margin:8px 0 6px}
+.lx-card .lx-deck{font-size:.95rem;margin-bottom:6px}
+.lx-card .lx-kicker{margin-top:10px}
+
+/* "Also on" row on section pages */
+.lx-also{margin:40px 0 0}
+.lx-also-head{display:flex;align-items:center;gap:16px;margin:0 0 22px}
+.lx-also-head::before,.lx-also-head::after{content:"";flex:1;height:2px;background:#111}
+.lx-also-head h2{font-size:1.5rem;letter-spacing:-.01em;white-space:nowrap}
+.lx-also-row{margin-top:0;padding-top:0;border-top:none}
+
+@media (max-width:1000px){
+  .lx-top{grid-template-columns:1fr}
+  .lx-rail{border-left:none;padding-left:0;margin-top:28px}
+  .lx-rail-item{flex:none}
+  .lx-row,.lx-also-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lx-row>.lx-card:last-child:nth-child(odd),.lx-also-row>.lx-card:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - 32px)/2)}
+}
+@media (max-width:700px){
+  .lx-lead-title{font-size:1.85rem}
+  .lx-lead .lx-deck{font-size:1.02rem}
+  .lx-row,.lx-also-row{grid-template-columns:1fr;gap:26px}
+  .lx-row>.lx-card:last-child:nth-child(odd),.lx-also-row>.lx-card:last-child:nth-child(odd){grid-column:auto;width:auto}
+  .lx-also-head h2{font-size:1.25rem}
+}
