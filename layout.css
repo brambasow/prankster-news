@@ -29,9 +29,9 @@
 .lx-card .lx-kicker{margin-top:10px}
 
 /* Business sub-nav chips and the Technology subsection */
-.lx-subnav{display:flex;justify-content:center;gap:10px;margin:-8px 0 30px;flex-wrap:wrap}
-.lx-subnav a{font-family:"Playfair Display",Georgia,serif;font-size:1.05rem;font-weight:500;color:#111;text-decoration:none;border:1px solid #111;border-radius:999px;padding:6px 20px}
-.lx-subnav a:hover{background:#111;color:#fff}
+.lx-subnav{display:flex;justify-content:center;align-items:center;gap:44px;margin:-6px 0 32px;flex-wrap:wrap}
+.lx-subnav a{font-family:"Playfair Display",Georgia,serif;font-size:1.15rem;font-weight:500;color:#111;text-decoration:none;border:0;background:none;padding:4px 2px 6px;border-bottom:1px solid #ccc;transition:border-color .15s}
+.lx-subnav a:hover,.lx-subnav a:focus-visible{border-bottom-color:#111}
 .lx-sub{margin-top:56px;scroll-margin-top:120px}
 .lx-sub-head{display:flex;align-items:center;gap:16px;margin:0 0 26px}
 .lx-sub-head::before,.lx-sub-head::after{content:"";flex:1;height:2px;background:#111}
@@ -61,4 +61,21 @@ html{scroll-behavior:smooth}
   .lx-also-head h2{font-size:1.25rem}
   .lx-sub-head h2{font-size:1.7rem}
   .lx-sub{margin-top:44px}
+}
+
+/* Top nav: Business dropdown (Technology). Markup is in every page's header nav; script is /nav-dropdown.js. */
+.site-header nav .nav-dd{position:relative;display:flex;align-items:center}
+.nav-dd-toggle{background:none;border:0;margin:0 0 0 2px;padding:6px 6px;cursor:pointer;color:#111;display:inline-flex;align-items:center;line-height:1}
+.nav-dd-toggle svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+.nav-dd.open .nav-dd-toggle svg{transform:rotate(180deg)}
+.nav-dd-toggle:focus-visible,.site-header nav .nav-dd-menu a:focus-visible{outline:2px solid #C8102E;outline-offset:2px}
+.nav-dd-menu{display:none;position:absolute;top:100%;left:50%;transform:translateX(calc(-50% + var(--dd-shift,0px)));min-width:160px;background:#fff;border:1px solid #e3e3e3;border-radius:4px;box-shadow:0 8px 22px rgba(0,0,0,.14);padding:6px 0;z-index:200}
+.nav-dd.open .nav-dd-menu{display:block}
+.site-header nav .nav-dd-menu a{display:block;text-align:center;padding:10px 20px;font-size:1.05rem;color:#111;box-shadow:none;font-weight:500;white-space:nowrap}
+.site-header nav .nav-dd-menu a:hover{background:#f5f5f5}
+@media (max-width:700px){
+  .nav-dd-toggle{padding:9px 8px}
+  /* nine items in an even 3 x 3 grid so the menu stays balanced */
+  .site-header nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-items:center;gap:0 8px;padding:2px 12px}
+  .site-header nav>a,.site-header nav>.nav-dd{justify-self:center}
 }
