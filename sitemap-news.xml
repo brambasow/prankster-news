@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://pranksternews.com/stories/politics-trump-prediction-markets</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Prankster News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-11-28T19:15:00-05:00</news:publication_date>
+      <news:title>The Trump Family Bet on Prediction Markets. Then Washington Changed the Odds.</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://pranksternews.com/stories/sports-nfl-thanksgiving-week12</loc>
     <news:news>
       <news:publication>

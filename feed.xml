@@ -5,8 +5,17 @@
     <link>https://pranksternews.com/</link>
     <description>Prankster News delivers current breaking news across world, politics, business, technology, sports, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 27 Nov 2026 00:15:00 -0500</lastBuildDate>
+    <lastBuildDate>Sat, 28 Nov 2026 19:15:00 -0500</lastBuildDate>
     <atom:link href="https://pranksternews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The Trump Family Bet on Prediction Markets. Then Washington Changed the Odds.</title>
+      <link>https://pranksternews.com/stories/politics-trump-prediction-markets</link>
+      <guid isPermaLink="true">https://pranksternews.com/stories/politics-trump-prediction-markets</guid>
+      <pubDate>Sat, 28 Nov 2026 19:15:00 -0500</pubDate>
+      <description>Donald Trump Jr. took a Kalshi stake a week before the inauguration, and his firm has since put about $300 million into Polymarket, while his father's administration cleared the industry's path. It may be legal. It is not right.</description>
+      <enclosure url="https://pranksternews.com/prediction-markets-illustration.jpg" length="119978" type="image/jpeg"/>
+      <media:content url="https://pranksternews.com/prediction-markets-illustration.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>NFL Week 12 Matchups</title>
       <link>https://pranksternews.com/stories/sports-nfl-thanksgiving-week12</link>
@@ -267,15 +276,6 @@
       <description>Houston police will no longer call ICE on a routine stop that ends in a citation.</description>
       <enclosure url="https://pranksternews.com/houston-federal-office-illustration.jpg" length="165122" type="image/jpeg"/>
       <media:content url="https://pranksternews.com/houston-federal-office-illustration.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Trump Names Stephen Miller White House Chief of Staff, Replacing Susie Wiles After Midterm Losses</title>
-      <link>https://pranksternews.com/stories/politics-stephen-miller</link>
-      <guid isPermaLink="true">https://pranksternews.com/stories/politics-stephen-miller</guid>
-      <pubDate>Fri, 06 Nov 2026 00:00:00 -0500</pubDate>
-      <description>Trump named Stephen Miller chief of staff, replacing Susie Wiles, and said the midterms were not the reason.</description>
-      <enclosure url="https://pranksternews.com/stephen-miller.webp" length="40814" type="image/webp"/>
-      <media:content url="https://pranksternews.com/stephen-miller.webp" medium="image" type="image/webp"/>
     </item>
   </channel>
 </rss>
