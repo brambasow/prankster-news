@@ -5,7 +5,10 @@ Usage (from the site root, before tools/update_seo.py):
 
     python3 tools/build_layout.py
 
-Layout: one lead story with a "Latest" rail beside it, then a row of three.
+The home page (index.html) uses a front-page layout: a lead story with two
+stacked stories beside it, an Editor's Picks row of four, then a strip of
+three stories for each section with a "More" link. Section pages use a lead
+story with a "Latest" / "More in ..." rail and a row of three.
 Stories come from stories/*.html (newest first). The block between
 <!-- layout:start --> and <!-- layout:end --> in index.html, world.html, us.html,
 politics.html, business.html (with its Technology subsection), sports.html, leisure.html and
@@ -55,6 +58,20 @@ LABEL_OVERRIDE = {"tech-trump-veto": "Opinion", "us-heating-bill": "Life & Leisu
 
 RAIL_MAX = 5
 ROW = 3
+HOME_SIDES = 2
+HOME_PICKS = 4
+HOME_STRIP = 3
+# Front-page section strips, in display order. Business includes tech- stories.
+# A strip is shown only when the section has at least HOME_STRIP stories.
+HOME_SECTIONS = (
+    ("Politics", "/politics", lambda c: c.page == "politics"),
+    ("Opinion", "/opinion", lambda c: c.opinion),
+    ("U.S.", "/us", lambda c: c.page == "us"),
+    ("World", "/world", lambda c: c.page == "world"),
+    ("Business", "/business", lambda c: c.page in ("business", "tech")),
+    ("Sports", "/sports", lambda c: c.page == "sports"),
+    ("Life & Leisure", "/leisure", lambda c: c.page == "leisure"),
+)
 
 
 class Card:
@@ -112,6 +129,71 @@ def card_html(c: Card, eager: bool = False) -> str:
         f'<article class="lx-card"><a href="{c.href}">{c.img(eager)}{c.kicker()}'
         f'<h3>{c.title}</h3><p class="lx-deck lx-clamp">{c.deck}</p>{c.meta()}</a></article>'
     )
+
+
+def side_html(c: Card) -> str:
+    return (
+        f'<article class="lx-side"><a href="{c.href}">{c.img(False)}{c.kicker()}'
+        f'<h3>{c.title}</h3>{c.meta()}</a></article>'
+    )
+
+
+def pick_html(c: Card) -> str:
+    return (
+        f'<article class="lx-pick"><a href="{c.href}">{c.img(False)}{c.kicker()}'
+        f'<h3>{c.title}</h3>{c.meta()}</a></article>'
+    )
+
+
+def sec_head(name: str, more_href: str | None = None, more_label: str | None = None, centered: bool = False) -> str:
+    cls = "lx-sec-head lx-centered" if centered else "lx-sec-head"
+    more = (
+        f'<a class="lx-more" href="{html.escape(more_href, quote=True)}">{html.escape(more_label, quote=False)}</a>'
+        if more_href and more_label
+        else ""
+    )
+    return f'<div class="{cls}"><h2>{html.escape(name, quote=False)}</h2><span class="lx-sec-rule"></span>{more}</div>'
+
+
+def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
+    """Front page: lead + two sides, Editor's Picks, then section strips of three."""
+    if not cards:
+        return "", []
+    lead = cards[0]
+    sides = cards[1 : 1 + HOME_SIDES]
+    if len(sides) < HOME_SIDES:
+        sides = []
+    top_slugs = {lead.slug, *[c.slug for c in sides]}
+    picks = [c for c in cards if c.slug not in top_slugs][:HOME_PICKS]
+    if len(picks) < HOME_PICKS:
+        picks = []
+
+    shown: list[Card] = [lead] + sides + picks
+    out = ['<section class="lx-front">', lead_html(lead, "h2")]
+    if sides:
+        out.append(f'<div class="lx-sides">{"".join(side_html(c) for c in sides)}</div>')
+    out.append("</section>")
+    if picks:
+        out.append('<section class="lx-picks">')
+        out.append(sec_head("Editor’s Picks", centered=True))
+        out.append(f'<div class="lx-picks-row">{"".join(pick_html(c) for c in picks)}</div>')
+        out.append("</section>")
+
+    for name, href, pred in HOME_SECTIONS:
+        members = [c for c in cards if pred(c)]
+        unused = [c for c in members if c.slug not in top_slugs]
+        if len(unused) >= HOME_STRIP:
+            row = unused[:HOME_STRIP]
+        elif len(members) >= HOME_STRIP:
+            row = members[:HOME_STRIP]
+        else:
+            continue
+        out.append('<section class="lx-strip">')
+        out.append(sec_head(name, href, f"More {name} →"))
+        out.append(f'<div class="lx-strip-row">{"".join(card_html(c) for c in row)}</div>')
+        out.append("</section>")
+        shown.extend(row)
+    return "".join(out), shown
 
 
 def split_counts(n: int) -> tuple[int, int]:
@@ -187,7 +269,7 @@ def main() -> None:
         path = ROOT / f"{page}.html"
         doc = seo.read_text(path)
         if page == "index":
-            body, shown = render_block(members, "h2", "Latest")
+            body, shown = render_home(members)
             new = replace_between(doc, START, END, body, path.name)
         else:
             label = SECTIONS[page][0] if page in SECTIONS else "Opinion"
