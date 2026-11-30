@@ -91,6 +91,7 @@ PUBLIC_PAGES = [
     ("us.html", "daily", "0.9", "section"),
     ("politics.html", "weekly", "0.8", "section"),
     ("business.html", "weekly", "0.8", "section"),
+    ("tech.html", "weekly", "0.8", "section"),
     ("sports.html", "weekly", "0.8", "section"),
     ("leisure.html", "weekly", "0.8", "section"),
     ("opinion.html", "weekly", "0.8", "section"),
@@ -108,7 +109,7 @@ STATIC_LASTMOD = {
     "privacy.html": "2026-11-26",
     "terms.html": "2026-11-26",
 }
-# tech.html was removed (Technology is a subsection of /business); _redirects sends /tech and /tech.html to /business#technology.
+# Technology is a standalone section page at tech.html (/tech).
 # science.html and weather.html were removed; _redirects sends both to /opinion.
 # crossword.html, dog-of-the-month.html and image-choices.html were removed;
 # _redirects sends them to /games?game=crossword, /leisure and /.

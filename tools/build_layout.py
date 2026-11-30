@@ -11,8 +11,9 @@ three stories for each section with a "More" link. Section pages use a lead
 story with a "Latest" / "More in ..." rail and a row of three.
 Stories come from stories/*.html (newest first). The block between
 <!-- layout:start --> and <!-- layout:end --> in index.html, world.html, us.html,
-politics.html, business.html (with its Technology subsection), sports.html, leisure.html and
-opinion.html is rewritten; nothing else on those pages is touched.
+politics.html, business.html, tech.html, sports.html, leisure.html and
+opinion.html is rewritten. Visible section titles are replaced with a visually
+hidden h1 so they stay off the page on rebuilds. Nothing else on those pages is touched.
 
 Section membership
   * a story belongs to the section named by its file prefix
@@ -44,12 +45,11 @@ SECTIONS = {
     "us": ("U.S.", "us"),
     "politics": ("Politics", "politics"),
     "business": ("Business", "business"),
+    "tech": ("Technology", "tech"),
     "sports": ("Sports", "sports"),
     "leisure": ("Life & Leisure", "leisure"),
 }
-# Technology is a subsection of Business: tech- stories fill the block between
-# <!-- layout-sub:start --> and <!-- layout-sub:end --> on business.html (there is no tech page).
-SUBSECTIONS = {"business": ("technology", "Technology", "tech")}
+# Technology is its own section page (tech.html), built from tech- stories.
 # story slug -> page it belongs to instead of its file prefix
 SECTION_OVERRIDE = {"us-heating-bill": "leisure"}
 # story slug -> extra pages it also appears on
@@ -308,6 +308,34 @@ def sub_html(anchor: str, label: str, block: str) -> str:
     )
 
 
+
+def hide_section_title(doc: str, label: str) -> str:
+    """Replace the visible section heading with a visually hidden h1."""
+    def repl(m: re.Match[str]) -> str:
+        attrs = m.group(1)
+        attrs = re.sub(r'\s+id="[^"]*"', "", attrs)
+        if "lx-sr" not in attrs:
+            attrs = re.sub(r'class="([^"]*)"', r'class="\1 lx-sr"', attrs, count=1)
+        return f"<h1{attrs}>{html.escape(label, quote=False)}</h1>"
+
+    new, n = re.subn(
+        r'<h[12](\s+[^>]*\bclass="[^"]*\bsection-title\b[^"]*"[^>]*)>[^<]*</h[12]>',
+        repl,
+        doc,
+        count=1,
+        flags=re.I,
+    )
+    if n:
+        return new
+    return re.sub(
+        r"(<main\b[^>]*>)",
+        r"\1\n      <h1 class=\"section-title lx-sr\">" + html.escape(label, quote=False) + r"</h1>",
+        doc,
+        count=1,
+        flags=re.I,
+    )
+
+
 def replace_between(doc: str, start: str, end: str, body: str, where: str) -> str:
     a, b = doc.find(start), doc.find(end)
     if a == -1 or b == -1 or b < a:
@@ -333,18 +361,9 @@ def main() -> None:
             label = SECTIONS[page][0] if page in SECTIONS else "Opinion"
             body, shown = render_block(members, "h3", f"More in {label}")
             new = replace_between(doc, START, END, body, path.name)
-            sub = SUBSECTIONS.get(page)
-            if sub:
-                anchor, sub_label, sub_prefix = sub
-                sub_cards = [c for c in cards if c.page == sub_prefix]
-                sub_body, sub_shown = render_block(sub_cards, "h3", f"More in {sub_label}")
-                new = replace_between(new, SSTART, SEND, sub_html(anchor, sub_label, sub_body), path.name)
-                new = replace_between(new, NSTART, NEND, subnav_html(page, label, anchor, sub_label), path.name)
-                print(f"  {sub_label} subsection: {len(sub_shown)} stories")
+            new = hide_section_title(new, label)
             if ASTART in new:
-                if sub:
-                    also = ""
-                elif len(shown) <= 1 + RAIL_MAX:  # no row of three of its own
+                if len(shown) <= 1 + RAIL_MAX:  # no row of three of its own
                     others = [c for c in cards if c not in members][:ROW]
                     also = also_html(others) if len(others) == ROW else ""
                 else:
