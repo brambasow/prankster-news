@@ -45,7 +45,8 @@ FEED_PATH = f"{SITE}/feed.xml"
 TWITTER_SITE = "@PranksterNewsHQ"
 SITE_NAME = "Prankster News"
 AUTHOR_DEFAULT = "Bram Basow"
-AUTHOR_PAGE = f"{SITE}/about#editor"
+AUTHOR_PATH = "/author/bram-basow"
+AUTHOR_PAGE = f"{SITE}{AUTHOR_PATH}"
 SAME_AS = [
     "https://bsky.app/profile/pranksternews.bsky.social",
     "https://www.linkedin.com/company/prankster-news",
@@ -93,27 +94,31 @@ PUBLIC_PAGES = [
     ("business.html", "weekly", "0.8", "section"),
     ("tech.html", "weekly", "0.8", "section"),
     ("sports.html", "weekly", "0.8", "section"),
-    ("leisure.html", "weekly", "0.8", "section"),
     ("opinion.html", "weekly", "0.8", "section"),
     ("archive.html", "daily", "0.8", "section"),
+    ("nfl-2026-weekly-previews.html", "weekly", "0.6", "section"),
+    ("author/bram-basow.html", "weekly", "0.5", "section"),
     ("games.html", "weekly", "0.8", "static"),
     ("about.html", "yearly", "0.4", "static"),
     ("contact.html", "yearly", "0.4", "static"),
     ("privacy.html", "yearly", "0.4", "static"),
     ("terms.html", "yearly", "0.4", "static"),
 ]
+# Update the date here whenever the page itself changes.
 STATIC_LASTMOD = {
-    "games.html": "2026-11-26",
-    "about.html": "2026-11-27",
-    "contact.html": "2026-10-23",
-    "privacy.html": "2026-11-26",
-    "terms.html": "2026-11-26",
+    "games.html": "2026-12-01",
+    "about.html": "2026-12-01",
+    "contact.html": "2026-12-01",
+    "privacy.html": "2026-12-01",
+    "terms.html": "2026-12-01",
 }
 # Technology is a standalone section page at tech.html (/tech).
 # science.html and weather.html were removed; _redirects sends both to /opinion.
 # crossword.html, dog-of-the-month.html and image-choices.html were removed;
 # _redirects sends them to /games?game=crossword, /leisure and /.
-# author.html was removed; _redirects sends /author and /author.html to /about#editor.
+# author.html was removed; _redirects sends /author and /author.html to the
+# author page at author/bram-basow.html (/author/bram-basow).
+# leisure.html was folded into us.html; _redirects sends /leisure to /us.
 # 404.html is the not-found page (noindex, no canonical) and must not be listed.
 SITEMAP_SKIP = {"404.html"}
 # Homepage category labels, keyed by the story filename prefix.
@@ -124,7 +129,7 @@ SECTION_LABELS = {
     "business": "Business",
     "tech": "Technology",
     "sports": "Sports",
-    "leisure": "Life & Leisure",
+    "leisure": "U.S.",  # Life & Leisure was folded into U.S.
 }
 NOT_FOUND_LATEST = 4
 NOT_FOUND_START = "<!-- latest-stories:start -->"
@@ -436,6 +441,13 @@ class Story:
         if not stamp:
             raise SystemExit(f"{self.relpath} byline has no publication date: {byline_text!r}")
         self.published, self.iso = parse_stamp(stamp)
+        # "Updated <stamp>" in the byline sets dateModified and the sitemap lastmod.
+        self.modified, self.modified_iso = self.published, self.iso
+        updated = re.search(r"Updated\s+(.*)", byline_text, re.S)
+        if updated:
+            ustamp = STAMP_RE.search(updated.group(1))
+            if ustamp:
+                self.modified, self.modified_iso = parse_stamp(ustamp)
         self.display_date = re.sub(
             r"\s*·\s*\d+\s+min read\b.*",
             "",
@@ -491,7 +503,7 @@ def section_lastmod(document: str, by_slug: dict[str, Story]) -> str | None:
     slugs = story_slugs(main.group(1)) if main else []
     if not slugs:
         slugs = story_slugs(document)
-    dates = [by_slug[slug].published for slug in slugs if slug in by_slug]
+    dates = [by_slug[slug].modified for slug in slugs if slug in by_slug]
     if not dates:
         return None
     return max(dates).strftime("%Y-%m-%d")
@@ -605,7 +617,7 @@ def json_ld(story: Story) -> str:
         "description": story.description,
         "image": story.image,
         "datePublished": story.iso,
-        "dateModified": story.iso,
+        "dateModified": story.modified_iso,
         "author": {"@type": "Person", "name": story.author, "url": AUTHOR_PAGE},
         "publisher": {
             "@type": "Organization",
@@ -876,7 +888,7 @@ def write_sitemap(stories: list[Story], pages: dict[str, str]) -> None:
         chunks.append(render_url(clean_url(relpath), lastmod, changefreq, priority))
     for story in stories:
         chunks.append(
-            render_url(story.url, story.published.strftime("%Y-%m-%d"), "monthly", "0.6")
+            render_url(story.url, story.modified.strftime("%Y-%m-%d"), "monthly", "0.6")
         )
     chunks.append("</urlset>\n")
     write_text(ROOT / "sitemap.xml", "\n".join(chunks))
@@ -932,7 +944,7 @@ def write_feed(stories: list[Story]) -> None:
         "  <channel>",
         f"    <title>{xml_text(SITE_NAME)}</title>",
         f"    <link>{SITE}/</link>",
-        "    <description>Prankster News delivers current breaking news across world, politics, business, technology, sports, and opinion.</description>",
+        f"    <description>{xml_text(SITE_NAME)} covers world, U.S., politics, business, technology, sports and opinion.</description>",
         "    <language>en</language>",
         f"    <lastBuildDate>{xml_text(build)}</lastBuildDate>",
         f'    <atom:link href="{FEED_PATH}" rel="self" type="application/rss+xml"/>',
@@ -968,7 +980,11 @@ def write_feed(stories: list[Story]) -> None:
 def update_documents(stories: list[Story]) -> dict[str, str]:
     by_path = {story.relpath: story for story in stories}
     pages: dict[str, str] = {}
-    html_paths = sorted(ROOT.glob("*.html")) + sorted((ROOT / "stories").glob("*.html"))
+    html_paths = (
+        sorted(ROOT.glob("*.html"))
+        + sorted((ROOT / "author").glob("*.html"))
+        + sorted((ROOT / "stories").glob("*.html"))
+    )
     for path in html_paths:
         relpath = path.relative_to(ROOT).as_posix()
         # Do not rewrite the not-found <head>. A canonical URL would undo
@@ -986,9 +1002,70 @@ def update_documents(stories: list[Story]) -> dict[str, str]:
         document = head + tail
         if relpath == "archive.html":
             document = ensure_archive_listing(document, [s for s in stories if not s.noindex])
+        if relpath.startswith("author/"):
+            document = update_author_listing(document, [s for s in stories if not s.noindex])
         write_text(path, document)
         pages[relpath] = document
     return pages
+
+
+AUTHOR_START = "<!-- author-stories:start -->"
+AUTHOR_END = "<!-- author-stories:end -->"
+
+
+def update_author_listing(document: str, stories: list[Story]) -> str:
+    """Rewrite the author page's story list: every indexable story, newest first."""
+    start_at = document.find(AUTHOR_START)
+    end_at = document.find(AUTHOR_END)
+    if start_at == -1 or end_at == -1 or end_at < start_at:
+        raise SystemExit("author page is missing author-stories markers")
+    items = []
+    for story in stories:
+        if story.author != AUTHOR_DEFAULT:
+            continue
+        items.append(
+            "        <li>\n"
+            f'          <a href="/stories/{story.slug}">{html.escape(story.headline, quote=False)}</a>\n'
+            f'          <div class="meta"><span class="category">{html.escape(section_label(story), quote=False)}</span>'
+            f" · {html.escape(story.display_date, quote=False)}</div>\n"
+            "        </li>"
+        )
+    block = "\n" + "\n".join(items) + "\n        "
+    document = document[: start_at + len(AUTHOR_START)] + block + document[end_at:]
+    return re.sub(
+        r'(<span class="author-count">)\d+(</span>)',
+        lambda m: f"{m.group(1)}{len(items)}{m.group(2)}",
+        document,
+    )
+
+
+REDIRECT_START = "# clean-urls:start (written by tools/update_seo.py)"
+REDIRECT_END = "# clean-urls:end"
+
+
+def write_clean_url_redirects() -> None:
+    """Send every /page.html address to its clean URL with a permanent 301."""
+    path = ROOT / "_redirects"
+    document = read_text(path)
+    rules = ["/index.html / 301"]
+    html_paths = (
+        sorted(ROOT.glob("*.html"))
+        + sorted((ROOT / "author").glob("*.html"))
+        + sorted((ROOT / "stories").glob("*.html"))
+    )
+    for html_path in html_paths:
+        relpath = html_path.relative_to(ROOT).as_posix()
+        if relpath in ("index.html", "404.html"):
+            continue
+        clean = "/" + relpath[: -len(".html")]
+        rules.append(f"/{relpath} {clean} 301")
+    block = REDIRECT_START + "\n" + "\n".join(rules) + "\n" + REDIRECT_END
+    start_at = document.find(REDIRECT_START)
+    end_at = document.find(REDIRECT_END)
+    if start_at == -1 or end_at == -1:
+        raise SystemExit("_redirects is missing clean-urls markers")
+    document = document[:start_at] + block + document[end_at + len(REDIRECT_END) :]
+    write_text(path, document)
 
 
 def section_label(story: Story) -> str:
@@ -1036,6 +1113,7 @@ def main() -> None:
     stories = [story for story in all_stories if not story.noindex]
     hidden = [story.slug for story in all_stories if story.noindex]
     update_not_found_page(stories)
+    write_clean_url_redirects()
     # Section lastmod must see the archive listing after the missing story is added.
     pages["archive.html"] = read_text(ROOT / "archive.html")
     write_sitemap(stories, pages)
