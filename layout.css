@@ -194,4 +194,6 @@ html{scroll-behavior:smooth}
   /* Match the content column (20px) and the compact masthead rule above. */
   .masthead-inner{padding-left:20px;padding-right:20px}
 }
-
+.lx-hub{text-align:center;margin:40px 0 0;padding-top:24px;border-top:2px solid #111}
+.lx-hub a{font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;font-weight:650;color:#111;text-decoration:none;border-bottom:1px solid #ccc;padding-bottom:4px}
+.lx-hub a:hover,.lx-hub a:focus-visible{border-bottom-color:#111}
