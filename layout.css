@@ -198,12 +198,24 @@ html{scroll-behavior:smooth}
 .lx-hub a{font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;font-weight:650;color:#111;text-decoration:none;border-bottom:1px solid #ccc;padding-bottom:4px}
 .lx-hub a:hover,.lx-hub a:focus-visible{border-bottom-color:#111}
 
-/* Point North News masthead logo (dark lockup on the #111 bar).
-   Image is a tight, transparent SVG; text is outlined so it renders the same everywhere. */
-.masthead .logo{display:block;line-height:0}
-.masthead .logo-img{display:block;height:84px;width:auto}
+/* Point North News masthead logo: one-line lockup (mark + POINT NORTH NEWS)
+   on the #111 bar. Tight transparent SVG; text is outlined. */
+.masthead .logo{display:block;line-height:0;max-width:100%}
+.masthead .logo-img{
+  display:block;
+  height:60px;
+  width:auto;
+  max-width:100%;
+  aspect-ratio:349/64;
+  object-fit:contain;
+  object-position:left center;
+}
 .masthead-inner{align-items:center;padding-top:8px;padding-bottom:8px}
 @media (max-width:700px){
-  .site-header .masthead-inner{justify-content:center;padding:8px 20px}
-  .masthead .logo-img{height:54px}
+  .site-header .masthead-inner{justify-content:center;padding:8px 16px}
+  .masthead .logo-img{height:48px;object-position:center}
+}
+@media (max-width:380px){
+  .site-header .masthead-inner{padding:8px 12px}
+  .masthead .logo-img{height:auto;max-height:48px;width:auto;max-width:100%}
 }
