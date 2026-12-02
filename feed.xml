@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>Prankster News</title>
+    <title>Point North News</title>
     <link>https://pranksternews.com/</link>
-    <description>Prankster News covers world, U.S., politics, business, technology, sports and opinion.</description>
+    <description>Point North News covers world, U.S., politics, business, technology, sports and opinion.</description>
     <language>en</language>
     <lastBuildDate>Tue, 01 Dec 2026 19:05:00 -0500</lastBuildDate>
     <atom:link href="https://pranksternews.com/feed.xml" rel="self" type="application/rss+xml"/>
@@ -238,7 +238,7 @@
       <guid isPermaLink="true">https://pranksternews.com/stories/world-gaza</guid>
       <pubDate>Tue, 10 Nov 2026 21:33:00 -0500</pubDate>
       <description>The Gaza Health Ministry reports roughly 74,645 Palestinians killed as of mid-November 2026.</description>
-      <enclosure url="https://pranksternews.com/gaza-map-og.jpg" length="49417" type="image/jpeg"/>
+      <enclosure url="https://pranksternews.com/gaza-map-og.jpg" length="35409" type="image/jpeg"/>
       <media:content url="https://pranksternews.com/gaza-map-og.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>

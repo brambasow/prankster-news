@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draw the Gaza and Ukraine reference maps used on pranksternews.com.
+"""Draw the Gaza and Ukraine reference maps used on the Point North News site.
 
 Data: Natural Earth 1:10m (public domain, naturalearthdata.com):
   ne_10m_admin_0_countries, ne_10m_admin_1_states_provinces, ne_10m_ocean.
@@ -90,7 +90,7 @@ def city(ax, x, y, s, dx=0.0, dy=0.0, ha="left", size=10.5, dot=4.5):
 
 def save_svg(fig, path, w, h, title):
     import re
-    fig.savefig(path, format="svg", facecolor=SEA, metadata={"Date": None, "Creator": "Prankster News tools/make_maps.py"})
+    fig.savefig(path, format="svg", facecolor=SEA, metadata={"Date": None, "Creator": "Point North News tools/make_maps.py"})
     t = open(path, encoding="utf-8").read()
     def fix_tag(m):
         tag = re.sub(r'\swidth="[^"]+"', f' width="{w}"', m.group(0), count=1)
@@ -162,7 +162,7 @@ def gaza():
     ins.text(36.9, 30.2, "Saudi\nArabia", fontsize=7, color="#555", ha="center")
     ins.text(29.5, 35.0, "Mediterranean Sea", fontsize=7, color="#4a6f8a", ha="center", style="italic")
     fig.text(0.735 + 0.12, 0.075 + 0.30 + 0.008, "Location of the Gaza Strip", fontsize=8.5, ha="center", color="#444")
-    credit(fig, "Map: Prankster News. Data: Natural Earth (public domain). Boundaries are generalized, for orientation only.")
+    credit(fig, "Map: Point North News. Data: Natural Earth (public domain). Boundaries are generalized, for orientation only.")
     save_svg(fig, f"{OUT}/gaza-map.svg", W, H, "Map of the Gaza Strip and surrounding area with major cities")
     plt.close(fig)
 
@@ -235,7 +235,7 @@ def ukraine():
     for x in (x0, x0 + deg):
         ax.plot([x, x], [scalebar_lat - 0.06, scalebar_lat + 0.06], color=INK, lw=2.2, zorder=12)
     label(ax, x0 + deg / 2, scalebar_lat + 0.25, "200 km", size=9.5)
-    credit(fig, "Map: Prankster News. Data: Natural Earth (public domain). The front line is not shown; it changes often. Russia also holds small areas elsewhere.")
+    credit(fig, "Map: Point North News. Data: Natural Earth (public domain). The front line is not shown; it changes often. Russia also holds small areas elsewhere.")
     save_svg(fig, f"{OUT}/ukraine-map.svg", W, H, "Map of Ukraine showing the regions Russia holds in whole or in part")
     plt.close(fig)
 
