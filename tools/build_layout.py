@@ -11,13 +11,14 @@ three stories for each section with a "More" link. Section pages use a lead
 story with a "Latest" / "More in ..." rail and a row of three.
 Stories come from stories/*.html (newest first). The block between
 <!-- layout:start --> and <!-- layout:end --> in index.html, world.html, us.html,
-politics.html, business.html, tech.html, sports.html, leisure.html and
+politics.html, business.html, tech.html, sports.html and
 opinion.html is rewritten. Visible section titles are replaced with a visually
 hidden h1 so they stay off the page on rebuilds. Nothing else on those pages is touched.
 
 Section membership
   * a story belongs to the section named by its file prefix
-    (world-, us-, politics-, business-, tech-, sports-, leisure-);
+    (world-, us-, politics-, business-, tech-, sports-; leisure- stories
+    now belong to U.S.);
   * a story whose byline kicker is "Opinion" is also in Opinion;
   * SECTION_OVERRIDE / EXTRA_SECTIONS below handle the few exceptions.
 Styles live in /layout.css.
@@ -47,15 +48,19 @@ SECTIONS = {
     "business": ("Business", "business"),
     "tech": ("Technology", "tech"),
     "sports": ("Sports", "sports"),
-    "leisure": ("Life & Leisure", "leisure"),
 }
 # Technology is its own section page (tech.html), built from tech- stories.
 # story slug -> page it belongs to instead of its file prefix
-SECTION_OVERRIDE = {"us-heating-bill": "leisure"}
+# Life & Leisure was folded into U.S. (/leisure redirects to /us).
+SECTION_OVERRIDE = {
+    "leisure-dogs": "us",
+    "leisure-gutters": "us",
+    "leisure-james-bond": "us",
+}
 # story slug -> extra pages it also appears on
 EXTRA_SECTIONS = {"tech-trump-veto": ["opinion"]}
 # story slug -> label shown above its headline
-LABEL_OVERRIDE = {"tech-trump-veto": "Opinion", "us-heating-bill": "Life & Leisure"}
+LABEL_OVERRIDE = {"tech-trump-veto": "Opinion"}
 
 RAIL_MAX = 5
 ROW = 3
@@ -72,7 +77,6 @@ HOME_SECTIONS = (
     ("World", "/world", "world"),
     ("Business", "/business", "business"),
     ("Sports", "/sports", "sports"),
-    ("Life & Leisure", "/leisure", "leisure"),
 )
 
 
@@ -285,7 +289,7 @@ def render_block(cards: list[Card], lead_tag: str, rail_title: str) -> tuple[str
 
 def also_html(cards: list[Card]) -> str:
     return (
-        '<section class="lx-also"><div class="lx-also-head"><h2>Also on Prankster News</h2></div>'
+        f'<section class="lx-also"><div class="lx-also-head"><h2>Also on {html.escape(seo.SITE_NAME)}</h2></div>'
         '<div class="lx-also-row">' + "".join(card_html(c) for c in cards) + "</div></section>"
     )
 
