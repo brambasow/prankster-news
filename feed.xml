@@ -3,7 +3,7 @@
   <channel>
     <title>Prankster News</title>
     <link>https://pranksternews.com/</link>
-    <description>Prankster News delivers current breaking news across world, politics, business, technology, sports, and opinion.</description>
+    <description>Prankster News covers world, U.S., politics, business, technology, sports and opinion.</description>
     <language>en</language>
     <lastBuildDate>Tue, 01 Dec 2026 19:05:00 -0500</lastBuildDate>
     <atom:link href="https://pranksternews.com/feed.xml" rel="self" type="application/rss+xml"/>
@@ -161,15 +161,6 @@
       <media:content url="https://pranksternews.com/james-bond.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>NFL Week 11 Matchups</title>
-      <link>https://pranksternews.com/stories/sports-nfl-week11</link>
-      <guid isPermaLink="true">https://pranksternews.com/stories/sports-nfl-week11</guid>
-      <pubDate>Mon, 16 Nov 2026 23:30:00 -0500</pubDate>
-      <description>Week 10 brought blowouts, a shootout and a long-awaited first win.</description>
-      <enclosure url="https://pranksternews.com/nfl-week11.jpg" length="248498" type="image/jpeg"/>
-      <media:content url="https://pranksternews.com/nfl-week11.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
       <title>Public Office Is Not a Trading Desk: Congress Should Ban Itself from Playing the Market</title>
       <link>https://pranksternews.com/stories/politics-stock-ban</link>
       <guid isPermaLink="true">https://pranksternews.com/stories/politics-stock-ban</guid>
@@ -269,13 +260,22 @@
       <media:content url="https://pranksternews.com/glp1-vision-illustration.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
-      <title>NFL Week 10 Matchups</title>
-      <link>https://pranksternews.com/stories/sports-nfl-week10</link>
-      <guid isPermaLink="true">https://pranksternews.com/stories/sports-nfl-week10</guid>
-      <pubDate>Tue, 10 Nov 2026 01:20:00 -0500</pubDate>
-      <description>The Bills and the 49ers are the only teams with one loss, and the winless Chargers visit Baltimore.</description>
-      <enclosure url="https://pranksternews.com/nfl-week10.jpg" length="255190" type="image/jpeg"/>
-      <media:content url="https://pranksternews.com/nfl-week10.jpg" medium="image" type="image/jpeg"/>
+      <title>Georgia Reclaims No. 1 as Playoff Picture Sharpens Amid Ohio State’s Collapse</title>
+      <link>https://pranksternews.com/stories/sports-georgia-no1</link>
+      <guid isPermaLink="true">https://pranksternews.com/stories/sports-georgia-no1</guid>
+      <pubDate>Sun, 08 Nov 2026 22:22:00 -0500</pubDate>
+      <description>Georgia is back at No. 1 after a 42-7 win at Ole Miss, while Ohio State has dropped to three losses.</description>
+      <enclosure url="https://pranksternews.com/georgia-bulldog.jpg" length="216443" type="image/jpeg"/>
+      <media:content url="https://pranksternews.com/georgia-bulldog.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Israel’s President Tasks Eisenkot, Not Netanyahu, with Forming the Next Government</title>
+      <link>https://pranksternews.com/stories/world-eisenkot</link>
+      <guid isPermaLink="true">https://pranksternews.com/stories/world-eisenkot</guid>
+      <pubDate>Sat, 07 Nov 2026 00:00:00 -0500</pubDate>
+      <description>Herzog asked Gadi Eisenkot, not Netanyahu, to try to form Israel’s next government.</description>
+      <enclosure url="https://pranksternews.com/eisenkot.webp" length="79880" type="image/webp"/>
+      <media:content url="https://pranksternews.com/eisenkot.webp" medium="image" type="image/webp"/>
     </item>
   </channel>
 </rss>
