@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate Prankster News sitemaps, the RSS feed, and page SEO tags.
+"""Regenerate Point North News sitemaps, the RSS feed, and page SEO tags.
 
 Usage (from the site root):
 
@@ -35,23 +35,29 @@ from pathlib import Path
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
-SITE = "https://pranksternews.com"
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from site_config import (  # noqa: E402
+    EMAIL,
+    FORMER_DOMAINS,
+    FORMER_EMAILS,
+    FORMER_NAMES,
+    SAME_AS,
+    SITE,
+    SITE_DOMAIN,
+    SITE_NAME,
+    TWITTER_SITE,
+)
+
 OG_IMAGE = f"{SITE}/og.jpg"
-OG_ALT = "Prankster News"
+OG_ALT = SITE_NAME
 PUBLISHER_LOGO = f"{SITE}/apple-touch-icon.png"
 PUBLISHER_LOGO_WIDTH = 180
 PUBLISHER_LOGO_HEIGHT = 180
 FEED_PATH = f"{SITE}/feed.xml"
-TWITTER_SITE = "@PranksterNewsHQ"
-SITE_NAME = "Prankster News"
 AUTHOR_DEFAULT = "Bram Basow"
 AUTHOR_PATH = "/author/bram-basow"
 AUTHOR_PAGE = f"{SITE}{AUTHOR_PATH}"
-SAME_AS = [
-    "https://bsky.app/profile/pranksternews.bsky.social",
-    "https://www.linkedin.com/company/prankster-news",
-    "https://x.com/PranksterNewsHQ",
-]
 FOUNDER_NAME = "Bram Basow"
 FOUNDER_URL = (
     "https://www.linkedin.com/in/bram-basowfinancialaccountingmanagerial"
@@ -192,6 +198,12 @@ def clean_url(relpath: str) -> str:
 def absolutize(url: str) -> str:
     url = html.unescape(url).strip()
     if url.startswith("http://") or url.startswith("https://"):
+        for old in FORMER_DOMAINS:
+            if old == SITE_DOMAIN:
+                continue
+            for prefix in (f"https://{old}", f"https://www.{old}"):
+                if url == prefix or url.startswith(prefix + "/"):
+                    return SITE + url[len(prefix):]
         return url
     while url.startswith("../"):
         url = url[3:]
@@ -535,7 +547,7 @@ def site_json_ld() -> str:
                 "@type": "WebSite",
                 "@id": f"{SITE}/#website",
                 "name": SITE_NAME,
-                "alternateName": ["PranksterNews", "pranksternews.com"],
+                "alternateName": [SITE_NAME.replace(" ", ""), *FORMER_NAMES, SITE_DOMAIN],
                 "url": f"{SITE}/",
                 "publisher": {"@id": organization_id},
                 "inLanguage": "en-US",
@@ -563,7 +575,7 @@ def site_json_ld() -> str:
                 "contactPoint": {
                     "@type": "ContactPoint",
                     "url": f"{SITE}/contact",
-                    "email": "tips@pranksternews.com",
+                    "email": EMAIL,
                     "contactType": "editorial",
                 },
             },
@@ -1106,7 +1118,46 @@ def update_not_found_page(stories: list[Story]) -> None:
     write_text(path, updated)
 
 
+def rewrite_former_domain() -> None:
+    """Move hand-written mentions of an old domain/mailbox to the configured ones.
+
+    No-op while site_config.SITE_DOMAIN and EMAIL still match the old values.
+    """
+    for path in sorted(ROOT.rglob("*.html")):
+        if ".git" in path.parts:
+            continue
+        text = read_text(path)
+        new = text
+        for old in FORMER_EMAILS:
+            if old != EMAIL:
+                new = new.replace(old, EMAIL)
+        for old in FORMER_DOMAINS:
+            if old == SITE_DOMAIN:
+                continue
+            new = new.replace(f"https://www.{old}", SITE).replace(f"https://{old}", SITE)
+            new = re.sub(rf"(?<![\w@./-]){re.escape(old)}(?![\w-])", SITE_DOMAIN, new)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+
+
+def write_robots() -> None:
+    """Keep the Sitemap lines in robots.txt on the configured domain."""
+    path = ROOT / "robots.txt"
+    if not path.exists():
+        return
+    text = read_text(path)
+    new = re.sub(
+        r"^Sitemap:[ \t]*\S+?/(sitemap(?:-news)?\.xml)[ \t]*$",
+        lambda m: f"Sitemap: {SITE}/{m.group(1)}",
+        text,
+        flags=re.M,
+    )
+    if new != text:
+        path.write_text(new, encoding="utf-8")
+
+
 def main() -> None:
+    rewrite_former_domain()
     all_stories = load_stories()
     pages = update_documents(all_stories)
     # noindex stories keep their page but are not listed anywhere.
@@ -1114,6 +1165,7 @@ def main() -> None:
     hidden = [story.slug for story in all_stories if story.noindex]
     update_not_found_page(stories)
     write_clean_url_redirects()
+    write_robots()
     # Section lastmod must see the archive listing after the missing story is added.
     pages["archive.html"] = read_text(ROOT / "archive.html")
     write_sitemap(stories, pages)

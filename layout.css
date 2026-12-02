@@ -1,4 +1,4 @@
-/* Prankster News story layout: lead story + Latest rail + row of three.
+/* Point North News story layout: lead story + Latest rail + row of three.
    Generated markup comes from tools/build_layout.py. */
 .lx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .lx-top,.lx-row,.lx-also{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
@@ -197,3 +197,13 @@ html{scroll-behavior:smooth}
 .lx-hub{text-align:center;margin:40px 0 0;padding-top:24px;border-top:2px solid #111}
 .lx-hub a{font-family:"Playfair Display",Georgia,serif;font-size:1.3rem;font-weight:650;color:#111;text-decoration:none;border-bottom:1px solid #ccc;padding-bottom:4px}
 .lx-hub a:hover,.lx-hub a:focus-visible{border-bottom-color:#111}
+
+/* Point North News masthead logo (dark lockup on the #111 bar).
+   Image is a tight, transparent SVG; text is outlined so it renders the same everywhere. */
+.masthead .logo{display:block;line-height:0}
+.masthead .logo-img{display:block;height:84px;width:auto}
+.masthead-inner{align-items:center;padding-top:8px;padding-bottom:8px}
+@media (max-width:700px){
+  .site-header .masthead-inner{justify-content:center;padding:8px 20px}
+  .masthead .logo-img{height:54px}
+}
