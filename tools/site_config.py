@@ -13,7 +13,7 @@ Hand-written mentions of the old domain and mailbox (privacy, terms, author JSON
 
 SITE_NAME = "Point North News"
 FORMER_NAMES = ["Prankster News"]          # kept as JSON-LD alternateName so search engines link old and new
-SITE_DOMAIN = "pranksternews.com"          # <- the one domain setting. Switch to "pointnorthnews.com" at cutover.
+SITE_DOMAIN = "pointnorthnews.com"         # <- the one domain setting.
 SITE = f"https://{SITE_DOMAIN}"
 FORMER_EMAILS = ["tips@pranksternews.com"]  # rewritten to EMAIL on every page when EMAIL changes
 FORMER_DOMAINS = ["pranksternews.com"]    # absolute URLs on these hosts are rewritten to SITE when update_seo.py runs
