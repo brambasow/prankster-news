@@ -224,3 +224,87 @@ html{scroll-behavior:smooth}
 @media (max-width:380px){
   .site-header .masthead-inner{padding:8px 12px}
 }
+
+/* House ad (Marrow & Meadows). Markup comes from tools/build_layout.py.
+   Centered in the content column; cream card and green rule keep it off the news. */
+.lx-house{
+  width:min(420px,100%);
+  margin:44px auto 0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+}
+.lx-house-label{
+  margin:0 0 8px;
+  text-align:center;
+  color:#5c564e;
+  font-size:.68rem;
+  font-weight:700;
+  letter-spacing:.18em;
+  text-transform:uppercase;
+  line-height:1.2;
+}
+.lx-house-card{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:0;
+  padding:18px 24px 20px;
+  background:#faf6ed;
+  border:1px solid #2e4636;
+  border-radius:2px;
+}
+.lx-house a{color:inherit;text-decoration:none}
+.lx-house-photo{display:block;line-height:0;margin:0 auto}
+.lx-house-photo img{
+  display:block;
+  width:148px;
+  height:148px;
+  margin:0 auto;
+  object-fit:contain;
+  object-position:center;
+  background:#faf6ed;
+  border-radius:2px;
+}
+.lx-house-copy{
+  width:100%;
+  max-width:22rem;
+  margin:12px auto 0;
+  text-align:center;
+}
+.lx-house-brand{
+  margin:0 0 6px;
+  color:#2e4636;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  line-height:1.2;
+}
+.lx-house-text{
+  margin:0 auto;
+  max-width:20rem;
+  color:#1c1916;
+  font-size:.95rem;
+  line-height:1.45;
+  text-wrap:balance;
+}
+.lx-house-code{
+  font-weight:750;
+  letter-spacing:.04em;
+  color:#2e4636;
+}
+.lx-house-cta{
+  display:inline-block;
+  margin:14px auto 0;
+  padding:9px 18px;
+  background:#2e4636;
+  color:#faf6ed;
+  font-size:.78rem;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  line-height:1.2;
+  border-radius:2px;
+}
+.lx-house-cta:hover,.lx-house-cta:focus-visible{background:#24392c;color:#faf6ed}
+.lx-house + .lx-strip,.lx-house + .lx-row{margin-top:44px}
