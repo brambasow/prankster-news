@@ -15,13 +15,17 @@ politics.html, business.html, tech.html, sports.html and
 opinion.html is rewritten. Visible section titles are replaced with a visually
 hidden h1 so they stay off the page on rebuilds. Nothing else on those pages is touched.
 
+A labeled Marrow & Meadows house ad is part of that block so a rebuild keeps it:
+on the home page it sits after the U.S. strip (between section strips, below
+the lead), and on the U.S. page it sits between the lead and the row of three.
+Styles live in /layout.css.
+
 Section membership
   * a story belongs to the section named by its file prefix
     (world-, us-, politics-, business-, tech-, sports-; leisure- stories
     now belong to U.S.);
   * a story whose byline kicker is "Opinion" is also in Opinion;
   * SECTION_OVERRIDE / EXTRA_SECTIONS below handle the few exceptions.
-Styles live in /layout.css.
 """
 from __future__ import annotations
 
@@ -78,6 +82,13 @@ HOME_SECTIONS = (
     ("Business", "/business", "business"),
     ("Sports", "/sports", "sports"),
 )
+# Home-page house ad follows this strip so it stays below the lead, between strips.
+HOUSE_AD_AFTER = "U.S."
+HOUSE_AD_HREF = (
+    "https://marrowandmeadows.com/shop/peanut-butter-biscuits"
+    "?code=PNN10&utm_source=pointnorthnews&utm_medium=display&utm_campaign=pnn10"
+)
+HOUSE_AD_IMG = "/marrow-meadows-peanut-butter.jpg"
 
 
 class Card:
@@ -148,6 +159,26 @@ def pick_html(c: Card) -> str:
     return (
         f'<article class="lx-pick"><a href="{c.href}">{c.img(False)}{c.kicker()}'
         f'<h3>{c.title}</h3>{c.meta()}</a></article>'
+    )
+
+
+def house_ad_html() -> str:
+    """Compact, labeled house ad. Markup is rebuilt with the layout block."""
+    href = html.escape(HOUSE_AD_HREF, quote=True)
+    return (
+        '<aside class="lx-house" aria-label="Advertisement">'
+        '<p class="lx-house-label">Advertisement</p>'
+        '<div class="lx-house-card">'
+        f'<a class="lx-house-photo" href="{href}" target="_blank" rel="sponsored noopener">'
+        f'<img src="{HOUSE_AD_IMG}" alt="Marrow &amp; Meadows peanut butter recipe dog biscuits" '
+        'width="600" height="600" decoding="async" loading="lazy">'
+        "</a>"
+        '<div class="lx-house-copy">'
+        '<p class="lx-house-brand">Marrow &amp; Meadows</p>'
+        '<p class="lx-house-text">Ohio-baked peanut butter dog biscuits. '
+        'Take 10% off with code <strong class="lx-house-code">PNN10</strong>.</p>'
+        f'<a class="lx-house-cta" href="{href}" target="_blank" rel="sponsored noopener">Shop now</a>'
+        "</div></div></aside>"
     )
 
 
@@ -242,19 +273,32 @@ def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
     out = ['<section class="lx-front">', lead_html(lead, "h2")]
     if sides:
         out.append(f'<div class="lx-sides">{"".join(side_html(c) for c in sides)}</div>')
-    out.append("</section>")
+        out.append("</section>")
     if picks:
         row_cls = "lx-picks-row" + (" lx-picks-3" if len(picks) == 3 else "")
         out.append('<section class="lx-picks">')
         out.append(sec_head("Editor’s Picks", centered=True))
         out.append(f'<div class="{row_cls}">{"".join(pick_html(c) for c in picks)}</div>')
         out.append("</section>")
+    strip_html: list[str] = []
+    us_at: int | None = None
     for name, href, row in strips:
-        out.append('<section class="lx-strip">')
-        out.append(sec_head(name, href, f"More {name} →"))
-        out.append(f'<div class="lx-strip-row">{"".join(card_html(c) for c in row)}</div>')
-        out.append("</section>")
+        strip_html.append(
+            '<section class="lx-strip">'
+            + sec_head(name, href, f"More {name} →")
+            + f'<div class="lx-strip-row">{"".join(card_html(c) for c in row)}</div>'
+            + "</section>"
+        )
+        if name == HOUSE_AD_AFTER:
+            us_at = len(strip_html) - 1
         shown.extend(row)
+    if strip_html:
+        # After the U.S. strip when that strip exists; otherwise between strips.
+        insert_at = (us_at + 1) if us_at is not None else (len(strip_html) + 1) // 2
+        strip_html.insert(insert_at, house_ad_html())
+        out.extend(strip_html)
+    else:
+        out.append(house_ad_html())
     return "".join(out), shown
 
 
@@ -268,11 +312,14 @@ def split_counts(n: int) -> tuple[int, int]:
     return RAIL_MAX, ROW
 
 
-def render_block(cards: list[Card], lead_tag: str, rail_title: str) -> tuple[str, list[Card]]:
-    """Return the markup and the stories actually shown."""
+def render_block(cards: list[Card], lead_tag: str, rail_title: str, house_ad: bool = False) -> tuple[str, list[Card]]:
+    """Return the markup and the stories actually shown.
+
+    house_ad places the house ad after the lead (and rail), before the row of three.
+    """
     cards = cards[: 1 + RAIL_MAX + ROW]
     if not cards:
-        return "", []
+        return house_ad_html() if house_ad else "", []
     lead, rest = cards[0], cards[1:]
     rail_n, row_n = split_counts(len(rest))
     rail, row = rest[:rail_n], rest[rail_n : rail_n + row_n]
@@ -282,6 +329,8 @@ def render_block(cards: list[Card], lead_tag: str, rail_title: str) -> tuple[str
     if rail:
         out += rail_html(rail, rail_title)
     out += "</section>"
+    if house_ad:
+        out += house_ad_html()
     if row:
         out += '<section class="lx-row">' + "".join(card_html(c) for c in row) + "</section>"
     return out, shown
@@ -363,7 +412,7 @@ def main() -> None:
             new = replace_between(doc, START, END, body, path.name)
         else:
             label = SECTIONS[page][0] if page in SECTIONS else "Opinion"
-            body, shown = render_block(members, "h3", f"More in {label}")
+            body, shown = render_block(members, "h3", f"More in {label}", house_ad=(page == "us"))
             new = replace_between(doc, START, END, body, path.name)
             new = hide_section_title(new, label)
             if ASTART in new:
