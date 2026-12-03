@@ -19,8 +19,10 @@ FORMER_EMAILS = ["tips@pranksternews.com"]  # rewritten to EMAIL on every page w
 FORMER_DOMAINS = ["pranksternews.com"]    # absolute URLs on these hosts are rewritten to SITE when update_seo.py runs
 EMAIL = "tips@pointnorthnews.com"          # editorial mailbox shown on About/Contact/Privacy/Terms
 TWITTER_SITE = "@PranksterNewsHQ"          # existing X account; change when a Point North News handle exists
+BLUESKY_HANDLE = "@pointnorthnews.com"
+BLUESKY_URL = "https://bsky.app/profile/pointnorthnews.com"
 SAME_AS = [                                # existing social profiles; update when handles are renamed
-    "https://bsky.app/profile/pranksternews.bsky.social",
+    BLUESKY_URL,
     "https://www.linkedin.com/company/prankster-news",
     "https://x.com/PranksterNewsHQ",
 ]
