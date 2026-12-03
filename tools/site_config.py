@@ -23,6 +23,6 @@ BLUESKY_HANDLE = "@pointnorthnews.com"
 BLUESKY_URL = "https://bsky.app/profile/pointnorthnews.com"
 SAME_AS = [                                # existing social profiles; update when handles are renamed
     BLUESKY_URL,
-    "https://www.linkedin.com/company/prankster-news",
+    "https://www.linkedin.com/company/pointnorthnews",
     "https://x.com/PranksterNewsHQ",
 ]
