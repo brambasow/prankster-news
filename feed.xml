@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 01 Dec 2026 19:05:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 02 Dec 2026 20:56:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Warren Buffett Dies at 96, Remembered Most for the Fortune He Gave Away</title>
+      <link>https://pointnorthnews.com/stories/business-warren-buffett-tribute</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/business-warren-buffett-tribute</guid>
+      <pubDate>Wed, 02 Dec 2026 20:56:00 -0500</pubDate>
+      <description>The Omaha investor who built Berkshire Hathaway gave away tens of billions of dollars in stock and left nearly all of the rest to his three children to give away by the end of 2034. His last public message asked readers to thank someone who was kind to them.</description>
+      <enclosure url="https://pointnorthnews.com/buffett-tribute.jpg" length="183665" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/buffett-tribute.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>NFL Week 13 Matchups</title>
       <link>https://pointnorthnews.com/stories/sports-nfl-week13</link>
@@ -267,15 +276,6 @@
       <description>Georgia is back at No. 1 after a 42-7 win at Ole Miss, while Ohio State has dropped to three losses.</description>
       <enclosure url="https://pointnorthnews.com/georgia-bulldog.jpg" length="216443" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/georgia-bulldog.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Israel’s President Tasks Eisenkot, Not Netanyahu, with Forming the Next Government</title>
-      <link>https://pointnorthnews.com/stories/world-eisenkot</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/world-eisenkot</guid>
-      <pubDate>Sat, 07 Nov 2026 00:00:00 -0500</pubDate>
-      <description>Herzog asked Gadi Eisenkot, not Netanyahu, to try to form Israel’s next government.</description>
-      <enclosure url="https://pointnorthnews.com/eisenkot.webp" length="79880" type="image/webp"/>
-      <media:content url="https://pointnorthnews.com/eisenkot.webp" medium="image" type="image/webp"/>
     </item>
   </channel>
 </rss>
