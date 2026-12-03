@@ -253,7 +253,7 @@ html{scroll-behavior:smooth}
   border:1px solid #2e4636;
   border-radius:2px;
 }
-.lx-house a{color:inherit;text-decoration:none}
+.lx-house a:not(.lx-house-cta){color:inherit;text-decoration:none}
 .lx-house-photo{display:block;line-height:0;margin:0 auto}
 .lx-house-photo img{
   display:block;
@@ -293,7 +293,14 @@ html{scroll-behavior:smooth}
   letter-spacing:.04em;
   color:#2e4636;
 }
-.lx-house-cta{
+/* Beat .lx-house a and any page-level a:link / a:visited / a:hover color. */
+.lx-house a.lx-house-cta,
+.lx-house a.lx-house-cta:link,
+.lx-house a.lx-house-cta:visited,
+.lx-house a.lx-house-cta:hover,
+.lx-house a.lx-house-cta:focus,
+.lx-house a.lx-house-cta:focus-visible,
+.lx-house a.lx-house-cta:active{
   display:inline-block;
   margin:14px auto 0;
   padding:9px 18px;
@@ -305,6 +312,13 @@ html{scroll-behavior:smooth}
   text-transform:uppercase;
   line-height:1.2;
   border-radius:2px;
+  text-decoration:none;
 }
-.lx-house-cta:hover,.lx-house-cta:focus-visible{background:#24392c;color:#faf6ed}
+.lx-house a.lx-house-cta:hover,
+.lx-house a.lx-house-cta:focus,
+.lx-house a.lx-house-cta:focus-visible,
+.lx-house a.lx-house-cta:active{
+  background:#24392c;
+  color:#faf6ed;
+}
 .lx-house + .lx-strip,.lx-house + .lx-row{margin-top:44px}
