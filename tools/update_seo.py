@@ -100,6 +100,7 @@ PUBLIC_PAGES = [
     ("business.html", "weekly", "0.8", "section"),
     ("tech.html", "weekly", "0.8", "section"),
     ("sports.html", "weekly", "0.8", "section"),
+    ("leisure.html", "weekly", "0.8", "section"),
     ("opinion.html", "weekly", "0.8", "section"),
     ("archive.html", "daily", "0.8", "section"),
     ("nfl-2026-weekly-previews.html", "weekly", "0.6", "section"),
@@ -124,7 +125,6 @@ STATIC_LASTMOD = {
 # _redirects sends them to /games?game=crossword, /leisure and /.
 # author.html was removed; _redirects sends /author and /author.html to the
 # author page at author/bram-basow.html (/author/bram-basow).
-# leisure.html was folded into us.html; _redirects sends /leisure to /us.
 # 404.html is the not-found page (noindex, no canonical) and must not be listed.
 SITEMAP_SKIP = {"404.html"}
 # Homepage category labels, keyed by the story filename prefix.
@@ -135,7 +135,11 @@ SECTION_LABELS = {
     "business": "Business",
     "tech": "Technology",
     "sports": "Sports",
-    "leisure": "U.S.",  # Life & Leisure was folded into U.S.
+    "leisure": "Life & Leisure",
+}
+# Filename prefix is the section, except these stories.
+STORY_LABELS = {
+    "us-heating-bill": "Life & Leisure",
 }
 NOT_FOUND_LATEST = 4
 NOT_FOUND_START = "<!-- latest-stories:start -->"
@@ -627,6 +631,7 @@ def json_ld(story: Story) -> str:
         "@type": "NewsArticle",
         "headline": story.headline,
         "description": story.description,
+        "articleSection": article_section(story),
         "image": story.image,
         "datePublished": story.iso,
         "dateModified": story.modified_iso,
@@ -956,7 +961,7 @@ def write_feed(stories: list[Story]) -> None:
         "  <channel>",
         f"    <title>{xml_text(SITE_NAME)}</title>",
         f"    <link>{SITE}/</link>",
-        f"    <description>{xml_text(SITE_NAME)} covers world, U.S., politics, business, technology, sports and opinion.</description>",
+        f"    <description>{xml_text(SITE_NAME)} covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>",
         "    <language>en</language>",
         f"    <lastBuildDate>{xml_text(build)}</lastBuildDate>",
         f'    <atom:link href="{FEED_PATH}" rel="self" type="application/rss+xml"/>',
@@ -1080,9 +1085,22 @@ def write_clean_url_redirects() -> None:
     write_text(path, document)
 
 
+def article_section(story: Story) -> str:
+    """Section named in NewsArticle JSON-LD.
+
+    Card labels win when a story is filed in two sections. The Trump veto
+    column lives under Technology and Opinion; its kicker is Opinion.
+    """
+    if story.slug == "tech-trump-veto":
+        return "Opinion"
+    return section_label(story)
+
+
 def section_label(story: Story) -> str:
     if story.kicker == "Opinion":
         return "Opinion"
+    if story.slug in STORY_LABELS:
+        return STORY_LABELS[story.slug]
     prefix = story.slug.split("-", 1)[0]
     label = SECTION_LABELS.get(prefix)
     if not label:

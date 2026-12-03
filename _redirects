@@ -8,15 +8,12 @@
 /stories/abu-dhabi-prisoner-swap.html /stories/world-abu-dhabi-talks 301
 /crossword /games?game=crossword 301
 /crossword.html /games?game=crossword 301
-/dog-of-the-month /us 301
-/dog-of-the-month.html /us 301
+/dog-of-the-month /leisure 301
+/dog-of-the-month.html /leisure 301
 /image-choices / 301
 /image-choices.html / 301
 /author /author/bram-basow 301
 /author.html /author/bram-basow 301
-# Life & Leisure was folded into U.S.
-/leisure /us 301
-/leisure.html /us 301
 # JPEG bytes extracted from the old SVG wrappers
 /data-center-veto-illustration.svg /data-center-veto-illustration.jpg 301
 /digital-price-tag-illustration.svg /digital-price-tag-illustration.jpg 301
@@ -34,6 +31,7 @@
 /business.html /business 301
 /contact.html /contact 301
 /games.html /games 301
+/leisure.html /leisure 301
 /nfl-2026-weekly-previews.html /nfl-2026-weekly-previews 301
 /opinion.html /opinion 301
 /politics.html /politics 301

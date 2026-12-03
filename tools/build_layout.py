@@ -11,7 +11,7 @@ three stories for each section with a "More" link. Section pages use a lead
 story with a "Latest" / "More in ..." rail and a row of three.
 Stories come from stories/*.html (newest first). The block between
 <!-- layout:start --> and <!-- layout:end --> in index.html, world.html, us.html,
-politics.html, business.html, tech.html, sports.html and
+politics.html, business.html, tech.html, sports.html, leisure.html and
 opinion.html is rewritten. Visible section titles are replaced with a visually
 hidden h1 so they stay off the page on rebuilds. Nothing else on those pages is touched.
 
@@ -22,8 +22,7 @@ Styles live in /layout.css.
 
 Section membership
   * a story belongs to the section named by its file prefix
-    (world-, us-, politics-, business-, tech-, sports-; leisure- stories
-    now belong to U.S.);
+    (world-, us-, politics-, business-, tech-, sports-, leisure-);
   * a story whose byline kicker is "Opinion" is also in Opinion;
   * SECTION_OVERRIDE / EXTRA_SECTIONS below handle the few exceptions.
 """
@@ -52,19 +51,17 @@ SECTIONS = {
     "business": ("Business", "business"),
     "tech": ("Technology", "tech"),
     "sports": ("Sports", "sports"),
+    "leisure": ("Life & Leisure", "leisure"),
 }
 # Technology is its own section page (tech.html), built from tech- stories.
 # story slug -> page it belongs to instead of its file prefix
-# Life & Leisure was folded into U.S. (/leisure redirects to /us).
-SECTION_OVERRIDE = {
-    "leisure-dogs": "us",
-    "leisure-gutters": "us",
-    "leisure-james-bond": "us",
-}
+SECTION_OVERRIDE = {"us-heating-bill": "leisure"}
 # story slug -> extra pages it also appears on
 EXTRA_SECTIONS = {"tech-trump-veto": ["opinion"]}
-# story slug -> label shown above its headline
-LABEL_OVERRIDE = {"tech-trump-veto": "Opinion"}
+# story slug -> label shown above its headline.
+# us-heating-bill's Life & Leisure label also lives in update_seo.STORY_LABELS
+# so the author page, 404 list and JSON-LD agree with these cards.
+LABEL_OVERRIDE = {"tech-trump-veto": "Opinion", **seo.STORY_LABELS}
 
 RAIL_MAX = 5
 ROW = 3
@@ -81,6 +78,7 @@ HOME_SECTIONS = (
     ("World", "/world", "world"),
     ("Business", "/business", "business"),
     ("Sports", "/sports", "sports"),
+    ("Life & Leisure", "/leisure", "leisure"),
 )
 # Home-page house ad follows this strip so it stays below the lead, between strips.
 HOUSE_AD_AFTER = "U.S."
