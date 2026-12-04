@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://pointnorthnews.com/stories/politics-epstein-bill-veto-odds</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Point North News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-03T19:30:00-05:00</news:publication_date>
+      <news:title>Traders Expect Trump to Sign the Second Epstein Bill. The Evidence Says Don’t Count on It</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://pointnorthnews.com/stories/sports-cfp-scenarios-toledo</loc>
     <news:news>
       <news:publication>
@@ -21,28 +32,6 @@
       </news:publication>
       <news:publication_date>2026-12-02T20:56:00-05:00</news:publication_date>
       <news:title>Warren Buffett Dies at 96, Remembered Most for the Fortune He Gave Away</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/sports-nfl-week13</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T19:05:00-05:00</news:publication_date>
-      <news:title>NFL Week 13 Matchups</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/politics-kalshi-state-suits</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-01T18:55:00-05:00</news:publication_date>
-      <news:title>Washington Is Suing 12 States to Protect a Market the Trump Family Has Money In</news:title>
     </news:news>
   </url>
 </urlset>

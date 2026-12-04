@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 06:05:00 -0500</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 19:30:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Traders Expect Trump to Sign the Second Epstein Bill. The Evidence Says Don’t Count on It</title>
+      <link>https://pointnorthnews.com/stories/politics-epstein-bill-veto-odds</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-epstein-bill-veto-odds</guid>
+      <pubDate>Thu, 03 Dec 2026 19:30:00 -0500</pubDate>
+      <description>Kalshi traders priced an 85 percent chance the bill becomes law this year after Congress passed it; it was at 77 percent Thursday evening. But the Justice Department opposes it, the White House will not say yes, and the bill limits the privilege claims the department has leaned on.</description>
+      <enclosure url="https://pointnorthnews.com/epstein-bill-odds.jpg" length="144881" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/epstein-bill-odds.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>How the 12-Team Playoff Field Shakes Out This Weekend, and What Toledo Needs to Get In</title>
       <link>https://pointnorthnews.com/stories/sports-cfp-scenarios-toledo</link>
@@ -267,15 +276,6 @@
       <description>Rep. Thomas Massie introduced eight articles of impeachment against Defense Secretary Pete Hegseth.</description>
       <enclosure url="https://pointnorthnews.com/hegseth-pentagon-gavel-illustration.jpg" length="152650" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/hegseth-pentagon-gavel-illustration.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>FDA Requires New Warning on Rare Vision-Loss Risk for All GLP-1 Drugs</title>
-      <link>https://pointnorthnews.com/stories/business-glp1-warning</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/business-glp1-warning</guid>
-      <pubDate>Tue, 10 Nov 2026 01:25:00 -0500</pubDate>
-      <description>The FDA is requiring all GLP-1 drugs to add a warning about a rare risk of sudden vision loss.</description>
-      <enclosure url="https://pointnorthnews.com/glp1-vision-illustration.jpg" length="44606" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/glp1-vision-illustration.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
