@@ -82,7 +82,7 @@ HOME_SECTIONS = (
 )
 HOUSE_AD_HREF = (
     "https://marrowandmeadows.com/shop/peanut-butter-biscuits"
-    "?code=PNN10&utm_source=pointnorthnews&utm_medium=display&utm_campaign=pnn10"
+    "?code=WELCOME20&utm_source=pointnorthnews&utm_medium=display&utm_campaign=welcome20"
 )
 HOUSE_AD_IMG = "/marrow-meadows-peanut-butter.jpg"
 
@@ -172,7 +172,7 @@ def house_ad_html() -> str:
         '<div class="lx-house-copy">'
         '<p class="lx-house-brand">Marrow &amp; Meadows</p>'
         '<p class="lx-house-text">Ohio-baked peanut butter dog biscuits. '
-        'Take 10% off with code <strong class="lx-house-code">PNN10</strong>.</p>'
+        '20% off your first order with code <strong class="lx-house-code">WELCOME20</strong>.</p>'
         f'<a class="lx-house-cta" href="{href}" target="_blank" rel="sponsored noopener">Shop now</a>'
         "</div></div></aside>"
     )
