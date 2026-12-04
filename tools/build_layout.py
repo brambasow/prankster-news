@@ -6,8 +6,8 @@ Usage (from the site root, before tools/update_seo.py):
     python3 tools/build_layout.py
 
 The home page (index.html) uses a front-page layout: a lead story with two
-stacked stories beside it, an Editor's Picks row of four, then a strip of
-three stories for each section with a "More" link. Section pages use a lead
+stacked stories beside it, an Editor's Picks row of four, a house ad, then a
+strip of three stories for each section with a "More" link. Section pages use a lead
 story with a "Latest" / "More in ..." rail and a row of three.
 Stories come from stories/*.html (newest first). The block between
 <!-- layout:start --> and <!-- layout:end --> in index.html, world.html, us.html,
@@ -16,8 +16,8 @@ opinion.html is rewritten. Visible section titles are replaced with a visually
 hidden h1 so they stay off the page on rebuilds. Nothing else on those pages is touched.
 
 A labeled Marrow & Meadows house ad is part of that block so a rebuild keeps it:
-on the home page it sits after the U.S. strip (between section strips, below
-the lead), and on the U.S. page it sits between the lead and the row of three.
+on the home page it sits just under Editor's Picks (before the section strips),
+and on the U.S. page it sits between the lead and the row of three.
 Styles live in /layout.css.
 
 Section membership
@@ -80,8 +80,6 @@ HOME_SECTIONS = (
     ("Sports", "/sports", "sports"),
     ("Life & Leisure", "/leisure", "leisure"),
 )
-# Home-page house ad follows this strip so it stays below the lead, between strips.
-HOUSE_AD_AFTER = "U.S."
 HOUSE_AD_HREF = (
     "https://marrowandmeadows.com/shop/peanut-butter-biscuits"
     "?code=PNN10&utm_source=pointnorthnews&utm_medium=display&utm_campaign=pnn10"
@@ -236,11 +234,11 @@ def choose_varied_row(candidates: list[Card], n: int) -> list[Card]:
 
 
 def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
-    """Front page: lead + two sides, section strips, then Editor's Picks from leftovers.
+    """Front page: lead + two sides, Editor's Picks, house ad, then section strips.
 
     Each story URL appears once. Assignment order is the top band, then one
     strip per section, then Editor's Picks from whatever remains. Visual order
-    stays lead, picks, strips.
+    stays lead, picks, house ad, strips.
     """
     if not cards:
         return "", []
@@ -278,25 +276,15 @@ def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
         out.append(sec_head("Editor’s Picks", centered=True))
         out.append(f'<div class="{row_cls}">{"".join(pick_html(c) for c in picks)}</div>')
         out.append("</section>")
-    strip_html: list[str] = []
-    us_at: int | None = None
+    out.append(house_ad_html())
     for name, href, row in strips:
-        strip_html.append(
+        out.append(
             '<section class="lx-strip">'
             + sec_head(name, href, f"More {name} →")
             + f'<div class="lx-strip-row">{"".join(card_html(c) for c in row)}</div>'
             + "</section>"
         )
-        if name == HOUSE_AD_AFTER:
-            us_at = len(strip_html) - 1
         shown.extend(row)
-    if strip_html:
-        # After the U.S. strip when that strip exists; otherwise between strips.
-        insert_at = (us_at + 1) if us_at is not None else (len(strip_html) + 1) // 2
-        strip_html.insert(insert_at, house_ad_html())
-        out.extend(strip_html)
-    else:
-        out.append(house_ad_html())
     return "".join(out), shown
 
 
