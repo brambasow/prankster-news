@@ -1085,6 +1085,42 @@ def write_clean_url_redirects() -> None:
     write_text(path, document)
 
 
+REDIRECT_MAX_DYNAMIC = 90  # Cloudflare allows 100 dynamic rules per _redirects file.
+REDIRECT_MAX_STATIC = 1900  # Cloudflare allows 2,000 static rules.
+
+
+def check_redirect_limits() -> None:
+    """Fail loudly if _redirects would break the Cloudflare deploy.
+
+    Cloudflare counts every rule that follows the first dynamic rule (one with
+    a * splat or a :placeholder) as dynamic, and only 100 dynamic rules are
+    allowed. A single dynamic rule near the top therefore turned every
+    per-story rule into a dynamic one and broke the deploy at rule 101.
+    Keep all static rules first and the dynamic rules last.
+    """
+    rules = []
+    for number, raw in enumerate(read_text(ROOT / "_redirects").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        source = line.split()[0]
+        rules.append((number, source, bool(re.search(r"\*|:[A-Za-z]", source))))
+    first_dynamic = next((i for i, rule in enumerate(rules) if rule[2]), len(rules))
+    static_count = sum(1 for rule in rules if not rule[2])
+    counted_dynamic = len(rules) - first_dynamic
+    if counted_dynamic > REDIRECT_MAX_DYNAMIC:
+        raise SystemExit(
+            f"_redirects has {counted_dynamic} rules at or after the first dynamic rule "
+            f"(line {rules[first_dynamic][0]}); Cloudflare counts them all as dynamic and "
+            f"allows 100 (this check stops at {REDIRECT_MAX_DYNAMIC}). Move dynamic "
+            "(* or :placeholder) rules to the end of the file."
+        )
+    if static_count > REDIRECT_MAX_STATIC:
+        raise SystemExit(f"_redirects has {static_count} static rules; the limit is 2,000.")
+    print(f"_redirects: {static_count} static, {len(rules) - static_count} dynamic, "
+          f"{counted_dynamic} counted as dynamic (limit 100)")
+
+
 def article_section(story: Story) -> str:
     """Section named in NewsArticle JSON-LD.
 
@@ -1183,6 +1219,7 @@ def main() -> None:
     hidden = [story.slug for story in all_stories if story.noindex]
     update_not_found_page(stories)
     write_clean_url_redirects()
+    check_redirect_limits()
     write_robots()
     # Section lastmod must see the archive listing after the missing story is added.
     pages["archive.html"] = read_text(ROOT / "archive.html")
