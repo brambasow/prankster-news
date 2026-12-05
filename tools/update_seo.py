@@ -107,6 +107,7 @@ PUBLIC_PAGES = [
     ("author/bram-basow.html", "weekly", "0.5", "section"),
     ("games.html", "weekly", "0.8", "static"),
     ("about.html", "yearly", "0.4", "static"),
+    ("advertise.html", "yearly", "0.4", "static"),
     ("contact.html", "yearly", "0.4", "static"),
     ("privacy.html", "yearly", "0.4", "static"),
     ("terms.html", "yearly", "0.4", "static"),
@@ -114,10 +115,11 @@ PUBLIC_PAGES = [
 # Update the date here whenever the page itself changes.
 STATIC_LASTMOD = {
     "games.html": "2026-12-01",
-    "about.html": "2026-12-01",
-    "contact.html": "2026-12-01",
+    "about.html": "2026-12-05",
+    "advertise.html": "2026-12-05",
+    "contact.html": "2026-12-05",
     "privacy.html": "2026-12-01",
-    "terms.html": "2026-12-01",
+    "terms.html": "2026-12-05",
 }
 # Technology is a standalone section page at tech.html (/tech).
 # science.html and weather.html were removed; _redirects sends both to /opinion.
