@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 03 Dec 2026 19:30:00 -0500</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:15:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The Firing Squad Is Back at Fort Hood. Is It Necessary?</title>
+      <link>https://pointnorthnews.com/stories/us-firing-squad-debate</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/us-firing-squad-debate</guid>
+      <pubDate>Sat, 05 Dec 2026 00:15:00 -0500</pubDate>
+      <description>The Army plans to shoot Nidal Hasan on Saturday, the military’s first execution in 65 years. Supporters call the method quicker than lethal injection, critics say no method makes an execution humane, and Ohio points to a third path.</description>
+      <enclosure url="https://pointnorthnews.com/firing-squad-debate.jpg" length="166487" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/firing-squad-debate.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Traders Expect Trump to Sign the Second Epstein Bill. The Evidence Says Don’t Count on It</title>
       <link>https://pointnorthnews.com/stories/politics-epstein-bill-veto-odds</link>
@@ -267,15 +276,6 @@
       <description>The Gaza Health Ministry reports roughly 74,645 Palestinians killed as of mid-November 2026.</description>
       <enclosure url="https://pointnorthnews.com/gaza-map-og.jpg" length="35409" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/gaza-map-og.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Details on Impeachment Articles Against Defense Secretary Pete Hegseth</title>
-      <link>https://pointnorthnews.com/stories/politics-hegseth-impeachment</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-hegseth-impeachment</guid>
-      <pubDate>Tue, 10 Nov 2026 01:51:00 -0500</pubDate>
-      <description>Rep. Thomas Massie introduced eight articles of impeachment against Defense Secretary Pete Hegseth.</description>
-      <enclosure url="https://pointnorthnews.com/hegseth-pentagon-gavel-illustration.jpg" length="152650" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/hegseth-pentagon-gavel-illustration.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
