@@ -25,6 +25,7 @@
 # clean-urls:start (written by tools/update_seo.py)
 /index.html / 301
 /about.html /about 301
+/advertise.html /advertise 301
 /archive.html /archive 301
 /business.html /business 301
 /contact.html /contact 301
