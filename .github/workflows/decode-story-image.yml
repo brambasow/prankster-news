@@ -1,0 +1,25 @@
+name: decode-story-image
+on:
+  push:
+    branches: [add-firing-squad-opinion]
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode the base64 text into the JPEG
+        run: |
+          if head -c 4 firing-squad-debate.jpg | grep -q '^/9j/'; then
+            base64 -d firing-squad-debate.jpg > /tmp/img.jpg
+            file /tmp/img.jpg
+            mv /tmp/img.jpg firing-squad-debate.jpg
+            git config user.name "brambasow"
+            git config user.email "social@pranksternews.com"
+            git add firing-squad-debate.jpg
+            git commit -m "Decode the firing squad illustration to JPEG"
+            git push
+          else
+            echo "already binary or missing"
+          fi
