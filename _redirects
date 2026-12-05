@@ -1,5 +1,3 @@
-# Remove trailing slashes (safe)
-/:path/ /:path 301
 /weather /opinion 301
 /weather.html /opinion 301
 /science /opinion 301
@@ -104,3 +102,7 @@
 /stories/world-ukraine-2026.html /stories/world-ukraine-2026 301
 /stories/world-war-at-pump.html /stories/world-war-at-pump 301
 # clean-urls:end
+# Dynamic rules go last: Cloudflare counts every rule after the first
+# placeholder/splat rule as dynamic (limit 100), so static rules must come first.
+# Remove trailing slashes (safe)
+/:path/ /:path 301
