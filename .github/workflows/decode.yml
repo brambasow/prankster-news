@@ -1,0 +1,25 @@
+name: decode-story-image
+on:
+  push:
+    branches: [add-two-wrongs-column]
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode the base64 text into the JPEG
+        run: |
+          if head -c 4 two-wrongs-column.jpg | grep -q '^/9j/'; then
+            base64 -d two-wrongs-column.jpg > /tmp/img.jpg
+            file /tmp/img.jpg
+            mv /tmp/img.jpg two-wrongs-column.jpg
+            git config user.name "brambasow"
+            git config user.email "social@pranksternews.com"
+            git add two-wrongs-column.jpg
+            git commit -m "Decode the two-wrongs column illustration to JPEG"
+            git push
+          else
+            echo "already binary or missing"
+          fi
