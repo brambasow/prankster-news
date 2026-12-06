@@ -13,6 +13,8 @@ listing, and writes:
     sitemap.xml        every public page, clean URLs, lastmod from the story date
     sitemap-news.xml   Google News sitemap of stories published in the last 48 hours
     feed.xml           RSS 2.0 of the 30 newest stories
+    llms.txt           plain-text site summary for AI assistants (llmstxt.org)
+    <key>.txt          IndexNow ownership key (see tools/indexnow.py)
 
 404.html is not a
 sitemap, news-sitemap, or feed entry. A story whose <head> carries
@@ -32,6 +34,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
+from urllib.parse import urlparse
 from xml.sax.saxutils import escape as xml_escape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,6 +45,7 @@ from site_config import (  # noqa: E402
     FORMER_DOMAINS,
     FORMER_EMAILS,
     FORMER_NAMES,
+    INDEXNOW_KEY,
     SAME_AS,
     SITE,
     SITE_DOMAIN,
@@ -1212,6 +1216,98 @@ def write_robots() -> None:
         path.write_text(new, encoding="utf-8")
 
 
+LLMS_LATEST = 12
+LLMS_SECTIONS = [
+    ("world.html", "World"),
+    ("us.html", "U.S."),
+    ("politics.html", "Politics"),
+    ("business.html", "Business"),
+    ("tech.html", "Technology"),
+    ("sports.html", "Sports"),
+    ("leisure.html", "Life & Leisure"),
+    ("opinion.html", "Opinion"),
+]
+
+
+def llms_blurb(text: str, limit: int = 220) -> str:
+    text = re.sub(r"\s+", " ", text).strip()
+    if len(text) <= limit:
+        return text
+    cut = text[:limit].rsplit(" ", 1)[0].rstrip(",;:")
+    return cut + "…"
+
+
+def write_llms_txt(stories: list[Story]) -> None:
+    """Write llms.txt (llmstxt.org format) so AI assistants get a plain summary of the site."""
+    lines = [
+        f"# {SITE_NAME}",
+        "",
+        f"> {SITE_NAME} is an independent digital news site based in Bowling Green, Ohio. "
+        "It covers world, U.S., politics, business, technology, sports, and life and leisure, "
+        "with a labeled opinion section and a few daily games.",
+        "",
+        "Our news stories are straight news: what happened, why it matters, and where the facts come from. "
+        "Key facts are confirmed with at least two independent news outlets or official records, "
+        "stories are written in our own words, and each news story ends with links to its sources. "
+        "Commentary is labeled Opinion and kept in its own section. "
+        'AI-generated images are labeled "AI-generated illustration".',
+        "",
+        "## Sections",
+        "",
+    ]
+    for relpath, label in LLMS_SECTIONS:
+        desc = get_meta(split_head(read_text(ROOT / relpath))[0], "name", "description") or ""
+        lines.append(f"- [{label}]({clean_url(relpath)}): {html.unescape(desc)}".rstrip(": "))
+    lines += [
+        f"- [Games]({clean_url('games.html')}): A few daily games",
+        f"- [Archive]({clean_url('archive.html')}): Every story published, newest first",
+        "",
+        "## Latest stories",
+        "",
+    ]
+    opinion_slugs = set(story_slugs(read_text(ROOT / "opinion.html")))
+    for story in stories[:LLMS_LATEST]:
+        tag = "Opinion. " if story.slug in opinion_slugs else ""
+        lines.append(f"- [{story.headline}]({story.url}): {tag}{llms_blurb(story.description)}")
+    lines += [
+        "",
+        "## About and policies",
+        "",
+        f"- [About {SITE_NAME}]({SITE}/about): Who we are, editorial standards, how we use AI, corrections policy",
+        f"- [Editorial standards]({SITE}/about#editorial): Two-source verification, our own words, sources listed, news and opinion kept separate",
+        f"- [How we use AI]({SITE}/about#ai): Where AI tools are used and where people check the facts",
+        f"- [Corrections]({SITE}/about#corrections): How to report an error and how we correct it",
+        f"- [Founder and editor]({AUTHOR_PAGE}): Bram Basow, founder and editor",
+        f"- [Contact]({clean_url('contact.html')}): News tips, corrections and general questions ({EMAIL})",
+        f"- [Advertise with us]({clean_url('advertise.html')}): Sponsorships for local businesses",
+        "",
+        "## Feeds and sitemaps",
+        "",
+        f"- [RSS feed]({FEED_PATH}): The {RSS_LIMIT} newest stories",
+        f"- [Sitemap]({SITE}/sitemap.xml): Every public page and story",
+        f"- [News sitemap]({SITE}/sitemap-news.xml): Stories from the last 48 hours",
+        "",
+        "## Optional",
+        "",
+        f"- [Privacy policy]({clean_url('privacy.html')})",
+        f"- [Terms of use]({clean_url('terms.html')})",
+    ]
+    lines.append("- [Newsletter](https://pointnorthnews.beehiiv.com/subscribe): Subscribe by email")
+    for url in SAME_AS:
+        host = urlparse(url).netloc.removeprefix("www.")
+        name = {"bsky.app": "Bluesky", "linkedin.com": "LinkedIn", "x.com": "X"}.get(host, host)
+        lines.append(f"- [{name}]({url}): Our {name} profile")
+    write_text(ROOT / "llms.txt", "\n".join(lines) + "\n")
+
+
+def write_indexnow_key() -> None:
+    """Serve the IndexNow ownership key at /<key>.txt."""
+    for old in ROOT.glob("[0-9a-f]" * 32 + ".txt"):
+        if old.stem != INDEXNOW_KEY:
+            old.unlink()
+    write_text(ROOT / f"{INDEXNOW_KEY}.txt", INDEXNOW_KEY + "\n")
+
+
 def main() -> None:
     rewrite_former_domain()
     all_stories = load_stories()
@@ -1228,6 +1324,8 @@ def main() -> None:
     write_sitemap(stories, pages)
     recent = write_news_sitemap(stories)
     write_feed(stories)
+    write_llms_txt(stories)
+    write_indexnow_key()
     print(f"stories: {len(stories)}")
     if hidden:
         print("noindex (unlisted):", ", ".join(hidden))
