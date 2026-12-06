@@ -1,0 +1,58 @@
+# Point North News
+
+> Point North News is an independent digital news site based in Bowling Green, Ohio. It covers world, U.S., politics, business, technology, sports, and life and leisure, with a labeled opinion section and a few daily games.
+
+Our news stories are straight news: what happened, why it matters, and where the facts come from. Key facts are confirmed with at least two independent news outlets or official records, stories are written in our own words, and each news story ends with links to its sources. Commentary is labeled Opinion and kept in its own section. AI-generated images are labeled "AI-generated illustration".
+
+## Sections
+
+- [World](https://pointnorthnews.com/world): World news covering global events, international affairs, and breaking stories from Point North News.
+- [U.S.](https://pointnorthnews.com/us): U.S. news covering national events, domestic affairs, and stories from across the United States.
+- [Politics](https://pointnorthnews.com/politics): Breaking politics news, elections, policy, and government updates from Point North News.
+- [Business](https://pointnorthnews.com/business): Latest business news, earnings, markets, and economic updates from Point North News.
+- [Technology](https://pointnorthnews.com/tech): Technology news, AI, startups, and innovation coverage from Point North News.
+- [Sports](https://pointnorthnews.com/sports): Sports news, scores, and stories covering major leagues and teams from Point North News.
+- [Life & Leisure](https://pointnorthnews.com/leisure): Life and leisure stories from Point North News.
+- [Opinion](https://pointnorthnews.com/opinion): Opinion columns and analysis from Point North News: argued pieces on politics, the courts and policy, backed by linked reporting and polling.
+- [Games](https://pointnorthnews.com/games): A few daily games
+- [Archive](https://pointnorthnews.com/archive): Every story published, newest first
+
+## Latest stories
+
+- [Two Wrongs Still Don’t Make a Right](https://pointnorthnews.com/stories/us-two-wrongs-death-penalty): Opinion. The Army is set to shoot Nidal Hasan this weekend. A publisher in Ohio explains why killing a killer settles nothing, and why the numbers back him up.
+- [The Firing Squad Is Back at Fort Hood. Is It Necessary?](https://pointnorthnews.com/stories/us-firing-squad-debate): Opinion. The Army plans to shoot Nidal Hasan on Saturday, the military’s first execution in 65 years. Supporters call the method quicker than lethal injection, critics say no method makes an execution humane, and Ohio points to…
+- [Traders Expect Trump to Sign the Second Epstein Bill. The Evidence Says Don’t Count on It](https://pointnorthnews.com/stories/politics-epstein-bill-veto-odds): Opinion. Kalshi traders priced an 85 percent chance the bill becomes law this year after Congress passed it; it was at 77 percent Thursday evening. But the Justice Department opposes it, the White House will not say yes, and the…
+- [How the 12-Team Playoff Field Shakes Out This Weekend, and What Toledo Needs to Get In](https://pointnorthnews.com/stories/sports-cfp-scenarios-toledo): Ohio State is already out. Toledo still has a path to the one automatic bid reserved for a Group of Six team, but winning the MAC title is only the first result the Rockets need.
+- [Warren Buffett Dies at 96, Remembered Most for the Fortune He Gave Away](https://pointnorthnews.com/stories/business-warren-buffett-tribute): The Omaha investor who built Berkshire Hathaway gave away tens of billions of dollars in stock and left nearly all of the rest to his three children to give away by the end of 2034. His last public message asked readers…
+- [NFL Week 13 Matchups](https://pointnorthnews.com/stories/sports-nfl-week13): The Browns turn to Shedeur Sanders against the first-place Bengals after losing Deshaun Watson for the season. Thursday night opens a week packed with playoff races.
+- [Washington Is Suing 12 States to Protect a Market the Trump Family Has Money In](https://pointnorthnews.com/stories/politics-kalshi-state-suits): Opinion. Federal lawyers have taken a dozen states to court to defend Kalshi, Polymarket and their rivals. With the president's eldest son tied to both companies, the campaign looks less like law enforcement and more like…
+- [Behind the Gates, Trump Officials Move to Army Bases](https://pointnorthnews.com/stories/politics-officials-military-bases): Opinion. The threats against officials are real. But an administration that governs from behind military fences owes the public straight answers.
+- [The Trump Family Bet on Prediction Markets. Then Washington Changed the Odds.](https://pointnorthnews.com/stories/politics-trump-prediction-markets): Opinion. Donald Trump Jr. took a Kalshi stake a week before the inauguration, and his firm has since put about $300 million into Polymarket, while his father's administration cleared the industry's path. It may be legal. It is…
+- [NFL Week 12 Matchups](https://pointnorthnews.com/stories/sports-nfl-thanksgiving-week12): The Bears, Eagles and Bills each won late on Thursday. Black Friday starts a weekend that includes a 49ers-Seahawks showdown and a Monday night race in the NFC South.
+- [The Supreme Court Needs Term Limits, and Democrats Finally Have a Real Opening](https://pointnorthnews.com/stories/politics-scotus-term-limits): Opinion. About eight in ten Americans want fixed terms for the justices. Democrats will soon hold at least 258 House seats and 56 Senate seats, enough to pass an 18-year plan in the House and force the issue in the Senate…
+- [Your Pay Compared to the CEO's of Top US Companies](https://pointnorthnews.com/stories/business-ceo-pay): The typical S&P 500 CEO made $17.7 million in 2025, about 200 times the median worker. See CEO pay by industry and age, and what's driving the gap.
+
+## About and policies
+
+- [About Point North News](https://pointnorthnews.com/about): Who we are, editorial standards, how we use AI, corrections policy
+- [Editorial standards](https://pointnorthnews.com/about#editorial): Two-source verification, our own words, sources listed, news and opinion kept separate
+- [How we use AI](https://pointnorthnews.com/about#ai): Where AI tools are used and where people check the facts
+- [Corrections](https://pointnorthnews.com/about#corrections): How to report an error and how we correct it
+- [Founder and editor](https://pointnorthnews.com/author/bram-basow): Bram Basow, founder and editor
+- [Contact](https://pointnorthnews.com/contact): News tips, corrections and general questions (tips@pointnorthnews.com)
+- [Advertise with us](https://pointnorthnews.com/advertise): Sponsorships for local businesses
+
+## Feeds and sitemaps
+
+- [RSS feed](https://pointnorthnews.com/feed.xml): The 30 newest stories
+- [Sitemap](https://pointnorthnews.com/sitemap.xml): Every public page and story
+- [News sitemap](https://pointnorthnews.com/sitemap-news.xml): Stories from the last 48 hours
+
+## Optional
+
+- [Privacy policy](https://pointnorthnews.com/privacy)
+- [Terms of use](https://pointnorthnews.com/terms)
+- [Newsletter](https://pointnorthnews.beehiiv.com/subscribe): Subscribe by email
+- [Bluesky](https://bsky.app/profile/pointnorthnews.com): Our Bluesky profile
+- [LinkedIn](https://www.linkedin.com/company/pointnorthnews): Our LinkedIn profile
+- [X](https://x.com/PranksterNewsHQ): Our X profile

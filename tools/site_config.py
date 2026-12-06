@@ -26,3 +26,7 @@ SAME_AS = [                                # existing social profiles; update wh
     "https://www.linkedin.com/company/pointnorthnews",
     "https://x.com/PranksterNewsHQ",
 ]
+
+# IndexNow (Bing, Yandex and others). The key is public by design: it must be served
+# at /<key>.txt so search engines can confirm we own the host. tools/indexnow.py pings with it.
+INDEXNOW_KEY = "5d8c1f0e7b3a4c29a6e41b7f90d2c385"
