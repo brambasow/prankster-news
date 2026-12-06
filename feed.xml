@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 05 Dec 2026 13:20:00 -0500</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 18:25:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Eisenkot Says He Has Formed a Government, Setting Up a Knesset Vote to Replace Netanyahu</title>
+      <link>https://pointnorthnews.com/stories/world-eisenkot-prime-minister</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/world-eisenkot-prime-minister</guid>
+      <pubDate>Sun, 06 Dec 2026 18:25:00 -0500</pubDate>
+      <description>The Yashar leader told President Herzog with less than three hours left on his mandate. He will lead a minority government that depends on outside support from Arab parties, and talks with the ultra-Orthodox United Torah Judaism party are still open.</description>
+      <enclosure url="https://pointnorthnews.com/eisenkot-prime-minister.jpg" length="177732" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/eisenkot-prime-minister.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Two Wrongs Still Don’t Make a Right</title>
       <link>https://pointnorthnews.com/stories/us-two-wrongs-death-penalty</link>
@@ -267,15 +276,6 @@
       <description>Two days of U.S.-mediated talks between Ukraine and Russia in Abu Dhabi ended Wednesday with an agreement in principle on a large prisoner exchange.</description>
       <enclosure url="https://pointnorthnews.com/zelensky-putin.jpg" length="57231" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/zelensky-putin.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>House Republicans Come to Hegseth Rescue</title>
-      <link>https://pointnorthnews.com/stories/politics-hegseth-vote</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-hegseth-vote</guid>
-      <pubDate>Wed, 11 Nov 2026 10:14:00 -0500</pubDate>
-      <description>House Republicans blocked a vote on impeaching Defense Secretary Pete Hegseth on Tuesday, 211–204.</description>
-      <enclosure url="https://pointnorthnews.com/house-chamber-illustration.jpg" length="246126" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/house-chamber-illustration.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
