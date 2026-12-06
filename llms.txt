@@ -55,4 +55,4 @@ Our news stories are straight news: what happened, why it matters, and where the
 - [Newsletter](https://pointnorthnews.beehiiv.com/subscribe): Subscribe by email
 - [Bluesky](https://bsky.app/profile/pointnorthnews.com): Our Bluesky profile
 - [LinkedIn](https://www.linkedin.com/company/pointnorthnews): Our LinkedIn profile
-- [X](https://x.com/PranksterNewsHQ): Our X profile
+- [X](https://x.com/PointNorthHQ): Our X profile
