@@ -322,3 +322,62 @@ html{scroll-behavior:smooth}
   color:#faf6ed;
 }
 .lx-house + .lx-strip,.lx-house + .lx-row{margin-top:44px}
+
+/* Site-wide newsletter signup, placed just above the footer.
+   491px is the narrowest cap that keeps the form heading and dek on
+   one line on desktop now that the Beehiiv form fills the iframe.
+   Narrower widths (420–480) wrap the dek or the heading. Mobile is
+   unchanged: the column shrinks to the page width minus 20px gutters. */
+.pn-signup{
+  background:#fff;
+  border-top:2px solid #111;
+  margin:60px 0 0;
+  /* padding-top + the form's 16px inner pad equals padding-bottom,
+     so space above the heading matches space below the fallback link. */
+  padding:24px 20px 40px;
+  text-align:center;
+}
+.pn-signup-inner{
+  width:100%;
+  max-width:491px;
+  margin:0 auto;
+}
+.pn-signup-inner iframe,
+.pn-signup-inner [data-beehiiv-form]{
+  display:block;
+  width:100%;
+  max-width:100%;
+  margin:0 auto;
+}
+/* No extra margin: Beehiiv's 16px form padding is already the gap
+   between the Subscribe button and this fallback link. */
+.pn-signup-fallback{
+  margin:0;
+  color:#777;
+  font-size:.9rem;
+  line-height:1.45;
+  text-align:center;
+}
+.pn-signup-fallback a{
+  color:#d7263d;
+  text-decoration:none;
+}
+.pn-signup-fallback a:hover,
+.pn-signup-fallback a:focus-visible{
+  text-decoration:underline;
+  text-underline-offset:2px;
+}
+/* Footer already has a 60px top margin; the signup section now supplies that gap. */
+.pn-signup + footer{margin-top:0}
+@media (max-width:700px){
+  .pn-signup{margin-top:44px;padding:20px 20px 36px}
+}
+
+footer .footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:center;
+  row-gap:8px;
+}
+footer .footer-links a{white-space:nowrap}
