@@ -45,12 +45,14 @@ from site_config import (  # noqa: E402
     FORMER_DOMAINS,
     FORMER_EMAILS,
     FORMER_NAMES,
+    FORMER_TWITTER_HANDLES,
     INDEXNOW_KEY,
     SAME_AS,
     SITE,
     SITE_DOMAIN,
     SITE_NAME,
     TWITTER_SITE,
+    TWITTER_URL,
 )
 
 OG_IMAGE = f"{SITE}/og.jpg"
@@ -1178,6 +1180,39 @@ def update_not_found_page(stories: list[Story]) -> None:
     write_text(path, updated)
 
 
+def rewrite_former_twitter() -> None:
+    """Move old X/Twitter profile URLs and @handles to the configured account.
+
+    Updates footer social links, twitter:site (and twitter:creator, if present),
+    and any other hand-written profile URLs. No-op when a former handle already
+    matches TWITTER_SITE. Leaves Bluesky and LinkedIn links alone.
+    """
+    current_handle = TWITTER_SITE.lstrip("@")
+    handle_at = TWITTER_SITE if TWITTER_SITE.startswith("@") else f"@{current_handle}"
+    for path in sorted(ROOT.rglob("*.html")):
+        if ".git" in path.parts:
+            continue
+        text = read_text(path)
+        new = text
+        for old in FORMER_TWITTER_HANDLES:
+            if old.lower() == current_handle.lower():
+                continue
+            new = re.sub(
+                rf"https://(?:www\.)?(?:x|twitter)\.com/{re.escape(old)}\b",
+                TWITTER_URL,
+                new,
+                flags=re.I,
+            )
+            new = re.sub(
+                rf"(?<![\w])@{re.escape(old)}\b",
+                handle_at,
+                new,
+                flags=re.I,
+            )
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+
+
 def rewrite_former_domain() -> None:
     """Move hand-written mentions of an old domain/mailbox to the configured ones.
 
@@ -1309,6 +1344,7 @@ def write_indexnow_key() -> None:
 
 
 def main() -> None:
+    rewrite_former_twitter()
     rewrite_former_domain()
     all_stories = load_stories()
     pages = update_documents(all_stories)

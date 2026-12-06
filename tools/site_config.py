@@ -8,7 +8,8 @@ mailbox moves), then run:
 
 update_seo.py rewrites canonical, og:url, og:image, JSON-LD, sitemap.xml,
 sitemap-news.xml, feed.xml and the robots.txt Sitemap lines from these values.
-Hand-written mentions of the old domain and mailbox (privacy, terms, author JSON-LD) are rewritten too.
+Hand-written mentions of the old domain, mailbox, and former X handle
+(privacy, terms, author JSON-LD, footer links, twitter:site) are rewritten too.
 """
 
 SITE_NAME = "Point North News"
@@ -18,13 +19,15 @@ SITE = f"https://{SITE_DOMAIN}"
 FORMER_EMAILS = ["tips@pranksternews.com"]  # rewritten to EMAIL on every page when EMAIL changes
 FORMER_DOMAINS = ["pranksternews.com"]    # absolute URLs on these hosts are rewritten to SITE when update_seo.py runs
 EMAIL = "tips@pointnorthnews.com"          # editorial mailbox shown on About/Contact/Privacy/Terms
-TWITTER_SITE = "@PranksterNewsHQ"          # existing X account; change when a Point North News handle exists
+TWITTER_SITE = "@PointNorthHQ"             # official X account
+TWITTER_URL = f"https://x.com/{TWITTER_SITE.lstrip('@')}"
+FORMER_TWITTER_HANDLES = ["PranksterNewsHQ"]  # profile URLs and @handles rewritten when update_seo.py runs
 BLUESKY_HANDLE = "@pointnorthnews.com"
 BLUESKY_URL = "https://bsky.app/profile/pointnorthnews.com"
-SAME_AS = [                                # existing social profiles; update when handles are renamed
+SAME_AS = [                                # official social profiles; update when handles are renamed
     BLUESKY_URL,
     "https://www.linkedin.com/company/pointnorthnews",
-    "https://x.com/PranksterNewsHQ",
+    TWITTER_URL,
 ]
 
 # IndexNow (Bing, Yandex and others). The key is public by design: it must be served
