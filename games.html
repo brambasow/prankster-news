@@ -1382,13 +1382,64 @@
       updatePongStatus();
     }
 
-    // Mouse tracking that works even when cursor is outside the canvas
-    document.addEventListener('mousemove', function(e) {
-      if (document.getElementById('pong-game').style.display === 'none') return;
+    // Pointer tracking (mouse, touch and pen). Mouse works even when the cursor is
+    // outside the canvas; touch/pen only steers the paddle while the finger is on the court.
+    // The Y position is scaled from the displayed (CSS) size to the canvas's internal size,
+    // so it stays correct when the court is shrunk to fit a phone screen.
+    let pongTouchId = null;
+    function pongPointerY(e) {
       const rect = canvas.getBoundingClientRect();
-      // Map mouse Y relative to canvas even if mouse is left/right of it
-      mouseY = e.clientY - rect.top;
+      const cs = getComputedStyle(canvas);
+      const bt = parseFloat(cs.borderTopWidth) || 0;
+      const bb = parseFloat(cs.borderBottomWidth) || 0;
+      const innerH = rect.height - bt - bb;
+      if (innerH <= 0) return null;
+      return (e.clientY - rect.top - bt) * (canvas.height / innerH);
+    }
+    function pongIsVisible() {
+      return document.getElementById('pong-game').style.display !== 'none';
+    }
+    canvas.addEventListener('pointerdown', function(e) {
+      if (!pongIsVisible()) return;
+      if (e.pointerType !== 'mouse') {
+        pongTouchId = e.pointerId;
+        try { canvas.setPointerCapture(e.pointerId); } catch (err) {}
+        if (e.cancelable) e.preventDefault();
+      }
+      const y = pongPointerY(e);
+      if (y !== null) mouseY = y;
+    }, { passive: false });
+    document.addEventListener('pointermove', function(e) {
+      if (!pongIsVisible()) return;
+      if (e.pointerType !== 'mouse' && e.pointerId !== pongTouchId) return;
+      const y = pongPointerY(e);
+      if (y !== null) mouseY = y;
     });
+    function pongEndTouch(e) {
+      if (e.pointerId === pongTouchId) pongTouchId = null;
+    }
+    document.addEventListener('pointerup', pongEndTouch);
+    document.addEventListener('pointercancel', pongEndTouch);
+    // Fallback for browsers without Pointer Events
+    if (!window.PointerEvent) {
+      document.addEventListener('mousemove', function(e) {
+        if (!pongIsVisible()) return;
+        const y = pongPointerY(e);
+        if (y !== null) mouseY = y;
+      });
+      canvas.addEventListener('touchstart', function(e) {
+        if (!pongIsVisible() || !e.touches.length) return;
+        if (e.cancelable) e.preventDefault();
+        const y = pongPointerY(e.touches[0]);
+        if (y !== null) mouseY = y;
+      }, { passive: false });
+      canvas.addEventListener('touchmove', function(e) {
+        if (!pongIsVisible() || !e.touches.length) return;
+        if (e.cancelable) e.preventDefault();
+        const y = pongPointerY(e.touches[0]);
+        if (y !== null) mouseY = y;
+      }, { passive: false });
+    }
 
     window.addEventListener('keydown', e => { keys[e.key] = true; });
     window.addEventListener('keyup', e => { keys[e.key] = false; });
