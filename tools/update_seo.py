@@ -7,7 +7,7 @@ Usage (from the site root):
 
 Reads stories/*.html for headlines, descriptions, images, and the visible
 byline timestamp. Rewrites canonical, social, and NewsArticle JSON-LD tags
-in each page <head>, adds any published story missing from the archive
+in each page <head>, rewrites the archive list as every indexable story, newest first
 listing, and writes:
 
     sitemap.xml        every public page, clean URLs, lastmod from the story date
@@ -846,40 +846,23 @@ def update_page_head(head: str, url: str, *, social: bool) -> str:
 
 
 def ensure_archive_listing(document: str, stories: list[Story]) -> str:
+    """Rewrite the archive list as every indexable story, newest first.
+
+    Older versions only inserted missing stories, so a story later marked
+    noindex stayed on the archive page and Google kept finding it.
+    """
     match = re.search(r'(<ul class="archive-list">)(.*?)(</ul>)', document, re.S)
     if not match:
         raise SystemExit("archive.html is missing ul.archive-list")
-    inner = match.group(2)
-    listed = set(story_slugs(inner))
-    missing = [story for story in stories if story.slug not in listed]
-    if not missing:
-        return document
-    # Newest first, matching the existing list. Insert each missing story
-    # before the first entry that is strictly older.
-    items = list(re.finditer(r"[ \t]*<li>.*?</li>", inner, re.S))
-    by_slug = {story.slug: story for story in stories}
-    for story in sorted(missing, key=lambda item: item.published, reverse=True):
-        block = (
+    items = []
+    for story in stories:
+        items.append(
             "        <li>\n"
-            f'          <a href="/stories/{story.slug}">{html.escape(story.headline)}</a>\n'
-            f'          <div class="meta">{html.escape(story.display_date)}</div>\n'
+            f'          <a href="/stories/{story.slug}">{html.escape(story.headline, quote=False)}</a>\n'
+            f'          <div class="meta">{html.escape(story.display_date, quote=False)}</div>\n'
             "        </li>"
         )
-        insert_at = None
-        for item in items:
-            slug_match = re.search(STORY_LINK_RE, item.group(0))
-            if not slug_match:
-                continue
-            other = by_slug.get(slug_match.group(1))
-            if other and other.published < story.published:
-                insert_at = item.start()
-                break
-        if insert_at is None:
-            insert_at = items[-1].end() if items else len(inner)
-            inner = inner[:insert_at] + "\n" + block + inner[insert_at:]
-        else:
-            inner = inner[:insert_at] + block + "\n" + inner[insert_at:]
-        items = list(re.finditer(r"[ \t]*<li>.*?</li>", inner, re.S))
+    inner = "\n" + "\n".join(items) + "\n      "
     return document[: match.start()] + match.group(1) + inner + match.group(3) + document[match.end() :]
 
 
