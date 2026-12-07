@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 07:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 07:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Georgia Takes the No. 1 Seed as the College Football Playoff Bracket Is Set</title>
+      <link>https://pointnorthnews.com/stories/sports-cfp-bracket</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/sports-cfp-bracket</guid>
+      <pubDate>Tue, 08 Dec 2026 07:00:00 -0500</pubDate>
+      <description>The selection committee gave first-round byes to Georgia, undefeated Utah, Notre Dame and Wake Forest. Campus-site games begin Dec. 18, and the national championship is Jan. 25 in Las Vegas.</description>
+      <enclosure url="https://pointnorthnews.com/cfp-bracket.jpg" length="109432" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/cfp-bracket.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>What the New Permitting Law Could Mean for Your Electric Bill</title>
       <link>https://pointnorthnews.com/stories/us-permitting-reform</link>
@@ -267,15 +276,6 @@
       <description>Routine gutter maintenance is one of the best ways to protect a home from water damage that can compromise its structure, exterior, and longevity.</description>
       <enclosure url="https://pointnorthnews.com/gutters.jpg" length="234162" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/gutters.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>The Price of Keeping a Democrat Majority in Congress</title>
-      <link>https://pointnorthnews.com/stories/politics-democrat-majority</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-democrat-majority</guid>
-      <pubDate>Thu, 12 Nov 2026 20:04:00 -0500</pubDate>
-      <description>Democrats take control of both the House and Senate on January 3rd with a clear mandate on costs and the Iran war, but limited ability to force outcomes beyond a presidential veto.</description>
-      <enclosure url="https://pointnorthnews.com/senate-map.jpg" length="95269" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/senate-map.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
