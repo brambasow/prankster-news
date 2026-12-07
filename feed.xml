@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 07 Dec 2026 12:40:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 07:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Does Your Joint Supplement Affect Your Memory? What the Research Says</title>
+      <link>https://pointnorthnews.com/stories/leisure-glucosamine-dementia</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/leisure-glucosamine-dementia</guid>
+      <pubDate>Tue, 08 Dec 2026 07:00:00 -0500</pubDate>
+      <description>A University of Florida study published in June linked glucosamine to faster decline in people who already had memory problems. Other research points the other way. Here's what is known — and what isn't.</description>
+      <enclosure url="https://pointnorthnews.com/glucosamine-dementia.jpg" length="113528" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/glucosamine-dementia.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Georgia Takes the No. 1 Seed as the College Football Playoff Bracket Is Set</title>
       <link>https://pointnorthnews.com/stories/sports-cfp-bracket</link>
@@ -267,15 +276,6 @@
       <description>The leaders of the world's three biggest nuclear powers plan to sit down together for the first time.</description>
       <enclosure url="https://pointnorthnews.com/trilateral-summit.jpg" length="157790" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/trilateral-summit.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>How Clean Gutters Can Protect Your Home</title>
-      <link>https://pointnorthnews.com/stories/leisure-gutters</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/leisure-gutters</guid>
-      <pubDate>Fri, 13 Nov 2026 17:03:00 -0500</pubDate>
-      <description>Routine gutter maintenance is one of the best ways to protect a home from water damage that can compromise its structure, exterior, and longevity.</description>
-      <enclosure url="https://pointnorthnews.com/gutters.jpg" length="234162" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/gutters.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
