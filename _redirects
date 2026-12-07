@@ -105,7 +105,14 @@
 /stories/world-ukraine-2026.html /stories/world-ukraine-2026 301
 /stories/world-war-at-pump.html /stories/world-war-at-pump 301
 # clean-urls:end
+# /stories is a folder of pages, not a page. Google crawls it as the parent of
+# every /stories/<slug> URL; send it to the archive instead of a 404.
+/stories /archive 301
+/stories/ /archive 301
+# /index.html is covered above; /index was a temporary 307 from asset handling.
+/index / 301
 # Dynamic rules go last: Cloudflare counts every rule after the first
 # placeholder/splat rule as dynamic (limit 100), so static rules must come first.
-# Remove trailing slashes (safe)
-/:path/ /:path 301
+# Remove trailing slashes at every path depth. /:path/ only matches one segment,
+# so /stories/<slug>/ was falling through to a temporary 307.
+/*/ /:splat 301
