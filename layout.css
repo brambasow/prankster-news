@@ -408,3 +408,8 @@ img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;backgro
 @media (min-width:1001px){
   .lx-front .lx-lead img[src$="glucosamine-dementia.jpg"]{object-fit:contain;object-position:center;background:url("data:image/webp;base64,UklGRmIBAABXRUJQVlA4TFYBAAAvX0AAAM1lRP9jIZBN8RdARNo2hYP3L/A61LZtw9D/P+yUof+ByIsxAFXwAXZtu6qqneyDu1MAhdA0lTjf8Nz9XUkyoAqIbRtJkqju3fvyz/Z2qiBGkiSpyR5+/LcSD0DanlCYtAHT3VeO709Nvjrvatv2Zuo12PdXt3VOdW4WM7OJrqdXHmf/omnL19rprfwPO8nG+3p+/BdS7dLcVtG36gcPUoEQRVGTSBMulAQhAicSKXKDWTzLwl1BFV1EgEQDLim5sLGY1enO6Zdll+y29txGjSwnAFHj/OG513w/r+q/v3PLzsn31ru5z+vfy67SxtYB0ChMKSYmitW8qRKNldiGhBRUWpBBgK4Ah/B3Ist3ElL/70U/x68SOWzqJuHFwCJKVmXjQrzaTiJrubVWCFOiREGbBlJ2iVlqBIQL1IsW7EYDLN4mF85x568IkGteH20h5go=") center/100% 100% no-repeat}
 }
+
+/* Show the NFL Week 14 picture whole in the home lead on desktop (no cropping). */
+@media (min-width:1001px){
+  .lx-front .lx-lead img[src$="nfl-week14.jpg"]{object-fit:contain;object-position:center;background:#0f1014}
+}
