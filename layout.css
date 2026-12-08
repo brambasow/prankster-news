@@ -413,3 +413,8 @@ img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;backgro
 @media (min-width:1001px){
   .lx-front .lx-lead img[src$="nfl-week14.jpg"]{object-fit:contain;object-position:center;background:#0f1014}
 }
+
+/* Show the Ocasio-Cortez Senate picture whole in the home lead on desktop (no cropping). */
+@media (min-width:1001px){
+  .lx-front .lx-lead img[src$="ocasio-cortez-senate-2028.jpg"]{object-fit:contain;object-position:center;background:#27324d}
+}
