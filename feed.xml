@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 17:20:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 18:40:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Ocasio-Cortez Says She Will Run for Schumer’s Senate Seat in 2028</title>
+      <link>https://pointnorthnews.com/stories/politics-ocasio-cortez-senate-2028</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-ocasio-cortez-senate-2028</guid>
+      <pubDate>Tue, 08 Dec 2026 18:40:00 -0500</pubDate>
+      <description>The New York Democrat said Tuesday she will seek the seat Chuck Schumer is giving up, forgoing a presidential run. Her formal launch comes in the new year.</description>
+      <enclosure url="https://pointnorthnews.com/ocasio-cortez-senate-2028.jpg" length="110958" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/ocasio-cortez-senate-2028.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>NFL Week 14 Matchups</title>
       <link>https://pointnorthnews.com/stories/sports-nfl-week14</link>
@@ -267,15 +276,6 @@
       <description>Dog owners have long said their pets make life better.</description>
       <enclosure url="https://pointnorthnews.com/mans-best-friend.jpg" length="227001" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/mans-best-friend.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Meta in the Spotlight as Italy Fines €805 Million for Accessing Users' Photos Without Consent</title>
-      <link>https://pointnorthnews.com/stories/tech-meta-italy-fine</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/tech-meta-italy-fine</guid>
-      <pubDate>Sat, 14 Nov 2026 23:04:00 -0500</pubDate>
-      <description>Italy's data protection authority has fined Meta €805 million (about $887 million) after finding that the Facebook app for Android accessed photos, videos and their metadata on Italian users' phones without specific consent.</description>
-      <enclosure url="https://pointnorthnews.com/meta-italy-fine.jpg" length="150261" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/meta-italy-fine.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
