@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 07:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 17:20:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NFL Week 14 Matchups</title>
+      <link>https://pointnorthnews.com/stories/sports-nfl-week14</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/sports-nfl-week14</guid>
+      <pubDate>Tue, 08 Dec 2026 17:20:00 -0500</pubDate>
+      <description>Shedeur Sanders and the Browns host the Falcons, the Bengals host the Chiefs, and the Vikings visit the Patriots on Thursday night to open Week 14.</description>
+      <enclosure url="https://pointnorthnews.com/nfl-week14.jpg" length="170067" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/nfl-week14.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Does Your Joint Supplement Affect Your Memory? What the Research Says</title>
       <link>https://pointnorthnews.com/stories/leisure-glucosamine-dementia</link>
@@ -267,15 +276,6 @@
       <description>Italy's data protection authority has fined Meta €805 million (about $887 million) after finding that the Facebook app for Android accessed photos, videos and their metadata on Italian users' phones without specific consent.</description>
       <enclosure url="https://pointnorthnews.com/meta-italy-fine.jpg" length="150261" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/meta-italy-fine.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Trump, Xi and Putin to Meet in Shenzhen in First-Ever Three-Way Summit</title>
-      <link>https://pointnorthnews.com/stories/world-trilateral-summit</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/world-trilateral-summit</guid>
-      <pubDate>Sat, 14 Nov 2026 21:32:00 -0500</pubDate>
-      <description>The leaders of the world's three biggest nuclear powers plan to sit down together for the first time.</description>
-      <enclosure url="https://pointnorthnews.com/trilateral-summit.jpg" length="157790" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/trilateral-summit.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
