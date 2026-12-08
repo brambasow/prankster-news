@@ -392,3 +392,10 @@ footer .footer-links a{white-space:nowrap}
 .key-facts li:first-child{border-top:0}
 .key-facts li::before{content:"";position:absolute;left:4px;top:1.15em;width:6px;height:6px;background:#e63946;border-radius:50%}
 @media (max-width:600px){.key-facts{padding:14px 16px 8px}.key-facts li{font-size:.97rem}}
+
+/* Show these three pictures whole in their cards (no cropping). */
+img[src$="senate-map.jpg"]{object-fit:contain;object-position:center;background:#000f29}
+img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;background:#e9e9ee}
+@media (min-width:1001px){
+  .lx-front .lx-lead img[src$="cfp-bracket.jpg"]{object-fit:contain;object-position:center top;background:#0f1014}
+}
