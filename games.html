@@ -1396,9 +1396,14 @@
     // The court always uses 500 x 300 game units, whatever the canvas backing-store
     // resolution is (the backing store grows with devicePixelRatio for crisp drawing).
     const PONG_W = 500, PONG_H = 300;
-    // Ball speed in game units per second. 4.717 units/frame at 60 fps = the original
-    // starting speed, now independent of the screen's refresh rate.
-    const PONG_BALL_SPEED = 60 * Math.hypot(4, 2.5);
+    // Ball speed in game units per second (independent of the screen's refresh rate).
+    // Each serve starts at PONG_BALL_SPEED (about 1.3x the old constant 283 u/s).
+    // Every paddle hit (player or computer) makes the ball PONG_SPEED_STEP faster,
+    // up to PONG_MAX_BALL_SPEED. The speed never drops during a rally: wall bounces and
+    // paddle angle changes only change direction. The next serve resets it.
+    const PONG_BALL_SPEED = 1.3 * 60 * Math.hypot(4, 2.5);   // ≈ 368 u/s
+    const PONG_SPEED_STEP = 0.06;                             // +6% per paddle hit
+    const PONG_MAX_BALL_SPEED = 2 * PONG_BALL_SPEED;          // ≈ 736 u/s cap
     const PONG_MAX_BOUNCE_ANGLE = Math.PI / 3;   // 60 degrees off horizontal at paddle edges
     const PONG_MAX_SERVE_ANGLE = Math.PI / 9;    // 20 degrees
     const PONG_MIN_ANGLE = Math.PI / 18;         // 10 degrees: never travel almost flat
@@ -1409,6 +1414,9 @@
       const a = (Math.random() < 0.5 ? -1 : 1) * mag;
       ball.vx = Math.cos(a) * pongBallSpeed * dir;
       ball.vy = Math.sin(a) * pongBallSpeed;
+    }
+    function pongSpeedUp() {
+      pongBallSpeed = Math.min(PONG_MAX_BALL_SPEED, pongBallSpeed * (1 + PONG_SPEED_STEP));
     }
     function pongSetAngle(angle, dir) {
       const sign = angle < 0 ? -1 : 1;
@@ -1504,13 +1512,14 @@
       }
 
       // Paddle collisions: the bounce angle depends on where the ball hits the paddle,
-      // but the ball's speed stays the same.
+      // and each hit makes the ball a little faster (up to the cap).
       if (ball.vx < 0 && ball.x - ball.r <= playerPaddle.x + playerPaddle.w &&
           ball.x + ball.r >= playerPaddle.x &&
           ball.y + ball.r > playerPaddle.y && ball.y - ball.r < playerPaddle.y + playerPaddle.h) {
         ball.x = playerPaddle.x + playerPaddle.w + ball.r;
         let rel = (ball.y - (playerPaddle.y + playerPaddle.h / 2)) / (playerPaddle.h / 2);
         rel = Math.max(-1, Math.min(1, rel));
+        pongSpeedUp();
         pongSetAngle(rel * PONG_MAX_BOUNCE_ANGLE, 1);
       }
       if (ball.vx > 0 && ball.x + ball.r >= aiPaddle.x &&
@@ -1519,6 +1528,7 @@
         ball.x = aiPaddle.x - ball.r;
         let rel = (ball.y - (aiPaddle.y + aiPaddle.h / 2)) / (aiPaddle.h / 2);
         rel = Math.max(-1, Math.min(1, rel));
+        pongSpeedUp();
         pongSetAngle(rel * PONG_MAX_BOUNCE_ANGLE, -1);
       }
 
