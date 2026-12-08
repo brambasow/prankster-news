@@ -872,6 +872,102 @@
       .cw-clues { grid-template-columns: 1fr; }
     }
   </style>
+  <style>
+    /* Pong full-screen play mode on phones (portrait and landscape) */
+    .pong-fs-btn, .pong-fs-exit, .pong-fs-tip { display: none; }
+    @media (max-width: 900px) {
+      .pong-fs-btn {
+        display: inline-block;
+        min-height: 44px;
+        margin: 14px auto 0;
+        padding: 0 20px;
+        background: #121212;
+        color: #fff7f6;
+        border: 0;
+        border-radius: 6px;
+        font: inherit;
+        font-size: 0.95rem;
+        font-weight: 650;
+        cursor: pointer;
+      }
+      html.pong-fs, html.pong-fs body { overflow: hidden; overscroll-behavior: none; }
+      html.pong-fs #pong-game {
+        position: fixed;
+        inset: 0;
+        z-index: 10000;
+        background: #000;
+        display: block !important;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        touch-action: none;
+      }
+      html.pong-fs #pong-game .game-head,
+      html.pong-fs #pong-game .field,
+      html.pong-fs #pong-game .hint,
+      html.pong-fs #pong-game .reset-btn,
+      html.pong-fs #pong-game .pong-fs-btn { display: none; }
+      html.pong-fs #pong-canvas {
+        position: absolute;
+        left: var(--pong-left, 0px);
+        top: var(--pong-top, 0px);
+        width: var(--pong-w, 100%);
+        height: var(--pong-h, auto);
+        max-width: none;
+        margin: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: inset 0 0 0 2px #3a3a3a;
+        touch-action: none;
+      }
+      html.pong-fs #pong-status {
+        position: absolute;
+        top: calc(env(safe-area-inset-top, 0px) + 6px);
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        margin: 0;
+        padding: 3px 10px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        font-size: 0.85rem;
+        white-space: nowrap;
+        pointer-events: none;
+      }
+      html.pong-fs .pong-fs-exit {
+        display: block;
+        position: absolute;
+        top: calc(env(safe-area-inset-top, 0px) + 6px);
+        left: calc(env(safe-area-inset-left, 0px) + 8px);
+        z-index: 3;
+        min-height: 36px;
+        padding: 0 12px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        background: rgba(0, 0, 0, 0.55);
+        color: #fff;
+        font: inherit;
+        font-size: 0.85rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    }
+    @media (max-width: 900px) and (orientation: portrait) {
+      html.pong-fs .pong-fs-tip {
+        display: block;
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: calc(env(safe-area-inset-bottom, 0px) + 18px);
+        margin: 0;
+        color: #bbb;
+        font-size: 0.9rem;
+        text-align: center;
+        pointer-events: none;
+      }
+    }
+  </style>
 
 
 <style>
@@ -1054,6 +1150,9 @@
           <canvas id="pong-canvas" width="500" height="300" aria-label="Pong court"></canvas>
           <p class="hint">Mouse follows even off the court. Arrow keys or W and S if you prefer the keyboard.</p>
           <button type="button" class="reset-btn" onclick="resetPong()">New game</button>
+          <button type="button" class="pong-fs-btn" id="pong-fs-btn" onclick="enterPongFullScreen()">Full screen</button>
+          <p class="pong-fs-tip" aria-hidden="true">Turn your phone sideways for a bigger court</p>
+          <button type="button" class="pong-fs-exit" id="pong-fs-exit" onclick="exitPongFullScreen()" aria-label="Exit full screen">&#10005; Exit</button>
         </section>
 
         <section id="connect4-game">
@@ -1159,11 +1258,12 @@
       document.getElementById('pong-game').style.display = g === 'pong' ? 'block' : 'none';
       document.getElementById('connect4-game').style.display = g === 'connect4' ? 'block' : 'none';
       document.getElementById('crossword-game').style.display = g === 'crossword' ? 'block' : 'none';
-      if (g !== 'pong') cancelAnimationFrame(pongAnim);
+      if (g !== 'pong') stopPongLoop();
       if (g === 'pong') resetPong();
       else if (g === 'connect4') resetC4();
       else if (g === 'crossword') ensureCrossword();
       else resetTTT();
+      pongSyncFullScreen();
       const next = '?game=' + encodeURIComponent(g);
       if (location.search !== next || location.hash) {
         history.replaceState(null, '', next);
@@ -1286,77 +1386,177 @@
     const ctx = canvas.getContext('2d');
     const pongStatus = document.getElementById('pong-status');
     const pongDiff = document.getElementById('pong-difficulty');
-    let pongAnim;
+    let pongAnim = null;
+    let pongLoopGen = 0;      // identifies the one active loop; older loops stop themselves
+    let pongLastTs = null;
+    let pongRunning = false;
     let ball, playerPaddle, aiPaddle, pongScore, keys = {};
     let mouseY = null;
 
+    // The court always uses 500 x 300 game units, whatever the canvas backing-store
+    // resolution is (the backing store grows with devicePixelRatio for crisp drawing).
+    const PONG_W = 500, PONG_H = 300;
+    // Ball speed in game units per second (independent of the screen's refresh rate).
+    // Each serve starts at PONG_BALL_SPEED (about 1.3x the old constant 283 u/s).
+    // Every paddle hit (player or computer) makes the ball PONG_SPEED_STEP faster,
+    // up to PONG_MAX_BALL_SPEED. The speed never drops during a rally: wall bounces and
+    // paddle angle changes only change direction. The next serve resets it.
+    const PONG_BALL_SPEED = 1.3 * 60 * Math.hypot(4, 2.5);   // ≈ 368 u/s
+    const PONG_SPEED_STEP = 0.06;                             // +6% per paddle hit
+    const PONG_MAX_BALL_SPEED = 2 * PONG_BALL_SPEED;          // ≈ 736 u/s cap
+    const PONG_MAX_BOUNCE_ANGLE = Math.PI / 3;   // 60 degrees off horizontal at paddle edges
+    const PONG_MAX_SERVE_ANGLE = Math.PI / 9;    // 20 degrees
+    const PONG_MIN_ANGLE = Math.PI / 18;         // 10 degrees: never travel almost flat
+    let pongBallSpeed = PONG_BALL_SPEED;
+
+    function pongServeVelocity(dir) {
+      const mag = PONG_MIN_ANGLE + Math.random() * (PONG_MAX_SERVE_ANGLE - PONG_MIN_ANGLE);
+      const a = (Math.random() < 0.5 ? -1 : 1) * mag;
+      ball.vx = Math.cos(a) * pongBallSpeed * dir;
+      ball.vy = Math.sin(a) * pongBallSpeed;
+    }
+    function pongSpeedUp() {
+      pongBallSpeed = Math.min(PONG_MAX_BALL_SPEED, pongBallSpeed * (1 + PONG_SPEED_STEP));
+    }
+    function pongSetAngle(angle, dir) {
+      const sign = angle < 0 ? -1 : 1;
+      let a = Math.abs(angle);
+      if (a < PONG_MIN_ANGLE) a = PONG_MIN_ANGLE;
+      ball.vx = Math.cos(a) * pongBallSpeed * dir;
+      ball.vy = Math.sin(a) * pongBallSpeed * sign;
+    }
+
     function resetPong() {
-      cancelAnimationFrame(pongAnim);
-      ball = { x: 250, y: 150, vx: 4, vy: 2.5, r: 7 };
-      playerPaddle = { x: 20, y: 120, w: 10, h: 70, speed: 7 };
+      stopPongLoop();
+      pongBallSpeed = PONG_BALL_SPEED;
+      ball = { x: 250, y: 150, vx: 0, vy: 0, r: 7 };
+      pongServeVelocity(1);
+      playerPaddle = { x: 20, y: 120, w: 10, h: 70, speed: 7 * 60 };
       aiPaddle = { x: 470, y: 120, w: 10, h: 70 };
       pongScore = { player: 0, ai: 0 };
       updatePongStatus();
-      pongLoop();
+      pongResizeCanvas();
+      startPongLoop();
     }
     function updatePongStatus() {
       pongStatus.textContent = 'You ' + pongScore.player + ' – Computer ' + pongScore.ai;
     }
-    function pongLoop() {
-      // Mouse control — works even outside canvas
+
+    // Exactly one animation loop: starting a new one invalidates any previous one.
+    function startPongLoop() {
+      stopPongLoop();
+      const gen = pongLoopGen;
+      pongRunning = true;
+      pongLastTs = null;
+      const frame = function(ts) {
+        if (gen !== pongLoopGen) return;
+        let dt = pongLastTs === null ? 0 : (ts - pongLastTs) / 1000;
+        pongLastTs = ts;
+        if (!(dt > 0)) dt = 0;
+        if (dt > 0.05) dt = 0.05;   // clamp long gaps (tab in background, hiccups)
+        pongUpdate(dt);
+        pongDraw();
+        pongAnim = requestAnimationFrame(frame);
+      };
+      pongAnim = requestAnimationFrame(frame);
+    }
+    function stopPongLoop() {
+      pongLoopGen++;
+      if (pongAnim !== null) cancelAnimationFrame(pongAnim);
+      pongAnim = null;
+      pongRunning = false;
+      pongLastTs = null;
+    }
+
+    function pongUpdate(dt) {
+      // Player paddle. Pointer/touch sets an absolute position; keys move at a fixed speed per second.
       if (mouseY !== null) {
         playerPaddle.y = mouseY - playerPaddle.h / 2;
       } else {
-        if (keys['ArrowUp'] || keys['w']) playerPaddle.y -= playerPaddle.speed;
-        if (keys['ArrowDown'] || keys['s']) playerPaddle.y += playerPaddle.speed;
+        if (keys['ArrowUp'] || keys['w']) playerPaddle.y -= playerPaddle.speed * dt;
+        if (keys['ArrowDown'] || keys['s']) playerPaddle.y += playerPaddle.speed * dt;
       }
-      playerPaddle.y = Math.max(0, Math.min(canvas.height - playerPaddle.h, playerPaddle.y));
+      playerPaddle.y = Math.max(0, Math.min(PONG_H - playerPaddle.h, playerPaddle.y));
 
       // AI
       const lvl = pongDiff.value;
-      const aiSpeed = lvl === 'easy' ? 2.5 : lvl === 'medium' ? 4 : 5.8;
+      const aiSpeed = (lvl === 'easy' ? 2.5 : lvl === 'medium' ? 4 : 5.8) * 60;
       const aiCenter = aiPaddle.y + aiPaddle.h / 2;
-      if (aiCenter < ball.y - 10) aiPaddle.y += aiSpeed;
-      else if (aiCenter > ball.y + 10) aiPaddle.y -= aiSpeed;
-      aiPaddle.y = Math.max(0, Math.min(canvas.height - aiPaddle.h, aiPaddle.y));
+      if (aiCenter < ball.y - 10) aiPaddle.y += aiSpeed * dt;
+      else if (aiCenter > ball.y + 10) aiPaddle.y -= aiSpeed * dt;
+      aiPaddle.y = Math.max(0, Math.min(PONG_H - aiPaddle.h, aiPaddle.y));
 
-      // Ball movement
-      ball.x += ball.vx;
-      ball.y += ball.vy;
+      // Ball movement in small sub-steps so it can't tunnel through a paddle on slow frames
+      let remaining = dt;
+      const maxStep = 1 / 240;
+      while (remaining > 0) {
+        const step = Math.min(maxStep, remaining);
+        remaining -= step;
+        pongMoveBall(step);
+        if (pongScored) break;
+      }
+    }
+    let pongScored = false;
+    function pongMoveBall(dt) {
+      ball.x += ball.vx * dt;
+      ball.y += ball.vy * dt;
 
-      // Top / bottom bounce — clamp so it never sticks
+      // Top / bottom bounce
       if (ball.y - ball.r <= 0) {
-        ball.y = ball.r + 1;
-        ball.vy = Math.abs(ball.vy);
+        ball.y = ball.r;
+        if (ball.vy < 0) ball.vy = -ball.vy;
       }
-      if (ball.y + ball.r >= canvas.height) {
-        ball.y = canvas.height - ball.r - 1;
-        ball.vy = -Math.abs(ball.vy);
+      if (ball.y + ball.r >= PONG_H) {
+        ball.y = PONG_H - ball.r;
+        if (ball.vy > 0) ball.vy = -ball.vy;
       }
-      // Keep a minimum vertical speed so it can't crawl along the edge
-      if (Math.abs(ball.vy) < 1.2) ball.vy = ball.vy < 0 ? -1.5 : 1.5;
 
-      // Paddle collisions
+      // Paddle collisions: the bounce angle depends on where the ball hits the paddle,
+      // and each hit makes the ball a little faster (up to the cap).
       if (ball.vx < 0 && ball.x - ball.r <= playerPaddle.x + playerPaddle.w &&
-          ball.y > playerPaddle.y && ball.y < playerPaddle.y + playerPaddle.h) {
+          ball.x + ball.r >= playerPaddle.x &&
+          ball.y + ball.r > playerPaddle.y && ball.y - ball.r < playerPaddle.y + playerPaddle.h) {
         ball.x = playerPaddle.x + playerPaddle.w + ball.r;
-        ball.vx = Math.abs(ball.vx) * 1.04;
-        ball.vy += (ball.y - (playerPaddle.y + playerPaddle.h / 2)) * 0.12;
+        let rel = (ball.y - (playerPaddle.y + playerPaddle.h / 2)) / (playerPaddle.h / 2);
+        rel = Math.max(-1, Math.min(1, rel));
+        pongSpeedUp();
+        pongSetAngle(rel * PONG_MAX_BOUNCE_ANGLE, 1);
       }
       if (ball.vx > 0 && ball.x + ball.r >= aiPaddle.x &&
-          ball.y > aiPaddle.y && ball.y < aiPaddle.y + aiPaddle.h) {
+          ball.x - ball.r <= aiPaddle.x + aiPaddle.w &&
+          ball.y + ball.r > aiPaddle.y && ball.y - ball.r < aiPaddle.y + aiPaddle.h) {
         ball.x = aiPaddle.x - ball.r;
-        ball.vx = -Math.abs(ball.vx) * 1.04;
-        ball.vy += (ball.y - (aiPaddle.y + aiPaddle.h / 2)) * 0.1;
+        let rel = (ball.y - (aiPaddle.y + aiPaddle.h / 2)) / (aiPaddle.h / 2);
+        rel = Math.max(-1, Math.min(1, rel));
+        pongSpeedUp();
+        pongSetAngle(rel * PONG_MAX_BOUNCE_ANGLE, -1);
       }
 
       // Score
-      if (ball.x < -10) { pongScore.ai++; resetBall(1); }
-      if (ball.x > canvas.width + 10) { pongScore.player++; resetBall(-1); }
+      pongScored = false;
+      if (ball.x < -10) { pongScore.ai++; resetBall(1); pongScored = true; }
+      else if (ball.x > PONG_W + 10) { pongScore.player++; resetBall(-1); pongScored = true; }
+    }
 
-      // Draw
+    // Crisp rendering: back the canvas with devicePixelRatio pixels, draw in game units.
+    let pongDprScale = 1;
+    function pongResizeCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      const rect = canvas.getBoundingClientRect();
+      const cssW = rect.width || PONG_W;
+      const want = Math.max(1, Math.min(4, (cssW * dpr) / PONG_W));
+      const bw = Math.round(PONG_W * want), bh = Math.round(PONG_H * want);
+      if (canvas.width !== bw || canvas.height !== bh) {
+        canvas.width = bw;
+        canvas.height = bh;
+      }
+      pongDprScale = bw / PONG_W;
+    }
+
+    function pongDraw() {
+      ctx.setTransform(pongDprScale, 0, 0, pongDprScale, 0, 0);
       ctx.fillStyle = '#111';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.fillRect(0, 0, PONG_W, PONG_H);
       ctx.fillStyle = '#fff';
       ctx.fillRect(playerPaddle.x, playerPaddle.y, playerPaddle.w, playerPaddle.h);
       ctx.fillRect(aiPaddle.x, aiPaddle.y, aiPaddle.w, aiPaddle.h);
@@ -1365,30 +1565,154 @@
       ctx.fill();
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
-      ctx.moveTo(canvas.width / 2, 0);
-      ctx.lineTo(canvas.width / 2, canvas.height);
+      ctx.moveTo(PONG_W / 2, 0);
+      ctx.lineTo(PONG_W / 2, PONG_H);
       ctx.strokeStyle = '#444';
       ctx.stroke();
       ctx.setLineDash([]);
-
-      pongAnim = requestAnimationFrame(pongLoop);
     }
     function resetBall(dir) {
-      ball.x = canvas.width / 2;
-      ball.y = canvas.height / 2;
-      ball.vx = 4.2 * dir;
-      ball.vy = (Math.random() - 0.5) * 5;
-      if (Math.abs(ball.vy) < 1.5) ball.vy = ball.vy < 0 ? -2 : 2;
+      ball.x = PONG_W / 2;
+      ball.y = PONG_H / 2;
+      pongBallSpeed = PONG_BALL_SPEED;   // every serve starts at the same speed
+      pongServeVelocity(dir);
       updatePongStatus();
     }
 
-    // Mouse tracking that works even when cursor is outside the canvas
-    document.addEventListener('mousemove', function(e) {
-      if (document.getElementById('pong-game').style.display === 'none') return;
-      const rect = canvas.getBoundingClientRect();
-      // Map mouse Y relative to canvas even if mouse is left/right of it
-      mouseY = e.clientY - rect.top;
+    // ===== Pong full-screen play mode on phones =====
+    const pongPhoneQuery = window.matchMedia('(max-width: 900px)');
+    let pongFsActive = false;
+    let pongFsDismissed = false;   // user tapped Exit; don't auto-reopen until they ask
+    function pongLayoutFullScreen() {
+      if (!pongFsActive) return;
+      const vv = window.visualViewport;
+      const vw = vv ? vv.width : window.innerWidth;
+      const vh = vv ? vv.height : window.innerHeight;
+      const scale = Math.min(vw / PONG_W, vh / PONG_H);
+      const w = Math.floor(PONG_W * scale), h = Math.floor(PONG_H * scale);
+      const sec = document.getElementById('pong-game');
+      sec.style.width = vw + 'px';
+      sec.style.height = vh + 'px';
+      sec.style.setProperty('--pong-w', w + 'px');
+      sec.style.setProperty('--pong-h', h + 'px');
+      sec.style.setProperty('--pong-left', Math.round((vw - w) / 2) + 'px');
+      sec.style.setProperty('--pong-top', Math.round((vh - h) / 2) + 'px');
+      pongResizeCanvas();
+    }
+    function enterPongFullScreen() {
+      if (!pongPhoneQuery.matches) return;
+      pongFsDismissed = false;
+      if (pongFsActive) { pongLayoutFullScreen(); return; }
+      pongFsActive = true;
+      document.documentElement.classList.add('pong-fs');
+      window.scrollTo(0, 0);
+      pongLayoutFullScreen();
+      try {
+        const el = document.documentElement;
+        if (el.requestFullscreen && !document.fullscreenElement) {
+          const pr = el.requestFullscreen({ navigationUI: 'hide' });
+          if (pr && pr.catch) pr.catch(function() {});
+        }
+      } catch (e) {}
+    }
+    function exitPongFullScreen() {
+      pongFsDismissed = true;
+      if (!pongFsActive) return;
+      pongFsActive = false;
+      document.documentElement.classList.remove('pong-fs');
+      const sec = document.getElementById('pong-game');
+      sec.style.width = '';
+      sec.style.height = '';
+      ['--pong-w', '--pong-h', '--pong-left', '--pong-top'].forEach(function(k) { sec.style.removeProperty(k); });
+      try {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          const pr = document.exitFullscreen();
+          if (pr && pr.catch) pr.catch(function() {});
+        }
+      } catch (e) {}
+      pongResizeCanvas();
+    }
+    function pongSyncFullScreen() {
+      if (pongIsVisible() && pongPhoneQuery.matches) {
+        if (!pongFsDismissed) enterPongFullScreen();
+      } else if (pongFsActive) {
+        const wasDismissed = pongFsDismissed;
+        exitPongFullScreen();
+        pongFsDismissed = wasDismissed;
+      }
+    }
+    window.addEventListener('resize', function() { pongLayoutFullScreen(); pongResizeCanvas(); });
+    window.addEventListener('orientationchange', function() { setTimeout(function() { pongLayoutFullScreen(); pongResizeCanvas(); }, 150); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', function() { pongLayoutFullScreen(); });
+    document.addEventListener('fullscreenchange', function() {
+      // If the browser's own full screen was closed (e.g. system gesture), leave our mode too.
+      if (!document.fullscreenElement && pongFsActive && pongFsNativeEntered) exitPongFullScreen();
+      if (document.fullscreenElement) pongFsNativeEntered = true;
     });
+    let pongFsNativeEntered = false;
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && pongFsActive) exitPongFullScreen(); });
+
+    // Pointer tracking (mouse, touch and pen). Mouse works even when the cursor is
+    // outside the canvas; touch/pen only steers the paddle while the finger is on the court.
+    // The Y position is scaled from the displayed (CSS) size to the canvas's internal size,
+    // so it stays correct when the court is shrunk to fit a phone screen.
+    let pongTouchId = null;
+    function pongPointerY(e) {
+      const rect = canvas.getBoundingClientRect();
+      const cs = getComputedStyle(canvas);
+      const bt = parseFloat(cs.borderTopWidth) || 0;
+      const bb = parseFloat(cs.borderBottomWidth) || 0;
+      const innerH = rect.height - bt - bb;
+      if (innerH <= 0) return null;
+      return (e.clientY - rect.top - bt) * (PONG_H / innerH);
+    }
+    function pongIsVisible() {
+      return document.getElementById('pong-game').style.display !== 'none';
+    }
+    // In full-screen mode a finger anywhere on the screen (including the dark bands
+    // above/below the court) steers the paddle; otherwise only touches on the court do.
+    document.getElementById('pong-game').addEventListener('pointerdown', function(e) {
+      if (!pongIsVisible()) return;
+      if (e.target !== canvas && !(pongFsActive && !(e.target.closest && e.target.closest('button')))) return;
+      if (e.pointerType !== 'mouse') {
+        pongTouchId = e.pointerId;
+        try { e.target.setPointerCapture(e.pointerId); } catch (err) {}
+        if (e.cancelable) e.preventDefault();
+      }
+      const y = pongPointerY(e);
+      if (y !== null) mouseY = y;
+    }, { passive: false });
+    document.addEventListener('pointermove', function(e) {
+      if (!pongIsVisible()) return;
+      if (e.pointerType !== 'mouse' && e.pointerId !== pongTouchId) return;
+      const y = pongPointerY(e);
+      if (y !== null) mouseY = y;
+    });
+    function pongEndTouch(e) {
+      if (e.pointerId === pongTouchId) pongTouchId = null;
+    }
+    document.addEventListener('pointerup', pongEndTouch);
+    document.addEventListener('pointercancel', pongEndTouch);
+    // Fallback for browsers without Pointer Events
+    if (!window.PointerEvent) {
+      document.addEventListener('mousemove', function(e) {
+        if (!pongIsVisible()) return;
+        const y = pongPointerY(e);
+        if (y !== null) mouseY = y;
+      });
+      canvas.addEventListener('touchstart', function(e) {
+        if (!pongIsVisible() || !e.touches.length) return;
+        if (e.cancelable) e.preventDefault();
+        const y = pongPointerY(e.touches[0]);
+        if (y !== null) mouseY = y;
+      }, { passive: false });
+      canvas.addEventListener('touchmove', function(e) {
+        if (!pongIsVisible() || !e.touches.length) return;
+        if (e.cancelable) e.preventDefault();
+        const y = pongPointerY(e.touches[0]);
+        if (y !== null) mouseY = y;
+      }, { passive: false });
+    }
 
     window.addEventListener('keydown', e => { keys[e.key] = true; });
     window.addEventListener('keyup', e => { keys[e.key] = false; });
