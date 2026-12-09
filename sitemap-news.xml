@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://pointnorthnews.com/stories/politics-third-country-deportations</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Point North News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-09T07:30:00-05:00</news:publication_date>
+      <news:title>Supreme Court Hears Challenge to Trump’s Third-Country Deportation Policy</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://pointnorthnews.com/stories/us-paying-more-for-medicine</loc>
     <news:news>
       <news:publication>
@@ -54,17 +65,6 @@
       </news:publication>
       <news:publication_date>2026-12-07T12:40:00-05:00</news:publication_date>
       <news:title>Georgia Takes the No. 1 Seed as the College Football Playoff Bracket Is Set</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/us-permitting-reform</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-07T07:00:00-05:00</news:publication_date>
-      <news:title>What the New Permitting Law Could Mean for Your Electric Bill</news:title>
     </news:news>
   </url>
 </urlset>
