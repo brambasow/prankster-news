@@ -1,0 +1,31 @@
+name: Decode third-country deportations image
+on:
+  push:
+    branches: [story-third-country-deportations]
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode photo
+        run: |
+          set -euo pipefail
+          if [ ! -f scotus-third-country-deportations.jpg.b64 ]; then
+            echo "No b64 file; nothing to do"
+            exit 0
+          fi
+          base64 -d scotus-third-country-deportations.jpg.b64 > scotus-third-country-deportations.jpg
+          python3 - <<'PY'
+          from pathlib import Path
+          data = Path("scotus-third-country-deportations.jpg").read_bytes()
+          assert data[:2] == b"\xff\xd8", data[:20]
+          print("jpeg bytes", len(data))
+          PY
+          git rm -f scotus-third-country-deportations.jpg.b64
+          git add scotus-third-country-deportations.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add Supreme Court photo for third-country deportations story"
+          git push
