@@ -358,6 +358,45 @@ def ensure_meta(head: str, attr: str, key: str, value: str, *, after: re.Pattern
     return insert_line_before_anchor(head, tag)
 
 
+ROBOTS_META_RE = re.compile(r"<meta\s+name\s*=\s*[\"']robots[\"'][^>]*>", re.I)
+IMAGE_PREVIEW = "max-image-preview:large"
+
+
+def ensure_image_preview(head: str) -> str:
+    """Give the page one robots meta tag that allows large image previews.
+
+    Existing directives (for example noindex,follow on retired stories) are
+    kept; any earlier max-image-preview value is replaced by :large. Extra
+    robots meta tags are merged into the first one so no page has two.
+    """
+    tags = list(ROBOTS_META_RE.finditer(head))
+    directives: list[str] = []
+    for tag in tags:
+        content = re.search(r"content\s*=\s*([\"'])(.*?)\1", tag.group(0), re.I | re.S)
+        for part in (content.group(2) if content else "").split(","):
+            part = part.strip()
+            if part and not part.lower().startswith("max-image-preview:") and part not in directives:
+                directives.append(part)
+    directives.append(IMAGE_PREVIEW)
+    new_tag = f'<meta name="robots" content="{",".join(directives)}">'
+    if not tags:
+        return insert_line_after(
+            head, re.compile(r"<meta\s+name\s*=\s*[\"']viewport[\"'][^>]*>", re.I), new_tag
+        )
+    # Drop later robots tags first (from the end) so offsets stay valid.
+    for tag in reversed(tags[1:]):
+        start = tag.start()
+        line_start = head.rfind("\n", 0, start) + 1
+        if head[line_start:start].strip() == "":
+            start = line_start
+        end = tag.end()
+        if head[end : end + 1] == "\n" and start == line_start:
+            end += 1
+        head = head[:start] + head[end:]
+    first = ROBOTS_META_RE.search(head)
+    return head[: first.start()] + new_tag + head[first.end() :]
+
+
 def ensure_canonical(head: str, url: str) -> str:
     pattern = re.compile(
         r"<link\b[^>]*\brel\s*=\s*[\"']canonical[\"'][^>]*>",
@@ -682,6 +721,7 @@ def strip_newsarticle_ld(head: str) -> str:
 
 def update_story_head(head: str, story: Story) -> str:
     head = strip_newsarticle_ld(head)
+    head = ensure_image_preview(head)
     head = ensure_canonical(head, story.url)
     head = ensure_rss_safe(head)
     head = ensure_meta(
@@ -758,6 +798,7 @@ def sync_social_copy(head: str) -> str:
 
 def update_page_head(head: str, url: str, *, social: bool) -> str:
     head = ensure_canonical(head, url)
+    head = ensure_image_preview(head)
     head = ensure_rss_safe(head)
     if not social:
         return head
@@ -1158,6 +1199,8 @@ def update_not_found_page(stories: list[Story]) -> None:
         raise SystemExit("404.html is missing latest-stories markers")
     block = "\n" + render_not_found_stories(stories) + "\n        "
     updated = document[: start_at + len(NOT_FOUND_START)] + block + document[end_at:]
+    head, tail = split_head(updated)
+    updated = ensure_image_preview(head) + tail
     if "rel=\"canonical\"" in updated.split("</head>", 1)[0]:
         raise SystemExit("404.html gained a canonical URL")
     write_text(path, updated)

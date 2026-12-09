@@ -29,6 +29,7 @@ Section membership
 from __future__ import annotations
 
 import html
+import json
 import re
 import sys
 from itertools import permutations
@@ -85,6 +86,17 @@ HOUSE_AD_HREF = (
     "?code=WELCOME20&utm_source=pointnorthnews&utm_medium=display&utm_campaign=welcome20"
 )
 HOUSE_AD_IMG = "/marrow-meadows-peanut-butter.jpg"
+
+# Homepage heading outline: h1 (hidden site name) > h2 lead headline > h3 the
+# two side stories and the section labels (Editor's Picks, Politics, ...) > h4
+# the story headlines inside those sections. The lead is no longer a peer of
+# the section labels.
+HOME_SECTION_TAG = "h3"
+HOME_CARD_TAG = "h4"
+
+# Homepage story-list JSON-LD (CollectionPage + ItemList), rewritten on every
+# build from the story cards actually shown, in page order.
+ILSTART, ILEND = "<!-- home-itemlist:start -->", "<!-- home-itemlist:end -->"
 
 
 class Card:
@@ -167,10 +179,10 @@ def rail_html(cards: list[Card], title: str) -> str:
     return f'<aside class="lx-rail" aria-label="{html.escape(title)}"><h3 class="lx-rail-title">{html.escape(title)}</h3>{items}</aside>'
 
 
-def card_html(c: Card, eager: bool = False, byline: bool = False) -> str:
+def card_html(c: Card, eager: bool = False, byline: bool = False, tag: str = "h3") -> str:
     return (
         f'<article class="lx-card"><a href="{c.href}">{c.img(eager)}{c.kicker()}'
-        f'<h3>{c.title}</h3><p class="lx-deck lx-clamp">{c.deck}</p>{c.meta()}</a>'
+        f'<{tag}>{c.title}</{tag}><p class="lx-deck lx-clamp">{c.deck}</p>{c.meta()}</a>'
         f'{byline_html(c) if byline else ""}</article>'
     )
 
@@ -182,10 +194,10 @@ def side_html(c: Card, byline: bool = False) -> str:
     )
 
 
-def pick_html(c: Card, byline: bool = False) -> str:
+def pick_html(c: Card, byline: bool = False, tag: str = "h3") -> str:
     return (
         f'<article class="lx-pick"><a href="{c.href}">{c.img(False)}{c.kicker()}'
-        f'<h3>{c.title}</h3>{c.meta()}</a>{byline_html(c) if byline else ""}</article>'
+        f'<{tag}>{c.title}</{tag}>{c.meta()}</a>{byline_html(c) if byline else ""}</article>'
     )
 
 
@@ -209,14 +221,21 @@ def house_ad_html() -> str:
     )
 
 
-def sec_head(name: str, more_href: str | None = None, more_label: str | None = None, centered: bool = False) -> str:
+def sec_head(
+    name: str,
+    more_href: str | None = None,
+    more_label: str | None = None,
+    centered: bool = False,
+    tag: str = "h2",
+) -> str:
     cls = "lx-sec-head lx-centered" if centered else "lx-sec-head"
     more = (
         f'<a class="lx-more" href="{html.escape(more_href, quote=True)}">{html.escape(more_label, quote=False)}</a>'
         if more_href and more_label
         else ""
     )
-    return f'<div class="{cls}"><h2>{html.escape(name, quote=False)}</h2><span class="lx-sec-rule"></span>{more}</div>'
+    label = html.escape(name, quote=False)
+    return f'<div class="{cls}"><{tag}>{label}</{tag}><span class="lx-sec-rule"></span>{more}</div>'
 
 
 def home_bucket(c: Card) -> str:
@@ -306,19 +325,65 @@ def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
     if picks:
         row_cls = "lx-picks-row" + (" lx-picks-3" if len(picks) == 3 else "")
         out.append('<section class="lx-picks">')
-        out.append(sec_head("Editor’s Picks", centered=True))
-        out.append(f'<div class="{row_cls}">{"".join(pick_html(c, byline=True) for c in picks)}</div>')
+        out.append(sec_head("Editor’s Picks", centered=True, tag=HOME_SECTION_TAG))
+        out.append(
+            f'<div class="{row_cls}">'
+            + "".join(pick_html(c, byline=True, tag=HOME_CARD_TAG) for c in picks)
+            + "</div>"
+        )
         out.append("</section>")
     out.append(house_ad_html())
     for name, href, row in strips:
         out.append(
             '<section class="lx-strip">'
-            + sec_head(name, href, f"More {name} →")
-            + f'<div class="lx-strip-row">{"".join(card_html(c, byline=True) for c in row)}</div>'
+            + sec_head(name, href, f"More {name} →", tag=HOME_SECTION_TAG)
+            + '<div class="lx-strip-row">'
+            + "".join(card_html(c, byline=True, tag=HOME_CARD_TAG) for c in row)
+            + "</div>"
             + "</section>"
         )
         shown.extend(row)
     return "".join(out), shown
+
+
+def home_itemlist_html(shown: list[Card]) -> str:
+    """CollectionPage + ItemList JSON-LD for the homepage story cards, in page order."""
+    site = seo.SITE
+    items = [
+        {
+            "@type": "ListItem",
+            "position": i,
+            "url": f"{site}{c.href}",
+            "name": c.story.headline,
+        }
+        for i, c in enumerate(shown, start=1)
+    ]
+    payload = {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "@id": f"{site}/#homepage",
+        "url": f"{site}/",
+        "name": seo.SITE_NAME,
+        "mainEntity": {
+            "@type": "ItemList",
+            "numberOfItems": len(items),
+            "itemListElement": items,
+        },
+    }
+    raw = json.dumps(payload, ensure_ascii=False, indent=2).replace("<", "\\u003c")
+    return '  <script type="application/ld+json">\n' + raw + "\n  </script>"
+
+
+def set_home_itemlist(doc: str, shown: list[Card]) -> str:
+    block = home_itemlist_html(shown)
+    if ILSTART in doc and ILEND in doc:
+        return replace_between(doc, ILSTART, ILEND, block, "index.html")
+    head_end = doc.lower().find("</head>")
+    if head_end == -1:
+        raise SystemExit("index.html: missing </head>")
+    line_start = doc.rfind("\n", 0, head_end) + 1
+    insert = f"{ILSTART}\n{block}\n{ILEND}\n"
+    return doc[:line_start] + insert + doc[line_start:]
 
 
 def split_counts(n: int) -> tuple[int, int]:
@@ -429,6 +494,7 @@ def main() -> None:
         if page == "index":
             body, shown = render_home(members)
             new = replace_between(doc, START, END, body, path.name)
+            new = set_home_itemlist(new, shown)
         else:
             label = SECTIONS[page][0] if page in SECTIONS else "Opinion"
             body, shown = render_block(members, "h3", f"More in {label}", house_ad=(page == "us"))
