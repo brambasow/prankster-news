@@ -105,6 +105,8 @@ class Card:
         self.when = html.escape(re.sub(r"^(?:Opinion|Analysis)\s*·\s*", "", story.display_date), quote=False)
         self.page = SECTION_OVERRIDE.get(story.slug, story.slug.split("-", 1)[0])
         self.opinion = story.kicker == "Opinion" or "opinion" in EXTRA_SECTIONS.get(story.slug, [])
+        self.author = (story.author or "").strip()
+        self.author_href = byline_author_href(doc)
 
     @property
     def href(self) -> str:
@@ -121,11 +123,39 @@ class Card:
         return f'<span class="lx-kicker">{html.escape(self.label, quote=False)}</span>'
 
 
-def lead_html(c: Card, tag: str) -> str:
+AUTHOR_PAGE = "/author/bram-basow"
+
+
+def byline_author_href(doc: str) -> str:
+    """Link on the author name in the story's own byline ('' when it has none)."""
+    for m in re.finditer(r'<div class="meta">(.*?)</div>', doc, re.S):
+        if re.search(r"\d+\s+min read", m.group(1), re.I):
+            a = re.search(r'By\s+<a\b[^>]*href="([^"]+)"', m.group(1), re.S)
+            return a.group(1) if a else ""
+    return ""
+
+
+def byline_html(c: Card) -> str:
+    """Homepage card byline: 'By <author>'. Linked only when the story's own
+    byline links that author to their author page; never linked to someone else's."""
+    if not c.author:
+        return ""
+    name = html.escape(c.author, quote=False)
+    # Bram's byline always links to his author page, even on stories whose own
+    # byline still points to /about#editor.
+    href = AUTHOR_PAGE if c.author == "Bram Basow" else c.author_href
+    if href == AUTHOR_PAGE and c.author != "Bram Basow":
+        href = ""
+    if href:
+        name = f'<a href="{html.escape(href, quote=True)}">{name}</a>'
+    return f'<span class="lx-byline">By {name}</span>'
+
+
+def lead_html(c: Card, tag: str, byline: bool = False) -> str:
     return (
         f'<article class="lx-lead"><a href="{c.href}">{c.img(True)}{c.kicker()}'
         f'<{tag} class="lx-lead-title">{c.title}</{tag}>'
-        f'<p class="lx-deck">{c.deck}</p>{c.meta()}</a></article>'
+        f'<p class="lx-deck">{c.deck}</p>{c.meta()}</a>{byline_html(c) if byline else ""}</article>'
     )
 
 
@@ -137,24 +167,25 @@ def rail_html(cards: list[Card], title: str) -> str:
     return f'<aside class="lx-rail" aria-label="{html.escape(title)}"><h3 class="lx-rail-title">{html.escape(title)}</h3>{items}</aside>'
 
 
-def card_html(c: Card, eager: bool = False) -> str:
+def card_html(c: Card, eager: bool = False, byline: bool = False) -> str:
     return (
         f'<article class="lx-card"><a href="{c.href}">{c.img(eager)}{c.kicker()}'
-        f'<h3>{c.title}</h3><p class="lx-deck lx-clamp">{c.deck}</p>{c.meta()}</a></article>'
+        f'<h3>{c.title}</h3><p class="lx-deck lx-clamp">{c.deck}</p>{c.meta()}</a>'
+        f'{byline_html(c) if byline else ""}</article>'
     )
 
 
-def side_html(c: Card) -> str:
+def side_html(c: Card, byline: bool = False) -> str:
     return (
         f'<article class="lx-side"><a href="{c.href}">{c.img(False)}{c.kicker()}'
-        f'<h3>{c.title}</h3>{c.meta()}</a></article>'
+        f'<h3>{c.title}</h3>{c.meta()}</a>{byline_html(c) if byline else ""}</article>'
     )
 
 
-def pick_html(c: Card) -> str:
+def pick_html(c: Card, byline: bool = False) -> str:
     return (
         f'<article class="lx-pick"><a href="{c.href}">{c.img(False)}{c.kicker()}'
-        f'<h3>{c.title}</h3>{c.meta()}</a></article>'
+        f'<h3>{c.title}</h3>{c.meta()}</a>{byline_html(c) if byline else ""}</article>'
     )
 
 
@@ -268,22 +299,22 @@ def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
         picks = []
 
     shown: list[Card] = [lead] + sides + picks
-    out = ['<section class="lx-front">', lead_html(lead, "h2")]
+    out = ['<section class="lx-front">', lead_html(lead, "h2", byline=True)]
     if sides:
-        out.append(f'<div class="lx-sides">{"".join(side_html(c) for c in sides)}</div>')
+        out.append(f'<div class="lx-sides">{"".join(side_html(c, byline=True) for c in sides)}</div>')
         out.append("</section>")
     if picks:
         row_cls = "lx-picks-row" + (" lx-picks-3" if len(picks) == 3 else "")
         out.append('<section class="lx-picks">')
         out.append(sec_head("Editor’s Picks", centered=True))
-        out.append(f'<div class="{row_cls}">{"".join(pick_html(c) for c in picks)}</div>')
+        out.append(f'<div class="{row_cls}">{"".join(pick_html(c, byline=True) for c in picks)}</div>')
         out.append("</section>")
     out.append(house_ad_html())
     for name, href, row in strips:
         out.append(
             '<section class="lx-strip">'
             + sec_head(name, href, f"More {name} →")
-            + f'<div class="lx-strip-row">{"".join(card_html(c) for c in row)}</div>'
+            + f'<div class="lx-strip-row">{"".join(card_html(c, byline=True) for c in row)}</div>'
             + "</section>"
         )
         shown.extend(row)
