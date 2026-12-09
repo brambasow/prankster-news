@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 09 Dec 2026 07:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 18:30:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Fed Raises Rates Despite Trump’s Push to Cut. Here’s What It Means for Your Money</title>
+      <link>https://pointnorthnews.com/stories/business-fed-rate-hike</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/business-fed-rate-hike</guid>
+      <pubDate>Wed, 09 Dec 2026 18:30:00 -0500</pubDate>
+      <description>The Fed raised its key rate to 4%–4.25%. What it means for credit cards, car loans, mortgages and savings, with Bowling Green and Wood County figures.</description>
+      <enclosure url="https://pointnorthnews.com/warsh-fed-chair-portrait-og.jpg" length="37657" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/warsh-fed-chair-portrait-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Americans Aren’t Sicker. We’re Just Paying More.</title>
       <link>https://pointnorthnews.com/stories/us-paying-more-for-medicine</link>
@@ -267,15 +276,6 @@
       <description>The name's Pattinson. Robert Pattinson.</description>
       <enclosure url="https://pointnorthnews.com/james-bond.jpg" length="132867" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/james-bond.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Public Office Is Not a Trading Desk: Congress Should Ban Itself from Playing the Market</title>
-      <link>https://pointnorthnews.com/stories/politics-stock-ban</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-stock-ban</guid>
-      <pubDate>Mon, 16 Nov 2026 18:57:00 -0500</pubDate>
-      <description>A stock-trading ban for elected officials should be a common-sense law.</description>
-      <enclosure url="https://pointnorthnews.com/stock-ban.jpg" length="238841" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/stock-ban.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
