@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 08 Dec 2026 18:40:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 09 Dec 2026 12:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Democratic Socialism: Who, What, Why, When and Where</title>
+      <link>https://pointnorthnews.com/stories/politics-democratic-socialism-explainer</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-democratic-socialism-explainer</guid>
+      <pubDate>Wed, 09 Dec 2026 12:00:00 -0500</pubDate>
+      <description>A plain guide to democratic socialism: who the key figures are, what it means, why supporters and critics disagree, its history and where it shows up.</description>
+      <enclosure url="https://pointnorthnews.com/democratic-socialism-explainer.jpg" length="161149" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/democratic-socialism-explainer.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Ocasio-Cortez Says She Will Run for Schumer’s Senate Seat in 2028</title>
       <link>https://pointnorthnews.com/stories/politics-ocasio-cortez-senate-2028</link>
@@ -267,15 +276,6 @@
       <description>A stock-trading ban for elected officials should be a common-sense law.</description>
       <enclosure url="https://pointnorthnews.com/stock-ban.jpg" length="238841" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/stock-ban.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Man's Best Friend, Backed by Science: What Research Says About the Health Benefits of Owning a Dog</title>
-      <link>https://pointnorthnews.com/stories/leisure-dogs</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/leisure-dogs</guid>
-      <pubDate>Sat, 14 Nov 2026 23:45:00 -0500</pubDate>
-      <description>Dog owners have long said their pets make life better.</description>
-      <enclosure url="https://pointnorthnews.com/mans-best-friend.jpg" length="227001" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/mans-best-friend.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
