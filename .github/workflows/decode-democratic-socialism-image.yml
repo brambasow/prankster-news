@@ -1,0 +1,33 @@
+name: Decode Democratic Socialism explainer image
+on:
+  push:
+    branches: [explainer-democratic-socialism]
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    if: ${{ github.event.head_commit.message != 'Add Democratic Socialism explainer illustration' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode illustration and remove this workflow
+        run: |
+          set -euo pipefail
+          if [ ! -f democratic-socialism-explainer.jpg.b64 ]; then
+            echo "No b64 file; nothing to do"
+            exit 0
+          fi
+          base64 -d democratic-socialism-explainer.jpg.b64 > democratic-socialism-explainer.jpg
+          python3 - <<'PY'
+          from pathlib import Path
+          data = Path("democratic-socialism-explainer.jpg").read_bytes()
+          assert data[:2] == b"\xff\xd8", data[:20]
+          print("jpeg bytes", len(data))
+          PY
+          git rm -f democratic-socialism-explainer.jpg.b64
+          git rm -f .github/workflows/decode-democratic-socialism-image.yml
+          git add democratic-socialism-explainer.jpg
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add Democratic Socialism explainer illustration"
+          git push
