@@ -1,0 +1,24 @@
+name: decode-b64
+on:
+  push:
+    branches: [story-business-fed-rate-hike]
+    paths: ['**/*.b64']
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode photos
+        run: |
+          set -e
+          for f in $(git ls-files '*.b64'); do
+            base64 -d "$f" > "${f%.b64}"
+            git rm -q "$f"
+            git add "${f%.b64}"
+          done
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Add Fed chair portrait for the rate hike story"
+          git push
