@@ -7,5 +7,8 @@
     // html_handling stays at the default (auto-trailing-slash) so
     // /stories/<slug> and .html clean-URL redirects are unchanged.
     "not_found_handling": "404-page"
-  }
+  },
+  // PR previews run `npx wrangler preview`, which requires this block.
+  // It can be empty. Assets stay at the top level.
+  "previews": {}
 }
