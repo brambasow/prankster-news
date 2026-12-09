@@ -257,7 +257,9 @@ def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
         strips.append((name, href, row))
         used.update(c.slug for c in row)
 
-    leftover = [c for c in cards if c.slug not in used]
+    # Editor's Picks never shows sports stories (Bram, Dec 9, 2026): after a
+    # sports story's first homepage run it lives only in the Sports section.
+    leftover = [c for c in cards if c.slug not in used and home_bucket(c) != "sports"]
     if len(leftover) >= HOME_PICKS:
         picks = leftover[:HOME_PICKS]
     elif len(leftover) >= 3:
