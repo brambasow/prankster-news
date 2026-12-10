@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 10 Dec 2026 07:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Thu, 10 Dec 2026 12:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Fed Raises Rates Despite Trump’s Push to Cut. Here’s What It Means for Your Money</title>
+      <link>https://pointnorthnews.com/stories/business-fed-rate-hike</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/business-fed-rate-hike</guid>
+      <pubDate>Thu, 10 Dec 2026 12:00:00 -0500</pubDate>
+      <description>The Fed raised its key rate to 4%–4.25%. What it means for credit cards, car loans, mortgages and savings, with Bowling Green and Wood County figures.</description>
+      <enclosure url="https://pointnorthnews.com/warsh-fed-chair-portrait-og.jpg" length="37657" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/warsh-fed-chair-portrait-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Why Democratic Socialism Is Rising, and What Finland and Denmark Show</title>
       <link>https://pointnorthnews.com/stories/politics-democratic-socialism-explainer</link>
@@ -267,15 +276,6 @@
       <description>A petition to bring back Nvidia's ousted co-founder has drawn support from Elon Musk, other tech executives and President Trump, but the board is not considering his return.</description>
       <enclosure url="https://pointnorthnews.com/huang-campaign.jpg" length="131420" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/huang-campaign.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Robert Pattinson Is Named the Seventh James Bond, Taking Over from Daniel Craig</title>
-      <link>https://pointnorthnews.com/stories/leisure-james-bond</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/leisure-james-bond</guid>
-      <pubDate>Mon, 16 Nov 2026 23:57:00 -0500</pubDate>
-      <description>The name's Pattinson. Robert Pattinson.</description>
-      <enclosure url="https://pointnorthnews.com/james-bond.jpg" length="132867" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/james-bond.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
