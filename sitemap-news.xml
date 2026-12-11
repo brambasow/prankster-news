@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://pointnorthnews.com/stories/politics-epstein-bill-pocket-veto-timeline</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Point North News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T09:00:00-05:00</news:publication_date>
+      <news:title>Trump Can’t Kill the Second Epstein Bill by Waiting. Here’s the Calendar</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://pointnorthnews.com/stories/world-knesset-government-vote</loc>
     <news:news>
       <news:publication>
@@ -32,17 +43,6 @@
       </news:publication>
       <news:publication_date>2026-12-10T07:00:00-05:00</news:publication_date>
       <news:title>Why Democratic Socialism Is Rising, and What Finland and Denmark Show</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/us-paying-more-for-medicine</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-09T07:00:00-05:00</news:publication_date>
-      <news:title>Americans Aren’t Sicker. We’re Just Paying More.</news:title>
     </news:news>
   </url>
 </urlset>
