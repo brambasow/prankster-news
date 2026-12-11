@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://pointnorthnews.com/stories/world-knesset-government-vote</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Point North News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-11T07:00:00-05:00</news:publication_date>
+      <news:title>Knesset Approves Eisenkot’s Government 58-50, Ousting Netanyahu</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://pointnorthnews.com/stories/business-fed-rate-hike</loc>
     <news:news>
       <news:publication>
@@ -32,28 +43,6 @@
       </news:publication>
       <news:publication_date>2026-12-09T07:00:00-05:00</news:publication_date>
       <news:title>Americans Aren’t Sicker. We’re Just Paying More.</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/politics-ocasio-cortez-senate-2028</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T18:40:00-05:00</news:publication_date>
-      <news:title>Ocasio-Cortez Says She Will Run for Schumer’s Senate Seat in 2028</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/sports-nfl-week14</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-08T17:20:00-05:00</news:publication_date>
-      <news:title>NFL Week 14 Matchups</news:title>
     </news:news>
   </url>
 </urlset>
