@@ -424,3 +424,8 @@ img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;backgro
 @media (min-width:1001px){
   .lx-front .lx-lead img[src$="paying-more-column.jpg"]{object-fit:contain;object-position:center;background:#ede5d3}
 }
+
+/* Show the Kalshi and Polymarket logos whole in the home lead on desktop (no cropping). */
+@media (min-width:1001px){
+  .lx-front .lx-lead img[src$="prediction-markets-business-model.jpg"]{object-fit:contain;object-position:center;background:#f4f5f7}
+}
