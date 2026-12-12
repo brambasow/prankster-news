@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 08:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>How Kalshi and Polymarket Make Money, and Who Ends Up Paying</title>
+      <link>https://pointnorthnews.com/stories/business-prediction-markets-business-model</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/business-prediction-markets-business-model</guid>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 -0500</pubDate>
+      <description>Kalshi and Polymarket earn a fee on every trade, mostly on sports. Studies find most users lose while a tiny group of pros takes most profits.</description>
+      <enclosure url="https://pointnorthnews.com/prediction-markets-business-model-og.jpg" length="23469" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/prediction-markets-business-model-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Trump Can’t Kill the Second Epstein Bill by Waiting. Here’s the Calendar</title>
       <link>https://pointnorthnews.com/stories/politics-epstein-bill-pocket-veto-timeline</link>
@@ -267,15 +276,6 @@
       <description>Peltola cleared 50% of the first-choice vote, so no ranked-choice count was needed. The former congresswoman will be the first Alaska Native in the Senate, and hers was the last Senate race of the midterms to be decided.</description>
       <enclosure url="https://pointnorthnews.com/peltola-alaska-senate.jpg" length="230702" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/peltola-alaska-senate.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>U.S. Loses Measles Elimination Status After 26 Years as Kennedy Vows to Win It Back</title>
-      <link>https://pointnorthnews.com/stories/us-measles-surge</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/us-measles-surge</guid>
-      <pubDate>Tue, 17 Nov 2026 21:20:00 -0500</pubDate>
-      <description>After a record year of cases, international health officials say the virus is spreading nonstop in the U.S. again. The administration says its response won't change, while critics fault its mixed messages on vaccines.</description>
-      <enclosure url="https://pointnorthnews.com/measles-vaccine.jpg" length="132531" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/measles-vaccine.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
