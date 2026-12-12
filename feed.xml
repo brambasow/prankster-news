@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 12 Dec 2026 08:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 08:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Presidents Should Answer to the Same Criminal Laws as Everyone Else</title>
+      <link>https://pointnorthnews.com/stories/politics-presidential-immunity</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-presidential-immunity</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 -0500</pubDate>
+      <description>The Supreme Court's 2024 immunity ruling put much of what presidents do beyond criminal law. Why Congress should undo it, and the two ways it could try.</description>
+      <enclosure url="https://pointnorthnews.com/presidential-immunity.jpg" length="151190" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/presidential-immunity.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>How Kalshi and Polymarket Make Money, and Who Ends Up Paying</title>
       <link>https://pointnorthnews.com/stories/business-prediction-markets-business-model</link>
@@ -267,15 +276,6 @@
       <description>Jeffries won the closed-door caucus vote 251-11. The full House will elect its speaker on Jan. 3, when Democrats take the majority.</description>
       <enclosure url="https://pointnorthnews.com/jeffries-speaker.jpg" length="201924" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/jeffries-speaker.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Democrat Mary Peltola Unseats Sen. Dan Sullivan in Alaska, Giving Democrats a 56-44 Senate Majority</title>
-      <link>https://pointnorthnews.com/stories/politics-alaska-senate-peltola</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-alaska-senate-peltola</guid>
-      <pubDate>Wed, 18 Nov 2026 13:45:00 -0500</pubDate>
-      <description>Peltola cleared 50% of the first-choice vote, so no ranked-choice count was needed. The former congresswoman will be the first Alaska Native in the Senate, and hers was the last Senate race of the midterms to be decided.</description>
-      <enclosure url="https://pointnorthnews.com/peltola-alaska-senate.jpg" length="230702" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/peltola-alaska-senate.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
