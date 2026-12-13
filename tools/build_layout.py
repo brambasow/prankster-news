@@ -148,18 +148,14 @@ def byline_author_href(doc: str) -> str:
 
 
 def byline_html(c: Card) -> str:
-    """Homepage card byline: 'By <author>'. Linked only when the story's own
-    byline links that author to their author page; never linked to someone else's."""
+    """Homepage card byline: 'By <author>'. Bram's byline ("Bram B.") links to his
+    author page; "PN News Staff" (and anyone else) is plain text, never linked to
+    Bram's personal page."""
     if not c.author:
         return ""
     name = html.escape(c.author, quote=False)
-    # Bram's byline always links to his author page, even on stories whose own
-    # byline still points to /about#editor.
-    href = AUTHOR_PAGE if c.author == "Bram Basow" else c.author_href
-    if href == AUTHOR_PAGE and c.author != "Bram Basow":
-        href = ""
-    if href:
-        name = f'<a href="{html.escape(href, quote=True)}">{name}</a>'
+    if seo.is_bram(c.author):
+        name = f'<a href="{AUTHOR_PAGE}">{name}</a>'
     return f'<span class="lx-byline">By {name}</span>'
 
 
