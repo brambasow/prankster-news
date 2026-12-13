@@ -61,7 +61,18 @@ PUBLISHER_LOGO = f"{SITE}/apple-touch-icon.png"
 PUBLISHER_LOGO_WIDTH = 180
 PUBLISHER_LOGO_HEIGHT = 180
 FEED_PATH = f"{SITE}/feed.xml"
-AUTHOR_DEFAULT = "Bram Basow"
+# Bylines (Bram, Dec 13, 2026): pieces Bram gives us to write carry "Bram B." and
+# link to his author page; every other story is "PN News Staff" with no link.
+BRAM_BYLINE = "Bram B."
+STAFF_BYLINE = "PN News Staff"
+AUTHOR_DEFAULT = STAFF_BYLINE
+BRAM_NAMES = {BRAM_BYLINE, "Bram Basow"}
+
+
+def is_bram(name: str) -> bool:
+    return name in BRAM_NAMES
+
+
 AUTHOR_PATH = "/author/bram-basow"
 AUTHOR_PAGE = f"{SITE}{AUTHOR_PATH}"
 FOUNDER_NAME = "Bram Basow"
@@ -519,7 +530,11 @@ class Story:
             flags=re.I,
         ).strip()
         author = re.search(r'<a\b[^>]*href="[^"]+"[^>]*>(.*?)</a>', byline_html, re.S)
-        self.author = strip_tags(author.group(1)) if author else AUTHOR_DEFAULT
+        if author:
+            self.author = strip_tags(author.group(1))
+        else:
+            plain = re.search(r"\bBy\s+([^<]+?)\s*$", byline_text)
+            self.author = plain.group(1).strip() if plain else AUTHOR_DEFAULT
         robots = get_meta(head, "name", "robots") or ""
         self.noindex = "noindex" in robots.lower()
         if not self.author:
@@ -672,6 +687,12 @@ def update_homepage_json_ld(head: str) -> str:
     return head + site_json_ld()
 
 
+def author_json_ld(story: Story) -> dict:
+    if is_bram(story.author):
+        return {"@type": "Person", "name": story.author, "url": AUTHOR_PAGE}
+    return {"@type": "Organization", "name": story.author}
+
+
 def json_ld(story: Story) -> str:
     payload = {
         "@context": "https://schema.org",
@@ -682,7 +703,7 @@ def json_ld(story: Story) -> str:
         "image": story.image,
         "datePublished": story.iso,
         "dateModified": story.modified_iso,
-        "author": {"@type": "Person", "name": story.author, "url": AUTHOR_PAGE},
+        "author": author_json_ld(story),
         "publisher": {
             "@type": "Organization",
             "name": SITE_NAME,
@@ -1070,7 +1091,7 @@ def update_author_listing(document: str, stories: list[Story]) -> str:
         raise SystemExit("author page is missing author-stories markers")
     items = []
     for story in stories:
-        if story.author != AUTHOR_DEFAULT:
+        if not is_bram(story.author):
             continue
         items.append(
             "        <li>\n"
