@@ -4,10 +4,16 @@
 Usage (from the site root, before tools/update_seo.py):
 
     python3 tools/build_layout.py
+    python3 tools/build_layout.py --date 2026-12-14   # picks date override
+    PICKS_DATE=2026-12-14 python3 tools/build_layout.py
 
 The home page (index.html) uses a front-page layout: a lead story with two
 stacked stories beside it, an Editor's Picks row of four, a house ad, then a
-strip of three stories for each section with a "More" link. Section pages use a lead
+strip of three stories for each section with a "More" link. Editor's Picks
+rotates once per America/New_York date (see select_rendered_picks). The same
+date rebuilds to the same picks unless the leftover pool changes, which is
+what a 7/8/9 AM ET publish does when it pulls different stories into the lead,
+sides, or section strips. Section pages use a lead
 story with a "Latest" / "More in ..." rail and a row of three.
 Stories come from stories/*.html (newest first). The block between
 <!-- layout:start --> and <!-- layout:end --> in index.html, world.html, us.html,
@@ -28,12 +34,16 @@ Section membership
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
+import os
 import re
 import sys
+from datetime import date, datetime, timedelta
 from itertools import permutations
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import update_seo as seo  # noqa: E402
@@ -69,6 +79,12 @@ ROW = 3
 HOME_SIDES = 2
 HOME_PICKS = 4
 HOME_STRIP = 3
+# Editor's Picks. The Eastern calendar date is the rotation seed. Prefer a
+# 30-day leftover pool, then 45, and only then widen. At most two stories from
+# one visible section when the pool can fill the row that way.
+ET = ZoneInfo("America/New_York")
+PICKS_SECTION_CAP = 2
+PICKS_WINDOW_DAYS = (30, 45, 60, 90, 120, 180, 365)
 # Front-page section strips, in display order. Each story is assigned to
 # exactly one strip (opinion-kicker stories go to Opinion only; tech- stories
 # go to Business). A strip is shown only when it still has HOME_STRIP unused stories.
@@ -279,21 +295,45 @@ def choose_varied_row(candidates: list[Card], n: int) -> list[Card]:
     return newest
 
 
-def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
-    """Front page: lead + two sides, Editor's Picks, house ad, then section strips.
+def published_on(c: Card) -> date:
+    """Calendar date printed on the byline. Stamps are parsed as that date."""
+    return c.story.published.date()
 
-    Each story URL appears once. Assignment order is the top band, then one
-    strip per section, then Editor's Picks from whatever remains. Visual order
-    stays lead, picks, house ad, strips.
+
+def is_sports_card(c: Card) -> bool:
+    """Sports never appears in Editor's Picks (PR #82), including an opinion
+    column filed under sports-."""
+    if c.slug.startswith("sports-") or c.page == "sports" or home_bucket(c) == "sports":
+        return True
+    return c.label.strip().lower() == "sports"
+
+
+def is_retired(c: Card) -> bool:
+    """Noindex is how a stale story is retired: the page stays up, and the
+    story is left out of the homepage, sitemaps, feed, and archive."""
+    return bool(c.story.noindex)
+
+
+def picks_section(c: Card) -> str:
+    """Visible kicker (Opinion, World, Technology, ...), not the strip bucket."""
+    return c.label.strip().lower()
+
+
+def assign_front(
+    cards: list[Card],
+) -> tuple[Card | None, list[Card], list[tuple[str, str, list[Card]]]]:
+    """Lead, two sides, then one strip per section. Newest stories win.
+
+    Editor's Picks is not assigned here. Strips consume stories before picks,
+    which is what keeps a story from appearing twice on the homepage.
     """
     if not cards:
-        return "", []
+        return None, [], []
     lead = cards[0]
     sides = cards[1 : 1 + HOME_SIDES]
     if len(sides) < HOME_SIDES:
         sides = []
     used = {lead.slug, *[c.slug for c in sides]}
-
     strips: list[tuple[str, str, list[Card]]] = []
     for name, href, bucket in HOME_SECTIONS:
         unused = [c for c in cards if home_bucket(c) == bucket and c.slug not in used]
@@ -302,16 +342,189 @@ def render_home(cards: list[Card]) -> tuple[str, list[Card]]:
             continue
         strips.append((name, href, row))
         used.update(c.slug for c in row)
+    return lead, sides, strips
 
-    # Editor's Picks never shows sports stories (Bram, Dec 9, 2026): after a
-    # sports story's first homepage run it lives only in the Sports section.
-    leftover = [c for c in cards if c.slug not in used and home_bucket(c) != "sports"]
-    if len(leftover) >= HOME_PICKS:
-        picks = leftover[:HOME_PICKS]
-    elif len(leftover) >= 3:
-        picks = leftover[:3]
-    else:
-        picks = []
+
+def used_slugs(
+    lead: Card | None,
+    sides: list[Card],
+    strips: list[tuple[str, str, list[Card]]],
+) -> set[str]:
+    used: set[str] = set()
+    if lead is not None:
+        used.add(lead.slug)
+    used.update(c.slug for c in sides)
+    for _name, _href, row in strips:
+        used.update(c.slug for c in row)
+    return used
+
+
+def front_leftover(cards: list[Card]) -> list[Card]:
+    """Non-sports, non-retired stories not already placed on the front page."""
+    lead, sides, strips = assign_front(cards)
+    if lead is None:
+        return []
+    used = used_slugs(lead, sides, strips)
+    return [
+        c
+        for c in cards
+        if c.slug not in used and not is_sports_card(c) and not is_retired(c)
+    ]
+
+
+def rotation_key(day: date, slug: str) -> str:
+    """Stable rank for one story on one Eastern date. Independent of pool order,
+    so a morning publish that adds one leftover does not reshuffle the rest."""
+    return hashlib.sha256(f"{day.isoformat()}:{slug}".encode()).hexdigest()
+
+
+def ranked(cards: list[Card], day: date) -> list[Card]:
+    return sorted(cards, key=lambda c: (rotation_key(day, c.slug), c.slug))
+
+
+def take_picks(
+    candidates: list[Card],
+    already: list[Card],
+    cap: int | None,
+    limit: int,
+) -> list[Card]:
+    chosen = list(already)
+    counts: dict[str, int] = {}
+    seen = {c.slug for c in chosen}
+    for c in chosen:
+        sec = picks_section(c)
+        counts[sec] = counts.get(sec, 0) + 1
+    for c in candidates:
+        if len(chosen) >= limit:
+            break
+        if c.slug in seen or is_sports_card(c) or is_retired(c):
+            continue
+        sec = picks_section(c)
+        if cap is not None and counts.get(sec, 0) >= cap:
+            continue
+        chosen.append(c)
+        seen.add(c.slug)
+        counts[sec] = counts.get(sec, 0) + 1
+    return chosen
+
+
+def pool_can_rotate(pool: list[Card], avoid: set[str]) -> bool:
+    """True when the pool can fill the row without yesterday's stories and
+    with at most PICKS_SECTION_CAP from each visible section."""
+    fresh = [c for c in pool if c.slug not in avoid]
+    return len(take_picks(fresh, [], PICKS_SECTION_CAP, HOME_PICKS)) >= HOME_PICKS
+
+
+def picks_pool(leftover: list[Card], day: date, avoid: set[str]) -> list[Card]:
+    """Prefer the last 30 days, then 45. Widen only when that pool is too small
+    to rotate (fill the row, skip yesterday, mix sections)."""
+    eligible = [
+        c
+        for c in leftover
+        if published_on(c) <= day and not is_sports_card(c) and not is_retired(c)
+    ]
+    best = eligible
+    windows: tuple[int | None, ...] = (*PICKS_WINDOW_DAYS, None)
+    for days in windows:
+        if days is None:
+            pool = eligible
+        else:
+            cutoff = day - timedelta(days=days)
+            pool = [c for c in eligible if published_on(c) >= cutoff]
+        best = pool
+        if pool_can_rotate(pool, avoid):
+            return pool
+    return best
+
+
+def choose_picks(pool: list[Card], day: date, avoid: set[str]) -> list[Card]:
+    """Deterministic row for `day`. Skip `avoid` (yesterday) and cap sections
+    while the pool allows; relax those constraints only to fill the row.
+    Fewer than three stories hides the row, matching the previous layout."""
+    fresh = ranked([c for c in pool if c.slug not in avoid], day)
+    held = ranked([c for c in pool if c.slug in avoid], day)
+    chosen = take_picks(fresh, [], PICKS_SECTION_CAP, HOME_PICKS)
+    if len(chosen) < HOME_PICKS:
+        chosen = take_picks(fresh, chosen, None, HOME_PICKS)
+    if len(chosen) < HOME_PICKS:
+        chosen = take_picks(held, chosen, PICKS_SECTION_CAP, HOME_PICKS)
+    if len(chosen) < HOME_PICKS:
+        chosen = take_picks(held, chosen, None, HOME_PICKS)
+    if len(chosen) < 3:
+        return []
+    return sorted(chosen[:HOME_PICKS], key=lambda c: (c.story.published, c.slug), reverse=True)
+
+
+def historical_picks(cards: list[Card], end: date) -> dict[date, list[Card]]:
+    """Picks the algorithm would have published on each date through `end`.
+
+    Each day sees only stories whose byline date is on or before that day, so
+    a story published at 9 AM ET is not part of yesterday's row. The chain is
+    how today's row avoids yesterday's set.
+    """
+    dated = [c for c in cards if not is_retired(c)]
+    if not dated:
+        return {}
+    earliest = min(published_on(c) for c in dated)
+    out: dict[date, list[Card]] = {}
+    prior: list[Card] = []
+    day = earliest
+    while day <= end:
+        corpus = [c for c in dated if published_on(c) <= day]
+        avoid = {c.slug for c in prior}
+        chosen = choose_picks(picks_pool(front_leftover(corpus), day, avoid), day, avoid)
+        out[day] = chosen
+        prior = chosen
+        day += timedelta(days=1)
+    return out
+
+
+def select_rendered_picks(cards: list[Card], picks_date: date) -> list[Card]:
+    """Picks for the homepage actually being written.
+
+    Same `picks_date` and the same leftover pool always return the same row.
+    A past override whose historical row is now sitting in the lead or a strip
+    is rechosen from stories that are still off the rest of this page, so a
+    test date cannot duplicate a card that is already shown.
+    """
+    lead, sides, strips = assign_front(cards)
+    if lead is None:
+        return []
+    used = used_slugs(lead, sides, strips)
+    page_left = [
+        c
+        for c in cards
+        if c.slug not in used
+        and published_on(c) <= picks_date
+        and not is_sports_card(c)
+        and not is_retired(c)
+    ]
+    history = historical_picks(cards, picks_date)
+    chosen = history.get(picks_date, [])
+    page_slugs = {c.slug for c in page_left}
+    if len(chosen) >= 3 and all(c.slug in page_slugs for c in chosen):
+        return chosen
+    prior = history.get(picks_date - timedelta(days=1), [])
+    avoid = {c.slug for c in prior}
+    return choose_picks(picks_pool(page_left, picks_date, avoid), picks_date, avoid)
+
+
+def render_home(cards: list[Card], picks_date: date | None = None) -> tuple[str, list[Card]]:
+    """Front page: lead + two sides, Editor's Picks, house ad, then section strips.
+
+    Each story URL appears once. Assignment order is the top band, then one
+    strip per section, then Editor's Picks from whatever remains. Visual order
+    stays lead, picks, house ad, strips. Picks are seeded by the America/New_York
+    date (`picks_date`, or today in that zone).
+    """
+    if picks_date is None:
+        picks_date = datetime.now(ET).date()
+    if not cards:
+        return "", []
+    lead, sides, strips = assign_front(cards)
+    if lead is None:
+        return "", []
+    picks = select_rendered_picks(cards, picks_date)
 
     shown: list[Card] = [lead] + sides + picks
     out = ['<section class="lx-front">', lead_html(lead, "h2", byline=True)]
@@ -476,21 +689,66 @@ def replace_between(doc: str, start: str, end: str, body: str, where: str) -> st
     return doc[: a + len(start)] + "\n" + body + "\n" + doc[b:]
 
 
-def main() -> None:
+def parse_args(argv: list[str] | None = None) -> tuple[date, bool]:
+    """Return (picks date, home_only).
+
+    `--date` / `--picks-date` and the PICKS_DATE environment variable override
+    the America/New_York date used to seed Editor's Picks. The flag wins when
+    both are set. `--home-only` rewrites index.html and leaves section pages.
+    """
+    if argv is None:
+        argv = sys.argv[1:]
+    chosen: str | None = None
+    home_only = False
+    i = 0
+    while i < len(argv):
+        arg = argv[i]
+        if arg == "--home-only":
+            home_only = True
+        elif arg in ("--date", "--picks-date"):
+            i += 1
+            if i >= len(argv):
+                raise SystemExit(f"{arg} needs a YYYY-MM-DD value")
+            chosen = argv[i]
+        elif arg.startswith("--date=") or arg.startswith("--picks-date="):
+            chosen = arg.split("=", 1)[1]
+        else:
+            raise SystemExit(f"unknown argument: {arg}")
+        i += 1
+    if chosen is None:
+        env = os.environ.get("PICKS_DATE", "").strip()
+        chosen = env or None
+    if not chosen:
+        return datetime.now(ET).date(), home_only
+    try:
+        return date.fromisoformat(chosen), home_only
+    except ValueError:
+        raise SystemExit(f"invalid picks date: {chosen!r} (expected YYYY-MM-DD)") from None
+
+
+def main(argv: list[str] | None = None) -> None:
+    picks_date, home_only = parse_args(argv)
     stories = [s for s in seo.load_stories() if not s.noindex]
     cards = [Card(s) for s in stories]  # newest first
     pages: dict[str, list[Card]] = {"index": cards}
-    for page, (_label, _prefix) in SECTIONS.items():
-        pages[page] = [c for c in cards if c.page == page]
-    pages["opinion"] = [c for c in cards if c.opinion]
+    if not home_only:
+        for page, (_label, _prefix) in SECTIONS.items():
+            pages[page] = [c for c in cards if c.page == page]
+        pages["opinion"] = [c for c in cards if c.opinion]
 
     for page, members in pages.items():
         path = ROOT / f"{page}.html"
         doc = seo.read_text(path)
         if page == "index":
-            body, shown = render_home(members)
+            body, shown = render_home(members, picks_date)
             new = replace_between(doc, START, END, body, path.name)
             new = set_home_itemlist(new, shown)
+            picked = re.findall(
+                r'<article class="lx-pick"><a href="/stories/([^"]+)">.*?<span class="lx-kicker">([^<]*)</span>',
+                body,
+            )
+            summary = ", ".join(f"{slug} [{label}]" for slug, label in picked) or "(none)"
+            print(f"{path.name}: {len(shown)} stories; editor's picks ({picks_date.isoformat()} ET): {summary}")
         else:
             label = SECTIONS[page][0] if page in SECTIONS else "Opinion"
             body, shown = render_block(members, "h3", f"More in {label}", house_ad=(page == "us"))
@@ -504,7 +762,8 @@ def main() -> None:
                     also = ""
                 new = replace_between(new, ASTART, AEND, also, path.name)
         seo.write_text(path, new)
-        print(f"{path.name}: {len(shown)} stories")
+        if page != "index":
+            print(f"{path.name}: {len(shown)} stories")
 
 
 if __name__ == "__main__":
