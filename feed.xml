@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 13 Dec 2026 08:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Mon, 14 Dec 2026 07:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>G20 Summit at Doral: Who’s Coming and What to Watch</title>
+      <link>https://pointnorthnews.com/stories/world-g20-summit-preview</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/world-g20-summit-preview</guid>
+      <pubDate>Mon, 14 Dec 2026 07:00:00 -0500</pubDate>
+      <description>The G20 summit opens Monday at Trump National Doral. Who is attending, who was left out, and what to watch on China trade, Ukraine and AI.</description>
+      <enclosure url="https://pointnorthnews.com/g20-trump-xi-beijing-og.jpg" length="95112" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/g20-trump-xi-beijing-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Presidents Must Answer to the Same Criminal Laws as Everyone Else</title>
       <link>https://pointnorthnews.com/stories/politics-presidential-immunity</link>
@@ -267,15 +276,6 @@
       <description>Rockstar Games' return to Vice City goes live at midnight local time on Thursday, Nov. 19, on PlayStation 5 and Xbox Series X|S, and players in New Zealand were among the first to start playing.</description>
       <enclosure url="https://pointnorthnews.com/gta-vi-launch.jpg" length="217412" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/gta-vi-launch.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>House Democrats Nominate Hakeem Jeffries for Speaker, Putting Him on Track to Be the First Black Speaker</title>
-      <link>https://pointnorthnews.com/stories/politics-jeffries-speaker</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-jeffries-speaker</guid>
-      <pubDate>Wed, 18 Nov 2026 19:30:00 -0500</pubDate>
-      <description>Jeffries won the closed-door caucus vote 251-11. The full House will elect its speaker on Jan. 3, when Democrats take the majority.</description>
-      <enclosure url="https://pointnorthnews.com/jeffries-speaker.jpg" length="144237" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/jeffries-speaker.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
