@@ -429,3 +429,17 @@ img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;backgro
 @media (min-width:1001px){
   .lx-front .lx-lead img[src$="prediction-markets-business-model.jpg"]{object-fit:contain;object-position:center;background:#f4f5f7}
 }
+
+/* Trump-Putin Alaska photo: keep the ALASKA 2025 sign whole in 16:9 cards by anchoring
+   the crop to the bottom (only sky is trimmed). In the wider home lead on desktop show the
+   whole photo (no cropping) over a two-tone backdrop matching its top and bottom edges. */
+.lx-top img[src$="trump-putin-alaska.jpg"],
+.lx-row img[src$="trump-putin-alaska.jpg"],
+.lx-also img[src$="trump-putin-alaska.jpg"],
+.lx-front img[src$="trump-putin-alaska.jpg"],
+.lx-sides img[src$="trump-putin-alaska.jpg"],
+.lx-picks img[src$="trump-putin-alaska.jpg"],
+.lx-strip img[src$="trump-putin-alaska.jpg"]{object-position:center bottom}
+@media (min-width:1001px){
+  .lx-front .lx-lead img[src$="trump-putin-alaska.jpg"]{object-fit:contain;object-position:center;background:linear-gradient(#b5b5bc 50%,#1d1e2a 50%)}
+}
