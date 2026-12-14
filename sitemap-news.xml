@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://pointnorthnews.com/stories/politics-trump-ukraine-talk-is-cheap</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Point North News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-14T09:00:00-05:00</news:publication_date>
+      <news:title>Talk Is Cheap: Trump Promised Peace in 24 Hours. Nearly Two Years Later, the Dead Keep Coming.</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://pointnorthnews.com/stories/politics-presidential-immunity</loc>
     <news:news>
       <news:publication>
@@ -21,28 +32,6 @@
       </news:publication>
       <news:publication_date>2026-12-12T08:00:00-05:00</news:publication_date>
       <news:title>How Kalshi and Polymarket Make Money, and Who Ends Up Paying</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/politics-epstein-bill-pocket-veto-timeline</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T09:00:00-05:00</news:publication_date>
-      <news:title>Trump Can’t Kill the Second Epstein Bill by Waiting. Here’s the Calendar</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/world-knesset-government-vote</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-11T07:00:00-05:00</news:publication_date>
-      <news:title>Knesset Approves Eisenkot’s Government 58-50, Ousting Netanyahu</news:title>
     </news:news>
   </url>
 </urlset>
