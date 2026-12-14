@@ -1,0 +1,31 @@
+name: Decode Talk Is Cheap images (Dec 14 publish)
+on:
+  push:
+    branches: ['story/opinion-trump-ukraine-talk-is-cheap']
+    paths: ['**/*.b64']
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode photos, check sha256, remove b64 files
+        run: |
+          set -euo pipefail
+          [ -f trump-putin-alaska.jpg.b64 ] || { echo "no b64; nothing to do"; exit 0; }
+          base64 -d trump-putin-alaska.jpg.b64 > trump-putin-alaska.jpg
+          base64 -d trump-putin-alaska-og.jpg.b64 > trump-putin-alaska-og.jpg
+          echo "a0e2c008db7158ad5acfb55e8ff2550ce6021ad099068f0d0e5761bb5d6dfbb1  trump-putin-alaska.jpg" | sha256sum -c -
+          echo "1fb6ee4248ef2d0d498e66d6ddce2dfc07651abc1aa22403951324f4acc7a9e0  trump-putin-alaska-og.jpg" | sha256sum -c -
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git rm -q -f trump-putin-alaska.jpg.b64 trump-putin-alaska-og.jpg.b64
+          git add trump-putin-alaska.jpg trump-putin-alaska-og.jpg
+          git commit -m "Add Alaska summit photo and share image for the Talk Is Cheap opinion"
+          git push
+      - name: Try to remove this workflow (GITHUB_TOKEN may be refused; then delete it by hand)
+        run: |
+          git rm -q -f .github/workflows/decode-talk-is-cheap-images.yml
+          git commit -m "Remove decode workflow"
+          git push || echo "could not self-delete; delete .github/workflows/decode-talk-is-cheap-images.yml with delete_file"
