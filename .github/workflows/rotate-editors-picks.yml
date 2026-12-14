@@ -1,0 +1,52 @@
+# Rebuild Editor's Picks shortly after midnight America/New_York and push
+# index.html to main when the row changed.
+#
+# 04:05 UTC is 12:05 AM EDT and 11:05 PM EST.
+# 05:05 UTC is 12:05 AM EST and 1:05 AM EDT.
+# tools/build_layout.py seeds picks with the Eastern calendar date. The job
+# commits only when index.html changed, so the cron that still falls on the
+# previous Eastern evening matches the picks already on main and does not push.
+#
+# Branch check (2026-12-14): main is not protected and the repo has no rulesets,
+# so this workflow pushes straight to main. Cloudflare publishes the repo root
+# from main with no build step. permissions are contents: write and nothing else.
+name: Rotate Editor's Picks
+
+on:
+  schedule:
+    - cron: "5 4 * * *"
+    - cron: "5 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: rotate-editors-picks
+  cancel-in-progress: false
+
+jobs:
+  rotate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Rebuild homepage picks for the Eastern date
+        run: python3 tools/build_layout.py --home-only
+
+      - name: Commit index.html when picks changed
+        run: |
+          set -eu
+          et_date="$(python3 -c 'from datetime import datetime; from zoneinfo import ZoneInfo; print(datetime.now(ZoneInfo("America/New_York")).date().isoformat())')"
+          git add -- index.html
+          if git diff --cached --quiet; then
+            echo "No index.html change for America/New_York ${et_date}."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Rotate Editor's Picks for ${et_date}"
+          git push origin HEAD:main

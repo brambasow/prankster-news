@@ -1047,6 +1047,21 @@ def write_feed(stories: list[Story]) -> None:
     write_text(ROOT / "feed.xml", "\n".join(lines))
 
 
+# Homepage story layout, including Editor's Picks, is written only by
+# tools/build_layout.py. This script rewrites heads, sitemaps, and the feed.
+LAYOUT_START = "<!-- layout:start -->"
+LAYOUT_END = "<!-- layout:end -->"
+ITEMLIST_START = "<!-- home-itemlist:start -->"
+ITEMLIST_END = "<!-- home-itemlist:end -->"
+
+
+def marked_region(document: str, start: str, end: str) -> str | None:
+    a, b = document.find(start), document.find(end)
+    if a == -1 or b == -1 or b < a:
+        return None
+    return document[a : b + len(end)]
+
+
 def update_documents(stories: list[Story]) -> dict[str, str]:
     by_path = {story.relpath: story for story in stories}
     pages: dict[str, str] = {}
@@ -1062,6 +1077,12 @@ def update_documents(stories: list[Story]) -> dict[str, str]:
         if relpath == "404.html":
             continue
         document = read_text(path)
+        # build_layout.py owns these blocks. A head rewrite must not reshuffle
+        # Editor's Picks or the homepage story list that mirrors them.
+        layout_before = itemlist_before = None
+        if relpath == "index.html":
+            layout_before = marked_region(document, LAYOUT_START, LAYOUT_END)
+            itemlist_before = marked_region(document, ITEMLIST_START, ITEMLIST_END)
         head, tail = split_head(document)
         if relpath.startswith("stories/"):
             head = update_story_head(head, by_path[relpath])
@@ -1070,6 +1091,15 @@ def update_documents(stories: list[Story]) -> dict[str, str]:
             if relpath == "index.html":
                 head = update_homepage_json_ld(head)
         document = head + tail
+        if relpath == "index.html":
+            if marked_region(document, LAYOUT_START, LAYOUT_END) != layout_before:
+                raise SystemExit(
+                    "update_seo.py must not change the homepage layout block, including Editor's Picks"
+                )
+            if marked_region(document, ITEMLIST_START, ITEMLIST_END) != itemlist_before:
+                raise SystemExit(
+                    "update_seo.py must not change the homepage story-list JSON-LD"
+                )
         if relpath == "archive.html":
             document = ensure_archive_listing(document, [s for s in stories if not s.noindex])
         if relpath.startswith("author/"):
