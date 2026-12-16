@@ -37,6 +37,9 @@ jobs:
       - name: Rebuild homepage picks for the Eastern date
         run: python3 tools/build_layout.py --home-only
 
+      - name: Check Editor's Picks exclusions and pins
+        run: python3 tools/check_editors_picks.py
+
       - name: Commit index.html when picks changed
         run: |
           set -eu
