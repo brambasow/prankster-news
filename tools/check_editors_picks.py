@@ -1,15 +1,24 @@
 #!/usr/bin/env python3
-"""Check the homepage Editor's Picks against the exclude list and dated pins.
+"""Check the homepage Editor's Picks against the exclude list, dated pins,
+and the once-per-day rule.
 
 Fails (exit 1) when:
   * the picks row in index.html shows a story listed in
     build_layout.PICKS_EXCLUDED;
-  * the picks row is missing a story pinned through a date on or after the
-    Eastern date the row was built for (today, or --date / PICKS_DATE), unless
-    that story is no longer eligible (shown elsewhere on the homepage, sports,
-    retired or not yet published);
+  * the picks row is missing a story pinned on the Eastern date the row was
+    built for (today, or --date / PICKS_DATE), unless that story is no longer
+    eligible (shown elsewhere on the homepage, sports, retired or not yet
+    published);
   * the rotation itself would pick an excluded story, or drop an eligible
-    pinned story, on the build date or any of the next CHECK_DAYS_AHEAD days.
+    pinned story, on the build date or any of the next CHECK_DAYS_AHEAD days;
+  * index.html has no editors-picks-date marker, so a same-day rebuild could
+    not tell that the row was already built for that date;
+  * a same-day rebuild (tools/build_layout.py --home-only for the marker date,
+    run on a temporary copy) changes a picks row that is still valid, which
+    would let a late or repeated run overwrite that day's row, including a
+    manual swap;
+  * a rebuild for the next Eastern date does not record that new date, which
+    would mean the daily rotation stopped.
 
 Run from the site root after tools/build_layout.py:
 
@@ -19,7 +28,10 @@ Run from the site root after tools/build_layout.py:
 from __future__ import annotations
 
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -52,7 +64,75 @@ def eligible_slugs(cards: list[bl.Card], day: date) -> set[str]:
 
 
 def pinned_on(day: date) -> list[str]:
-    return sorted(s for s, until in bl.PICKS_PINNED_THROUGH.items() if day <= until)
+    return sorted(
+        s for s, (first, last) in bl.PICKS_PINNED.items() if first <= day <= last
+    )
+
+
+def same_day_rebuild_problems(cards: list[bl.Card]) -> list[str]:
+    """Rebuild a temporary copy for the marker date and confirm a valid row stays."""
+    root = Path(bl.ROOT)
+    doc = seo.read_text(root / "index.html")
+    marker = bl.picks_marker_date(doc)
+    if marker is None:
+        return [
+            "index.html has no editors-picks-date marker, so a rebuild on the "
+            "same Eastern date could overwrite the current picks row"
+        ]
+    # Validity is judged independently of the keep logic, so a broken keep
+    # cannot make this check skip itself.
+    if bl.picks_row_problem(doc, cards, marker) is not None:
+        # The row is no longer valid for its date; a rebuild is allowed to fix it.
+        return []
+    before = rendered_picks(doc)
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "site"
+        shutil.copytree(root, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        run = subprocess.run(
+            [sys.executable, "tools/build_layout.py", "--home-only", "--date", marker.isoformat()],
+            cwd=copy,
+            capture_output=True,
+            text=True,
+        )
+        if run.returncode != 0:
+            return [f"same-day rebuild for {marker.isoformat()} failed: {run.stderr.strip()}"]
+        after_doc = (copy / "index.html").read_text(encoding="utf-8")
+    after = rendered_picks(after_doc)
+    problems = []
+    if after != before:
+        problems.append(
+            f"same-day rebuild for {marker.isoformat()} changed the picks row "
+            f"from {', '.join(before)} to {', '.join(after)}"
+        )
+    if bl.picks_marker_date(after_doc) != marker:
+        problems.append(f"same-day rebuild for {marker.isoformat()} lost the picks date marker")
+    # The next Eastern date must rotate: its rebuild records the new date.
+    next_day = marker + timedelta(days=1)
+    with tempfile.TemporaryDirectory() as tmp:
+        copy = Path(tmp) / "site"
+        shutil.copytree(root, copy, ignore=shutil.ignore_patterns(".git", "__pycache__"))
+        run = subprocess.run(
+            [sys.executable, "tools/build_layout.py", "--home-only", "--date", next_day.isoformat()],
+            cwd=copy,
+            capture_output=True,
+            text=True,
+        )
+        if run.returncode != 0:
+            problems.append(f"next-day rebuild for {next_day.isoformat()} failed: {run.stderr.strip()}")
+        else:
+            next_doc = (copy / "index.html").read_text(encoding="utf-8")
+            expected = [c.slug for c in bl.select_rendered_picks(cards, next_day)]
+            got = rendered_picks(next_doc)
+            if bl.picks_marker_date(next_doc) != next_day:
+                problems.append(
+                    f"rebuild for {next_day.isoformat()} did not record the new date"
+                )
+            if got != expected:
+                problems.append(
+                    f"rebuild for {next_day.isoformat()} did not rotate to that date's "
+                    f"picks: got {', '.join(got)}, expected {', '.join(expected)}"
+                )
+    return problems
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -69,7 +149,8 @@ def main(argv: list[str] | None = None) -> int:
         if slug in eligible_today and slug not in shown:
             problems.append(
                 f"index.html Editor's Picks is missing pinned story {slug} "
-                f"(pinned through {bl.PICKS_PINNED_THROUGH[slug].isoformat()})"
+                f"(pinned {bl.PICKS_PINNED[slug][0].isoformat()} through "
+                f"{bl.PICKS_PINNED[slug][1].isoformat()})"
             )
 
     for i in range(CHECK_DAYS_AHEAD + 1):
@@ -82,17 +163,22 @@ def main(argv: list[str] | None = None) -> int:
             if slug in eligible and slug not in picked:
                 problems.append(f"rotation for {day.isoformat()} would drop pinned story {slug}")
 
+    problems.extend(same_day_rebuild_problems(cards))
+
     if problems:
         for p in problems:
             print(f"FAIL: {p}")
         return 1
     pins = ", ".join(
-        f"{s} through {u.isoformat()}" for s, u in sorted(bl.PICKS_PINNED_THROUGH.items())
+        f"{s} {first.isoformat()} through {last.isoformat()}"
+        for s, (first, last) in sorted(bl.PICKS_PINNED.items())
     ) or "none"
+    marker = bl.picks_marker_date(seo.read_text(bl.ROOT / "index.html"))
     print(
         f"Editor's Picks check passed for {picks_date.isoformat()} ET: "
         f"row = {', '.join(shown) or '(none)'}; "
-        f"excluded = {', '.join(sorted(bl.PICKS_EXCLUDED)) or 'none'}; pins = {pins}"
+        f"excluded = {', '.join(sorted(bl.PICKS_EXCLUDED)) or 'none'}; pins = {pins}; "
+        f"row built for {marker.isoformat() if marker else 'unknown'}, same-day rebuild keeps it"
     )
     return 0
 

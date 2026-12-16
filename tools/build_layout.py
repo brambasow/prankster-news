@@ -88,11 +88,17 @@ PICKS_WINDOW_DAYS = (30, 45, 60, 90, 120, 180, 365)
 # Stories that Editor's Picks must never show (Bram, Dec 16, 2026: keep the
 # Epstein bill opinion story out for good). The stories themselves stay published.
 PICKS_EXCLUDED = frozenset({"politics-epstein-bill-veto-odds"})
-# Stories held in Editor's Picks through an Eastern date, inclusive (Bram,
-# Dec 16, 2026: keep CEO pay up through Sunday, Dec 20). From the next day the
-# story rotates normally again. A pin applies only while the story is eligible
+# Stories held in Editor's Picks for a range of Eastern dates, inclusive:
+# slug -> (first day, last day). Bram, Dec 16, 2026: keep CEO pay up through
+# Sunday, Dec 20, starting Dec 17. Before the first day and after the last day
+# the story rotates normally again. A pin applies only while the story is eligible
 # (not shown elsewhere on the homepage, not sports, not retired).
-PICKS_PINNED_THROUGH = {"business-ceo-pay": date(2026, 12, 20)}
+PICKS_PINNED = {"business-ceo-pay": (date(2026, 12, 17), date(2026, 12, 20))}
+# Editor's Picks rotates once per Eastern date. index.html records the Eastern
+# date its picks row was built for in this marker. A rebuild for the same date
+# keeps the row already on the page while that row is still valid, so a late or
+# repeated run on the same date never overwrites it (including a manual swap).
+PICKS_DATE_RE = re.compile(r"<!-- editors-picks-date: (\d{4}-\d{2}-\d{2}) -->")
 # Front-page section strips, in display order. Each story is assigned to
 # exactly one strip (opinion-kicker stories go to Opinion only; tech- stories
 # go to Business). A strip is shown only when it still has HOME_STRIP unused stories.
@@ -459,8 +465,8 @@ def choose_picks(pool: list[Card], day: date, avoid: set[str]) -> list[Card]:
         (
             c
             for c in pool
-            if c.slug in PICKS_PINNED_THROUGH
-            and day <= PICKS_PINNED_THROUGH[c.slug]
+            if c.slug in PICKS_PINNED
+            and PICKS_PINNED[c.slug][0] <= day <= PICKS_PINNED[c.slug][1]
             and not is_sports_card(c)
             and not is_retired(c)
         ),
@@ -537,7 +543,89 @@ def select_rendered_picks(cards: list[Card], picks_date: date) -> list[Card]:
     return choose_picks(picks_pool(page_left, picks_date, avoid), picks_date, avoid)
 
 
-def render_home(cards: list[Card], picks_date: date | None = None) -> tuple[str, list[Card]]:
+def picks_marker_date(doc: str) -> date | None:
+    """Eastern date recorded for the picks row in index.html, if any."""
+    m = PICKS_DATE_RE.search(doc)
+    if not m:
+        return None
+    try:
+        return date.fromisoformat(m.group(1))
+    except ValueError:
+        return None
+
+
+def set_picks_marker(doc: str, day: date) -> str:
+    marker = f"<!-- editors-picks-date: {day.isoformat()} -->"
+    if PICKS_DATE_RE.search(doc):
+        return PICKS_DATE_RE.sub(marker, doc, count=1)
+    at = doc.find(START)
+    if at == -1:
+        raise SystemExit(f"index.html: missing {START}")
+    line_start = doc.rfind("\n", 0, at) + 1
+    indent = doc[line_start:at]
+    return doc[:line_start] + indent + marker + "\n" + doc[line_start:]
+
+
+def current_pick_slugs(doc: str) -> list[str]:
+    start, end = doc.find(START), doc.find(END)
+    block = doc[start:end] if start != -1 and end != -1 else ""
+    return re.findall(r'<article class="lx-pick"><a href="/stories/([^"]+)">', block)
+
+
+def picks_row_problem(doc: str, cards: list[Card], picks_date: date) -> str | None:
+    """None when the picks row on index.html is still valid for `picks_date`,
+    otherwise a short reason.
+
+    Valid means three or four different stories that are all still eligible:
+    not shown elsewhere on the homepage, not sports, not retired, not excluded
+    and already published. A row that breaks one of those may be rebuilt, for
+    example when a publish moves a pick into the lead or a section strip.
+    """
+    slugs = current_pick_slugs(doc)
+    if not 3 <= len(slugs) <= HOME_PICKS:
+        return f"row has {len(slugs)} picks"
+    if len(set(slugs)) != len(slugs):
+        return "row repeats a story"
+    lead, sides, strips = assign_front(cards)
+    if lead is None:
+        return "homepage has no lead story"
+    used = used_slugs(lead, sides, strips)
+    by_slug = {c.slug: c for c in cards}
+    for slug in slugs:
+        c = by_slug.get(slug)
+        if c is None:
+            return f"{slug} is not a published story"
+        if slug in used:
+            return f"{slug} is shown elsewhere on the homepage"
+        if slug in PICKS_EXCLUDED:
+            return f"{slug} is excluded from Editor's Picks"
+        if is_sports_card(c):
+            return f"{slug} is a sports story"
+        if is_retired(c):
+            return f"{slug} is retired"
+        if published_on(c) > picks_date:
+            return f"{slug} is not yet published on {picks_date.isoformat()}"
+    return None
+
+
+def kept_same_day_picks(
+    doc: str, cards: list[Card], picks_date: date
+) -> list[Card] | None:
+    """The picks row already on index.html when it was built for `picks_date`
+    and is still valid; otherwise None (the row is rotated as usual)."""
+    if picks_marker_date(doc) != picks_date:
+        return None
+    if picks_row_problem(doc, cards, picks_date) is not None:
+        return None
+    by_slug = {c.slug: c for c in cards}
+    return [by_slug[slug] for slug in current_pick_slugs(doc)]
+
+
+def render_home(
+    cards: list[Card],
+    picks_date: date | None = None,
+    keep_picks: list[Card] | None = None,
+) -> tuple[str, list[Card]]:
     """Front page: lead + two sides, Editor's Picks, house ad, then section strips.
 
     Each story URL appears once. Assignment order is the top band, then one
@@ -552,7 +640,7 @@ def render_home(cards: list[Card], picks_date: date | None = None) -> tuple[str,
     lead, sides, strips = assign_front(cards)
     if lead is None:
         return "", []
-    picks = select_rendered_picks(cards, picks_date)
+    picks = list(keep_picks) if keep_picks is not None else select_rendered_picks(cards, picks_date)
 
     shown: list[Card] = [lead] + sides + picks
     out = ['<section class="lx-front">', lead_html(lead, "h2", byline=True)]
@@ -768,14 +856,18 @@ def main(argv: list[str] | None = None) -> None:
         path = ROOT / f"{page}.html"
         doc = seo.read_text(path)
         if page == "index":
-            body, shown = render_home(members, picks_date)
+            keep = kept_same_day_picks(doc, members, picks_date)
+            body, shown = render_home(members, picks_date, keep)
             new = replace_between(doc, START, END, body, path.name)
             new = set_home_itemlist(new, shown)
+            new = set_picks_marker(new, picks_date)
             picked = re.findall(
                 r'<article class="lx-pick"><a href="/stories/([^"]+)">.*?<span class="lx-kicker">([^<]*)</span>',
                 body,
             )
             summary = ", ".join(f"{slug} [{label}]" for slug, label in picked) or "(none)"
+            if keep is not None:
+                summary += " (kept: row already built for this date)"
             print(f"{path.name}: {len(shown)} stories; editor's picks ({picks_date.isoformat()} ET): {summary}")
         else:
             label = SECTIONS[page][0] if page in SECTIONS else "Opinion"
