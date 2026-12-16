@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://pointnorthnews.com/stories/sports-ohio-nfl-playoff-picture</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Point North News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2026-12-16T11:00:00-05:00</news:publication_date>
+      <news:title>NW Ohio Fans: Browns, Bengals Both in Playoff Hunt</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://pointnorthnews.com/stories/politics-pretti-ochoa-charges</loc>
     <news:news>
       <news:publication>
@@ -10,28 +21,6 @@
       </news:publication>
       <news:publication_date>2026-12-16T07:00:00-05:00</news:publication_date>
       <news:title>Charged in Pretti's Death, and Minnesota Gets the Blame</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/politics-trump-ukraine-talk-is-cheap</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T09:00:00-05:00</news:publication_date>
-      <news:title>Talk Is Cheap: Trump Promised Peace in 24 Hours. Nearly Two Years Later, the Dead Keep Coming.</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/world-g20-summit-preview</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-14T07:00:00-05:00</news:publication_date>
-      <news:title>G20 Summit at Doral: Who’s Coming and What to Watch</news:title>
     </news:news>
   </url>
 </urlset>
