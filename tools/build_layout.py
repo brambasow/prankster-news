@@ -85,6 +85,14 @@ HOME_STRIP = 3
 ET = ZoneInfo("America/New_York")
 PICKS_SECTION_CAP = 2
 PICKS_WINDOW_DAYS = (30, 45, 60, 90, 120, 180, 365)
+# Stories that Editor's Picks must never show (Bram, Dec 16, 2026: keep the
+# Epstein bill opinion story out for good). The stories themselves stay published.
+PICKS_EXCLUDED = frozenset({"politics-epstein-bill-veto-odds"})
+# Stories held in Editor's Picks through an Eastern date, inclusive (Bram,
+# Dec 16, 2026: keep CEO pay up through Sunday, Dec 20). From the next day the
+# story rotates normally again. A pin applies only while the story is eligible
+# (not shown elsewhere on the homepage, not sports, not retired).
+PICKS_PINNED_THROUGH = {"business-ceo-pay": date(2026, 12, 20)}
 # Front-page section strips, in display order. Each story is assigned to
 # exactly one strip (opinion-kicker stories go to Opinion only; tech- stories
 # go to Business). A strip is shown only when it still has HOME_STRIP unused stories.
@@ -421,7 +429,10 @@ def picks_pool(leftover: list[Card], day: date, avoid: set[str]) -> list[Card]:
     eligible = [
         c
         for c in leftover
-        if published_on(c) <= day and not is_sports_card(c) and not is_retired(c)
+        if published_on(c) <= day
+        and not is_sports_card(c)
+        and not is_retired(c)
+        and c.slug not in PICKS_EXCLUDED
     ]
     best = eligible
     windows: tuple[int | None, ...] = (*PICKS_WINDOW_DAYS, None)
@@ -441,9 +452,25 @@ def choose_picks(pool: list[Card], day: date, avoid: set[str]) -> list[Card]:
     """Deterministic row for `day`. Skip `avoid` (yesterday) and cap sections
     while the pool allows; relax those constraints only to fill the row.
     Fewer than three stories hides the row, matching the previous layout."""
-    fresh = ranked([c for c in pool if c.slug not in avoid], day)
-    held = ranked([c for c in pool if c.slug in avoid], day)
-    chosen = take_picks(fresh, [], PICKS_SECTION_CAP, HOME_PICKS)
+    pool = [c for c in pool if c.slug not in PICKS_EXCLUDED]
+    # Pinned stories take their slots first, even if they were in yesterday's
+    # row, and count toward the section cap. The other slots rotate as usual.
+    pinned = sorted(
+        (
+            c
+            for c in pool
+            if c.slug in PICKS_PINNED_THROUGH
+            and day <= PICKS_PINNED_THROUGH[c.slug]
+            and not is_sports_card(c)
+            and not is_retired(c)
+        ),
+        key=lambda c: (c.story.published, c.slug),
+        reverse=True,
+    )[:HOME_PICKS]
+    pinned_slugs = {c.slug for c in pinned}
+    fresh = ranked([c for c in pool if c.slug not in avoid and c.slug not in pinned_slugs], day)
+    held = ranked([c for c in pool if c.slug in avoid and c.slug not in pinned_slugs], day)
+    chosen = take_picks(fresh, pinned, PICKS_SECTION_CAP, HOME_PICKS)
     if len(chosen) < HOME_PICKS:
         chosen = take_picks(fresh, chosen, None, HOME_PICKS)
     if len(chosen) < HOME_PICKS:
@@ -498,6 +525,7 @@ def select_rendered_picks(cards: list[Card], picks_date: date) -> list[Card]:
         and published_on(c) <= picks_date
         and not is_sports_card(c)
         and not is_retired(c)
+        and c.slug not in PICKS_EXCLUDED
     ]
     history = historical_picks(cards, picks_date)
     chosen = history.get(picks_date, [])
