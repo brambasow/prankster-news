@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 07:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 11:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NW Ohio Fans: Browns, Bengals Both in Playoff Hunt</title>
+      <link>https://pointnorthnews.com/stories/sports-ohio-nfl-playoff-picture</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/sports-ohio-nfl-playoff-picture</guid>
+      <pubDate>Wed, 16 Dec 2026 11:00:00 -0500</pubDate>
+      <description>Cincinnati leads the AFC North at 9-4 and Cleveland holds the No. 6 seed at 8-5, with an Ohio showdown set for Week 18. Northwest Ohio has players, and a viewing plan, to follow in both races.</description>
+      <enclosure url="https://pointnorthnews.com/harold-fannin-jr-og.jpg" length="84811" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/harold-fannin-jr-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Charged in Pretti's Death, and Minnesota Gets the Blame</title>
       <link>https://pointnorthnews.com/stories/politics-pretti-ochoa-charges</link>
@@ -267,15 +276,6 @@
       <description>JPMorgan Chase says the stolen marketing data did not include card numbers and has nothing to do with Monday's outage that slowed payments at several banks.</description>
       <enclosure url="https://pointnorthnews.com/chase-data-leak.jpg" length="50013" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/chase-data-leak.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Fiona the Hippo, the Cincinnati Zoo Preemie Who Won Over the World, Dies After Swallowing a Hat</title>
-      <link>https://pointnorthnews.com/stories/us-fiona-hippo-dies</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/us-fiona-hippo-dies</guid>
-      <pubDate>Thu, 19 Nov 2026 17:50:00 -0500</pubDate>
-      <description>The 9-year-old Nile hippo died Thursday, Nov. 19, after veterinarians spent days trying to help her pass a knit hat that was accidentally flung into her habitat.</description>
-      <enclosure url="https://pointnorthnews.com/fiona-hippo.jpg" length="218384" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/fiona-hippo.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
