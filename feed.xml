@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 14 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 16 Dec 2026 07:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Charged in Pretti's Death, and Minnesota Gets the Blame</title>
+      <link>https://pointnorthnews.com/stories/politics-pretti-ochoa-charges</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-pretti-ochoa-charges</guid>
+      <pubDate>Wed, 16 Dec 2026 07:00:00 -0500</pubDate>
+      <description>A Border Patrol agent now faces murder charges in the killing of VA nurse Alex Pretti. Instead of answering for the shooting, Washington is blaming Minnesota, and if he does not surrender, his extradition from Texas could depend on the governor.</description>
+      <enclosure url="https://pointnorthnews.com/minneapolis-city-hall-og.jpg" length="143033" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/minneapolis-city-hall-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Talk Is Cheap: Trump Promised Peace in 24 Hours. Nearly Two Years Later, the Dead Keep Coming.</title>
       <link>https://pointnorthnews.com/stories/politics-trump-ukraine-talk-is-cheap</link>
@@ -267,15 +276,6 @@
       <description>The 9-year-old Nile hippo died Thursday, Nov. 19, after veterinarians spent days trying to help her pass a knit hat that was accidentally flung into her habitat.</description>
       <enclosure url="https://pointnorthnews.com/fiona-hippo.jpg" length="218384" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/fiona-hippo.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Iran Targets U.S. Air Base in Kuwait and Sites in Bahrain as Tit-for-Tat Strikes Return to the Gulf</title>
-      <link>https://pointnorthnews.com/stories/world-iran-gulf-attacks</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/world-iran-gulf-attacks</guid>
-      <pubDate>Wed, 18 Nov 2026 19:30:00 -0500</pubDate>
-      <description>Kuwait and Bahrain said their air defenses intercepted the attacks, which came after U.S. aircraft struck an Iranian missile site on Qeshm Island in the Strait of Hormuz.</description>
-      <enclosure url="https://pointnorthnews.com/iran-gulf-attacks.jpg" length="140452" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/iran-gulf-attacks.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
