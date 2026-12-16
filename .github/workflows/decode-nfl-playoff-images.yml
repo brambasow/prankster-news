@@ -1,0 +1,26 @@
+name: Decode NFL playoff story images (Dec 16 staging)
+on:
+  push:
+    branches: ['story/nfl-playoff-hunt']
+    paths: ['**/*.b64']
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode photos, check sha256, remove b64 files
+        run: |
+          set -euo pipefail
+          [ -f harold-fannin-jr.jpg.b64 ] || { echo "no b64; nothing to do"; exit 0; }
+          base64 -d harold-fannin-jr.jpg.b64 > harold-fannin-jr.jpg
+          base64 -d harold-fannin-jr-og.jpg.b64 > harold-fannin-jr-og.jpg
+          echo "6ce7f1f0cb0045ae73c89d5e495f475aa784ba4b00ce7b0299a3fff3ac569b01  harold-fannin-jr.jpg" | sha256sum -c -
+          echo "be6ff87e2222e7add7b03575d2cf2310123851a1b1ac6886d4b11b32563b1d31  harold-fannin-jr-og.jpg" | sha256sum -c -
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git rm -q -f harold-fannin-jr.jpg.b64 harold-fannin-jr-og.jpg.b64
+          git add harold-fannin-jr.jpg harold-fannin-jr-og.jpg
+          git commit -m "Add Harold Fannin Jr. photo and share image for the NFL playoff story"
+          git push
