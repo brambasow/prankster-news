@@ -1,0 +1,32 @@
+# Check that every story page highlights its own section in the top nav and
+# shows its own section as the kicker above the headline.
+#
+# Added 2026-12-16 after news stories built from an opinion template
+# highlighted "Opinion" in the nav and showed a "News" kicker. Runs on every
+# pull request and every push to main, and can be run by hand.
+name: Check story sections
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Story nav highlight and kicker match the story's section
+        run: python3 tools/check_story_sections.py
+
+      - name: Story section tests
+        run: python3 -m unittest discover -s tools -p 'test_*.py' -v
+
+      - name: Editor's Picks exclusions and pins
+        run: python3 tools/check_editors_picks.py
