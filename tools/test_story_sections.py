@@ -90,5 +90,52 @@ class StorySectionTests(unittest.TestCase):
             self.assertIn("kicker says 'News'", bad.stdout)
 
 
+class StorySubheadingTests(unittest.TestCase):
+    """Body subheading rule (added Dec. 16, 2026 after the Pretti story went live without any)."""
+
+    PRETTI = ROOT / "stories" / "politics-pretti-ochoa-charges.html"
+
+    def _run_check(self, root: Path) -> subprocess.CompletedProcess:
+        return subprocess.run([sys.executable, str(root / "tools" / "check_story_sections.py")],
+                              capture_output=True, text=True)
+
+    def test_pretti_story_has_body_subheadings(self):
+        import check_story_sections as css
+        heads = css.body_subheadings(self.PRETTI.read_text(encoding="utf-8"))
+        self.assertGreaterEqual(len(heads), 1, heads)
+
+    def test_bold_subhead_lines_count_and_key_facts_does_not(self):
+        import check_story_sections as css
+        bold = (ROOT / "stories" / "politics-scotus-term-limits.html").read_text(encoding="utf-8")
+        self.assertGreaterEqual(len(css.body_subheadings(bold)), 1)
+        none = (ROOT / "stories" / "us-midterms.html").read_text(encoding="utf-8")
+        self.assertEqual(css.body_subheadings(none), [])
+
+    def test_check_fails_when_a_story_loses_its_subheadings_or_a_new_one_has_none(self):
+        import re
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "site"
+            shutil.copytree(ROOT, root, ignore=shutil.ignore_patterns(".git", "shots", "__pycache__"))
+            ok = self._run_check(root)
+            self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+
+            target = root / "stories" / "politics-pretti-ochoa-charges.html"
+            good = target.read_text(encoding="utf-8")
+            stripped = re.sub(r"\n\s*<h2>[^<]*</h2>", "", good)
+            self.assertNotEqual(stripped, good)
+            target.write_text(stripped, encoding="utf-8")
+            bad = self._run_check(root)
+            self.assertEqual(bad.returncode, 1, bad.stdout)
+            self.assertIn("politics-pretti-ochoa-charges.html: the story body has no subheadings", bad.stdout)
+            target.write_text(good, encoding="utf-8")
+
+            new = root / "stories" / "politics-new-story-example.html"
+            new.write_text(stripped.replace("politics-pretti-ochoa-charges", "politics-new-story-example"),
+                           encoding="utf-8")
+            bad = self._run_check(root)
+            self.assertEqual(bad.returncode, 1, bad.stdout)
+            self.assertIn("politics-new-story-example.html: the story body has no subheadings", bad.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()
