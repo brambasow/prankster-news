@@ -51,6 +51,7 @@ def rendered_picks(doc: str) -> list[str]:
 
 
 def eligible_slugs(cards: list[bl.Card], day: date) -> set[str]:
+    cards = bl.home_order(cards, day)
     lead, sides, strips = bl.assign_front(cards)
     used = bl.used_slugs(lead, sides, strips)
     return {
