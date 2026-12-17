@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 16 Dec 2026 11:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 07:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>TikTok Paid $300 Million Over Kids’ Privacy. The Money Went to Trump’s DC Projects</title>
+      <link>https://pointnorthnews.com/stories/politics-tiktok-settlement-dc-projects</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-tiktok-settlement-dc-projects</guid>
+      <pubDate>Thu, 17 Dec 2026 07:00:00 -0500</pubDate>
+      <description>The Justice Department called its up-to-$400 million settlement with TikTok a “major victory for American children and parents.” The $300 million already paid ended up in a National Park Service account the administration uses for President Trump’s Washington projects, including his proposed triumphal arch.</description>
+      <enclosure url="https://pointnorthnews.com/memorial-circle-og.jpg" length="172250" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/memorial-circle-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>NW Ohio Fans: Browns, Bengals Both in Playoff Hunt</title>
       <link>https://pointnorthnews.com/stories/sports-ohio-nfl-playoff-picture</link>
@@ -267,15 +276,6 @@
       <description>The typical S&amp;P 500 CEO made $17.7 million in 2025, about 200 times the median worker. See CEO pay by industry and age, and what's driving the gap.</description>
       <enclosure url="https://pointnorthnews.com/ceo-pay-card-5.jpg" length="226680" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/ceo-pay-card-5.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Hackers Leak Thousands of Chase Customer Emails After Attack on Bank's Outside Vendors</title>
-      <link>https://pointnorthnews.com/stories/business-chase-data-leak</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/business-chase-data-leak</guid>
-      <pubDate>Thu, 19 Nov 2026 18:55:00 -0500</pubDate>
-      <description>JPMorgan Chase says the stolen marketing data did not include card numbers and has nothing to do with Monday's outage that slowed payments at several banks.</description>
-      <enclosure url="https://pointnorthnews.com/chase-data-leak.jpg" length="50013" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/chase-data-leak.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
