@@ -443,3 +443,17 @@ img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;backgro
 @media (min-width:1001px){
   .lx-front .lx-lead img[src$="trump-putin-alaska.jpg"]{object-fit:contain;object-position:center;background:linear-gradient(#b5b5bc 50%,#1d1e2a 50%)}
 }
+
+/* Senate wing photo (Senate override story, Dec 17, 2026): the file is 3:2. In 16:9
+   cards (mobile lead, side stories, section leads and rows) anchor the crop to the
+   top so the lamp finial and the pediment stay in frame; only the lower steps are
+   trimmed. The desktop home lead is about 3:2 and keeps the default centering. */
+.lx-top img[src$="us-capitol-senate-wing.jpg"],
+.lx-row img[src$="us-capitol-senate-wing.jpg"],
+.lx-also img[src$="us-capitol-senate-wing.jpg"],
+.lx-sides img[src$="us-capitol-senate-wing.jpg"],
+.lx-picks img[src$="us-capitol-senate-wing.jpg"],
+.lx-strip img[src$="us-capitol-senate-wing.jpg"]{object-position:center top}
+@media (max-width:1000px){
+  .lx-front .lx-lead img[src$="us-capitol-senate-wing.jpg"]{object-position:center top}
+}
