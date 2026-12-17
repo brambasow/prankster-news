@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Thu, 17 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 15:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Senate Votes 98-1 to Override Trump’s Veto of Epstein Files Bill, Which Becomes Law</title>
+      <link>https://pointnorthnews.com/stories/us-senate-overrides-trump-epstein-files-veto</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/us-senate-overrides-trump-epstein-files-veto</guid>
+      <pubDate>Thu, 17 Dec 2026 15:00:00 -0500</pubDate>
+      <description>The Senate completed the override Thursday afternoon, hours after the House voted 415-5. The new law gives Epstein victims, state officials and members of Congress ways to sue the Justice Department over records it withholds or redacts.</description>
+      <enclosure url="https://pointnorthnews.com/us-capitol-west-front-og.jpg" length="142146" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/us-capitol-west-front-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Russia and Ukraine Complete Largest Prisoner Swap of the War</title>
       <link>https://pointnorthnews.com/stories/world-russia-ukraine-prisoner-swap</link>
@@ -267,15 +276,6 @@
       <description>The Bears, Eagles and Bills each won late on Thursday. Black Friday starts a weekend that includes a 49ers-Seahawks showdown and a Monday night race in the NFC South.</description>
       <enclosure url="https://pointnorthnews.com/nfl-thanksgiving.jpg" length="184897" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/nfl-thanksgiving.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>The Supreme Court Needs Term Limits, and Democrats Finally Have a Real Opening</title>
-      <link>https://pointnorthnews.com/stories/politics-scotus-term-limits</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-scotus-term-limits</guid>
-      <pubDate>Tue, 24 Nov 2026 02:37:00 -0500</pubDate>
-      <description>About eight in ten Americans want fixed terms for the justices. Democrats will soon hold at least 258 House seats and 56 Senate seats, enough to pass an 18-year plan in the House and force the issue in the Senate, though the filibuster and a likely veto still stand in the way.</description>
-      <enclosure url="https://pointnorthnews.com/scotus-term-limits.jpg" length="188573" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/scotus-term-limits.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
