@@ -94,6 +94,13 @@ PICKS_EXCLUDED = frozenset({"politics-epstein-bill-veto-odds"})
 # the story rotates normally again. A pin applies only while the story is eligible
 # (not shown elsewhere on the homepage, not sports, not retired).
 PICKS_PINNED = {"business-ceo-pay": (date(2026, 12, 17), date(2026, 12, 20))}
+# Homepage lead held for a range of Eastern dates, inclusive: slug -> (first
+# day, last day). Normally the newest story leads. Bram, Dec 17, 2026: lead with
+# the Epstein files veto story (published 7 AM ET) and keep it there when the
+# Russia-Ukraine prisoner swap story publishes at 9 AM ET the same morning. The
+# pin applies only once the story is published; after the last day the newest
+# story leads again.
+HOME_LEAD_PINNED = {"us-trump-epstein-files-veto": (date(2026, 12, 17), date(2026, 12, 17))}
 # Editor's Picks rotates once per Eastern date. index.html records the Eastern
 # date its picks row was built for in this marker. A rebuild for the same date
 # keeps the row already on the page while that row is still valid, so a late or
@@ -333,6 +340,23 @@ def picks_section(c: Card) -> str:
     return c.label.strip().lower()
 
 
+def home_order(cards: list[Card], day: date) -> list[Card]:
+    """Cards in homepage order for the Eastern date day: newest first, except
+    that a story in HOME_LEAD_PINNED for that day (and already published) is
+    moved to the front so it is the lead. Applying it twice gives the same order."""
+    pinned = [
+        c
+        for c in cards
+        if c.slug in HOME_LEAD_PINNED
+        and HOME_LEAD_PINNED[c.slug][0] <= day <= HOME_LEAD_PINNED[c.slug][1]
+        and published_on(c) <= day
+    ]
+    if not pinned:
+        return list(cards)
+    lead = max(pinned, key=lambda c: (c.story.published, c.slug))
+    return [lead] + [c for c in cards if c is not lead]
+
+
 def assign_front(
     cards: list[Card],
 ) -> tuple[Card | None, list[Card], list[tuple[str, str, list[Card]]]]:
@@ -503,7 +527,7 @@ def historical_picks(cards: list[Card], end: date) -> dict[date, list[Card]]:
     prior: list[Card] = []
     day = earliest
     while day <= end:
-        corpus = [c for c in dated if published_on(c) <= day]
+        corpus = home_order([c for c in dated if published_on(c) <= day], day)
         avoid = {c.slug for c in prior}
         chosen = choose_picks(picks_pool(front_leftover(corpus), day, avoid), day, avoid)
         out[day] = chosen
@@ -520,6 +544,7 @@ def select_rendered_picks(cards: list[Card], picks_date: date) -> list[Card]:
     is rechosen from stories that are still off the rest of this page, so a
     test date cannot duplicate a card that is already shown.
     """
+    cards = home_order(cards, picks_date)
     lead, sides, strips = assign_front(cards)
     if lead is None:
         return []
@@ -586,6 +611,7 @@ def picks_row_problem(doc: str, cards: list[Card], picks_date: date) -> str | No
         return f"row has {len(slugs)} picks"
     if len(set(slugs)) != len(slugs):
         return "row repeats a story"
+    cards = home_order(cards, picks_date)
     lead, sides, strips = assign_front(cards)
     if lead is None:
         return "homepage has no lead story"
@@ -637,6 +663,7 @@ def render_home(
         picks_date = datetime.now(ET).date()
     if not cards:
         return "", []
+    cards = home_order(cards, picks_date)
     lead, sides, strips = assign_front(cards)
     if lead is None:
         return "", []
