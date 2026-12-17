@@ -95,12 +95,14 @@ PICKS_EXCLUDED = frozenset({"politics-epstein-bill-veto-odds"})
 # (not shown elsewhere on the homepage, not sports, not retired).
 PICKS_PINNED = {"business-ceo-pay": (date(2026, 12, 17), date(2026, 12, 20))}
 # Homepage lead held for a range of Eastern dates, inclusive: slug -> (first
-# day, last day). Normally the newest story leads. Bram, Dec 17, 2026: lead with
-# the Epstein files veto story (published 7 AM ET) and keep it there when the
-# Russia-Ukraine prisoner swap story publishes at 9 AM ET the same morning. The
-# pin applies only once the story is published; after the last day the newest
-# story leads again.
-HOME_LEAD_PINNED = {"us-trump-epstein-files-veto": (date(2026, 12, 17), date(2026, 12, 17))}
+# day, last day). Normally the newest story leads. The pin applies only once the
+# story is published; after the last day the newest story leads again.
+# Bram, Dec 17, 2026 (standing rule): every newly published article must take
+# over the main lead spot on the homepage; never leave an older story pinned
+# ahead of a newer one. The Dec 17 pin on the 7 AM Epstein files veto story was
+# removed the same afternoon so the 3 PM Senate override story leads. Keep this
+# empty unless Bram asks for a pin.
+HOME_LEAD_PINNED: dict[str, tuple[date, date]] = {}
 # Editor's Picks rotates once per Eastern date. index.html records the Eastern
 # date its picks row was built for in this marker. A rebuild for the same date
 # keeps the row already on the page while that row is still valid, so a late or
