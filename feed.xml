@@ -5,16 +5,34 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 18 Dec 2026 07:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 15:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
-      <title>TikTok Paid $300 Million Over Kids’ Privacy. The Money Went to Trump’s DC Projects</title>
-      <link>https://pointnorthnews.com/stories/us-tiktok-settlement-dc-projects</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/us-tiktok-settlement-dc-projects</guid>
-      <pubDate>Fri, 18 Dec 2026 07:00:00 -0500</pubDate>
-      <description>The Justice Department called its up-to-$400 million settlement with TikTok a “major victory for American children and parents.” The $300 million already paid ended up in a National Park Service account the administration uses for President Trump’s Washington projects, including his proposed triumphal arch.</description>
-      <enclosure url="https://pointnorthnews.com/memorial-circle-og.jpg" length="172250" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/memorial-circle-og.jpg" medium="image" type="image/jpeg"/>
+      <title>Senate Votes 98-1 to Override Trump’s Veto of Epstein Files Bill, Which Becomes Law</title>
+      <link>https://pointnorthnews.com/stories/us-senate-overrides-trump-epstein-files-veto</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/us-senate-overrides-trump-epstein-files-veto</guid>
+      <pubDate>Thu, 17 Dec 2026 15:00:00 -0500</pubDate>
+      <description>The Senate completed the override Thursday afternoon, hours after the House voted 415-5. The new law gives Epstein victims, state officials and members of Congress ways to sue the Justice Department over records it withholds or redacts.</description>
+      <enclosure url="https://pointnorthnews.com/us-capitol-senate-wing-og.jpg" length="143816" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/us-capitol-senate-wing-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Russia and Ukraine Complete Largest Prisoner Swap of the War</title>
+      <link>https://pointnorthnews.com/stories/world-russia-ukraine-prisoner-swap</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/world-russia-ukraine-prisoner-swap</guid>
+      <pubDate>Thu, 17 Dec 2026 09:00:00 -0500</pubDate>
+      <description>Each side brought home 1,002 prisoners over two days at a Belarus border crossing, as U.S. envoys watched and both sides pointed to another exchange before the end of the year.</description>
+      <enclosure url="https://pointnorthnews.com/russia-ukraine-prisoner-swap-og.jpg" length="165446" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/russia-ukraine-prisoner-swap-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
+    <item>
+      <title>Trump Vetoes Second Epstein Files Bill Minutes Before Deadline; House Expected to Vote on Override</title>
+      <link>https://pointnorthnews.com/stories/us-trump-epstein-files-veto</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/us-trump-epstein-files-veto</guid>
+      <pubDate>Thu, 17 Dec 2026 07:00:00 -0500</pubDate>
+      <description>President Trump rejected the Epstein Files Transparency Act II late Wednesday, calling it “patently UNCONSTITUTIONAL.” Lawmakers in both parties urged Congress to override the veto, which would take two-thirds of the House and Senate.</description>
+      <enclosure url="https://pointnorthnews.com/us-capitol-west-front-og.jpg" length="142146" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/us-capitol-west-front-og.jpg" medium="image" type="image/jpeg"/>
     </item>
     <item>
       <title>NW Ohio Fans: Browns, Bengals Both in Playoff Hunt</title>
@@ -258,24 +276,6 @@
       <description>The Bears, Eagles and Bills each won late on Thursday. Black Friday starts a weekend that includes a 49ers-Seahawks showdown and a Monday night race in the NFC South.</description>
       <enclosure url="https://pointnorthnews.com/nfl-thanksgiving.jpg" length="184897" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/nfl-thanksgiving.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>The Supreme Court Needs Term Limits, and Democrats Finally Have a Real Opening</title>
-      <link>https://pointnorthnews.com/stories/politics-scotus-term-limits</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-scotus-term-limits</guid>
-      <pubDate>Tue, 24 Nov 2026 02:37:00 -0500</pubDate>
-      <description>About eight in ten Americans want fixed terms for the justices. Democrats will soon hold at least 258 House seats and 56 Senate seats, enough to pass an 18-year plan in the House and force the issue in the Senate, though the filibuster and a likely veto still stand in the way.</description>
-      <enclosure url="https://pointnorthnews.com/scotus-term-limits.jpg" length="188573" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/scotus-term-limits.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Your Pay Compared to the CEO's of Top US Companies</title>
-      <link>https://pointnorthnews.com/stories/business-ceo-pay</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/business-ceo-pay</guid>
-      <pubDate>Sat, 21 Nov 2026 19:45:00 -0500</pubDate>
-      <description>The typical S&amp;P 500 CEO made $17.7 million in 2025, about 200 times the median worker. See CEO pay by industry and age, and what's driving the gap.</description>
-      <enclosure url="https://pointnorthnews.com/ceo-pay-card-5.jpg" length="226680" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/ceo-pay-card-5.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
