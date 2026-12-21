@@ -2,47 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://pointnorthnews.com/stories/politics-six-defectors-congress-epstein-veto</loc>
+    <loc>https://pointnorthnews.com/stories/sports-cfp-quarterfinals-2026</loc>
     <news:news>
       <news:publication>
         <news:name>Point North News</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-19T08:00:00-05:00</news:publication_date>
-      <news:title>The 6 Defectors of Congress</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/us-tiktok-settlement-dc-projects</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-18T07:00:00-05:00</news:publication_date>
-      <news:title>TikTok Paid $300 Million Over Kids’ Privacy. The Money Went to Trump’s DC Projects</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/us-senate-overrides-trump-epstein-files-veto</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T15:00:00-05:00</news:publication_date>
-      <news:title>Senate Votes 98-1 to Override Trump’s Veto of Epstein Files Bill, Which Becomes Law</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/world-russia-ukraine-prisoner-swap</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-17T09:00:00-05:00</news:publication_date>
-      <news:title>Russia and Ukraine Complete Largest Prisoner Swap of the War</news:title>
+      <news:publication_date>2026-12-21T08:00:00-05:00</news:publication_date>
+      <news:title>And Then There Were 8: CFP Quarterfinal Preview</news:title>
     </news:news>
   </url>
 </urlset>
