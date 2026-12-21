@@ -1,0 +1,26 @@
+name: Decode CFP quarterfinals story images
+on:
+  push:
+    branches: ['story/sports-cfp-quarterfinals-2026']
+    paths: ['**/*.b64']
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode photos, check sha256, remove b64 files
+        run: |
+          set -euo pipefail
+          [ -f cfp-quarterfinals-peach-bowl.jpg.b64 ] || { echo "no b64; nothing to do"; exit 0; }
+          base64 -d cfp-quarterfinals-peach-bowl.jpg.b64 > cfp-quarterfinals-peach-bowl.jpg
+          base64 -d cfp-quarterfinals-peach-bowl-og.jpg.b64 > cfp-quarterfinals-peach-bowl-og.jpg
+          echo "29c6281c28ef53f8d22c8400d33a61fe8a8d6f9722f64ec6b5b65e4a1e03e421  cfp-quarterfinals-peach-bowl.jpg" | sha256sum -c -
+          echo "23e984496045169a2bcf47494346c425176a99cebaa8f84348b384d1d8233e5f  cfp-quarterfinals-peach-bowl-og.jpg" | sha256sum -c -
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git rm -q -f cfp-quarterfinals-peach-bowl.jpg.b64 cfp-quarterfinals-peach-bowl-og.jpg.b64
+          git add cfp-quarterfinals-peach-bowl.jpg cfp-quarterfinals-peach-bowl-og.jpg
+          git commit -m "Add CFP quarterfinals story photo and share image"
+          git push
