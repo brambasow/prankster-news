@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Mon, 21 Dec 2026 08:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 10:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NW Ohio, NFL Playoff Picture</title>
+      <link>https://pointnorthnews.com/stories/sports-nfl-week16</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/sports-nfl-week16</guid>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 -0500</pubDate>
+      <description>A holiday-week reckoning is here across the NFL. From Week 15's stunning shakeups to a five-day, 16-game Week 16 slate, here is where the Bengals, Browns, and Lions stand heading into the final stretch.</description>
+      <enclosure url="https://pointnorthnews.com/nfl-week16-ford-field-og.jpg" length="246756" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/nfl-week16-ford-field-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>And Then There Were 8: CFP Quarterfinal Preview</title>
       <link>https://pointnorthnews.com/stories/sports-cfp-quarterfinals-2026</link>
@@ -267,15 +276,6 @@
       <description>The Browns turn to Shedeur Sanders against the first-place Bengals after losing Deshaun Watson for the season. Thursday night opens a week packed with playoff races.</description>
       <enclosure url="https://pointnorthnews.com/nfl-week13.jpg" length="172477" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/nfl-week13.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Washington Is Suing 12 States to Protect a Market the Trump Family Has Money In</title>
-      <link>https://pointnorthnews.com/stories/politics-kalshi-state-suits</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-kalshi-state-suits</guid>
-      <pubDate>Tue, 01 Dec 2026 18:55:00 -0500</pubDate>
-      <description>Federal lawyers have taken a dozen states to court to defend Kalshi, Polymarket and their rivals. With the president's eldest son tied to both companies, the campaign looks less like law enforcement and more like self-enrichment.</description>
-      <enclosure url="https://pointnorthnews.com/kalshi-state-suits.jpg" length="157326" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/kalshi-state-suits.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
