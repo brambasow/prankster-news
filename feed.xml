@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 08:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Tue, 22 Dec 2026 10:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>NW Ohio, NFL Playoff Picture</title>
+      <link>https://pointnorthnews.com/stories/sports-nfl-week16</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/sports-nfl-week16</guid>
+      <pubDate>Tue, 22 Dec 2026 10:00:00 -0500</pubDate>
+      <description>A holiday-week reckoning is here across the NFL. From Week 15's stunning shakeups to a five-day, 16-game Week 16 slate, here is where the Bengals, Browns, and Lions stand heading into the final stretch.</description>
+      <enclosure url="https://pointnorthnews.com/nfl-week16-ford-field-og.jpg" length="246756" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/nfl-week16-ford-field-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>What a Nationalized U.S. Healthcare System Would Change</title>
       <link>https://pointnorthnews.com/stories/us-nationalized-healthcare</link>
@@ -267,15 +276,6 @@
       <description>The Omaha investor who built Berkshire Hathaway gave away tens of billions of dollars in stock and left nearly all of the rest to his three children to give away by the end of 2034. His last public message asked readers to thank someone who was kind to them.</description>
       <enclosure url="https://pointnorthnews.com/buffett-tribute.jpg" length="183665" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/buffett-tribute.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>NFL Week 13 Matchups</title>
-      <link>https://pointnorthnews.com/stories/sports-nfl-week13</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/sports-nfl-week13</guid>
-      <pubDate>Tue, 01 Dec 2026 19:05:00 -0500</pubDate>
-      <description>The Browns turn to Shedeur Sanders against the first-place Bengals after losing Deshaun Watson for the season. Thursday night opens a week packed with playoff races.</description>
-      <enclosure url="https://pointnorthnews.com/nfl-week13.jpg" length="172477" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/nfl-week13.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
