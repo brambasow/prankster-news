@@ -459,7 +459,7 @@
   .featured .team-det .team-head { color: #00639b; }
   .featured h3.day-head { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; font-size: 1rem; font-weight: 700; color: #1a1a1a; margin: 18px 0 8px; }
   @media (max-width: 700px) {
-    .featured .data-table.w16, .featured .data-table.w16 tbody, .featured .data-table.w16 tr, .featured .data-table.w16 td,
+    .featured .data-table.w16, .featured .data-table.w16 tbody, .featured .data-table.w16 tr, .featured .data-table.w16 td { display: block; width: 100%; }
     .featured .data-table.w16 thead { display: none; }
     .featured .data-table.w16 tr { border: 1px solid #e3e3e3; border-left: 3px solid #e63946; border-radius: 2px; margin: 0 0 12px; padding: 8px 12px; background: #fff; }
     .featured .data-table.w16 tr.nw { border-left-color: #d9a400; background: #fff6d6; }
@@ -470,9 +470,15 @@
     .featured .data-table.w16 td[data-label="Matchup"] { font-weight: 700; color: #1a1a1a; font-size: 1rem; }
     .featured .data-table.w16 td[data-label="Matchup"] .venue { font-weight: 400; }
     .featured .data-table.w16 td[data-label="TV / Stream"]::before { content: "TV / Stream: "; font-weight: 600; color: #555; }
-    .featured .data-table.w15-scores { table-layout: fixed; }
-    .featured .data-table.w15-scores th { font-size: 0.8rem; padding: 7px 8px; }
-    .featured .data-table.w15-scores td { padding: 7px 8px; font-size: 0.84rem; }
+    .featured .data-table.w15-scores, .featured .data-table.w15-scores thead, .featured .data-table.w15-scores tbody, .featured .data-table.w15-scores tr { display: contents; }
+    .featured .table-wrap:has(> .w15-scores) { display: grid; grid-template-columns: 1fr; border: 1px solid #e3e3e3; }
+    .featured .data-table.w15-scores th, .featured .data-table.w15-scores td { display: block; width: auto; padding: 7px 10px; font-size: 0.9rem; }
+    .featured .data-table.w15-scores th { font-size: 0.82rem; padding: 8px 10px; }
+    .featured .data-table.w15-scores th:first-child, .featured .data-table.w15-scores td:first-child { order: 1; }
+    .featured .data-table.w15-scores th:last-child, .featured .data-table.w15-scores td:last-child { order: 2; }
+    .featured .data-table.w15-scores th:last-child { margin-top: 0; }
+    .featured .data-table.w15-scores tbody tr:nth-child(odd) td:last-child { background: #f8f9fa; }
+    .featured .data-table.w15-scores tbody tr:nth-child(even) td:last-child { background: #fff; }
     .featured .team-box { padding: 12px 14px 2px; }
   }
 </style>
