@@ -1,0 +1,29 @@
+name: Decode nationalized healthcare phone figures
+on:
+  push:
+    branches: ['story/us-nationalized-healthcare']
+    paths: ['**/*.b64']
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode phone figures, check sha256, remove b64 files
+        run: |
+          set -euo pipefail
+          for f in us-nationalized-healthcare-fig1-mobile.png us-nationalized-healthcare-fig2-mobile.png; do
+            [ -f "$f.b64" ] || { echo "no $f.b64; nothing to do"; exit 0; }
+          done
+          for f in us-nationalized-healthcare-fig1-mobile.png us-nationalized-healthcare-fig2-mobile.png; do
+            base64 -d "$f.b64" > "$f"
+          done
+          echo "f7eeb1cf02403d6654ac28d91cde02bef817ede9f1c7471a3387ab90d8688a59  us-nationalized-healthcare-fig1-mobile.png" | sha256sum -c -
+          echo "4e731d781b9ccfcecbefd714eff9f0b2f13f9ea62050af37b11087fe9bd34e45  us-nationalized-healthcare-fig2-mobile.png" | sha256sum -c -
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git rm -q -f us-nationalized-healthcare-fig1-mobile.png.b64 us-nationalized-healthcare-fig2-mobile.png.b64
+          git add us-nationalized-healthcare-fig1-mobile.png us-nationalized-healthcare-fig2-mobile.png
+          git commit -m "Replace phone figures for the nationalized healthcare story"
+          git push
