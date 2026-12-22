@@ -438,8 +438,9 @@
   }
 
   /* NFL Week 16 story: tables, team boxes */
-  .featured .data-table.w15-scores td { width: 50%; }
-  .featured .data-table.w15-scores td.nw, .featured .data-table.w15-scores tbody tr:nth-child(even) td.nw { background: #fff6d6; font-weight: 600; }
+  .featured .data-table.w15-scores td, .featured .data-table.w15-scores td:first-child { width: 50%; font-weight: 400; }
+  .featured .table-wrap:has(> .w15-scores) { margin-bottom: 26px; }
+  .featured .data-table.w15-scores td.nw, .featured .data-table.w15-scores td.nw:first-child, .featured .data-table.w15-scores tbody tr:nth-child(even) td.nw { background: #fff6d6; font-weight: 600; }
   .featured .data-table.w16 td:first-child { white-space: nowrap; font-weight: 600; }
   .featured .data-table.w16 td:nth-child(2) { width: 27%; }
   .featured .data-table.w16 td:nth-child(3) { white-space: nowrap; }
