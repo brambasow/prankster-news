@@ -1,0 +1,24 @@
+name: Decode Red Cross HQ opinion story image
+on:
+  push:
+    branches: ['story/politics-red-cross-hq-sale']
+    paths: ['**/*.b64']
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode image, check sha256, remove b64 file
+        run: |
+          set -euo pipefail
+          [ -f red-cross-hq.jpg.b64 ] || { echo "no b64; nothing to do"; exit 0; }
+          base64 -d red-cross-hq.jpg.b64 > red-cross-hq.jpg
+          echo "50d6ccb085ae54b0fa583c5b14d75baff1e8fe32bd3d7f8a73d5806dd5b035c4  red-cross-hq.jpg" | sha256sum -c -
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git rm -q -f red-cross-hq.jpg.b64
+          git add red-cross-hq.jpg
+          git commit -m "Add photo for the Red Cross headquarters opinion story"
+          git push

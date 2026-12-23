@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 10:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 07:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Donald Trump is Not Allowed to Sell Federal Property to His Own Non-Profit</title>
+      <link>https://pointnorthnews.com/stories/politics-red-cross-hq-sale</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-red-cross-hq-sale</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0500</pubDate>
+      <description>Donald Trump has agreed to sell a Civil War memorial to women, and the permanent home of the American Red Cross, to his own library’s foundation for $25 million. The District assesses that block at $111.8 million, and federal law says the United States "shall retain ownership."</description>
+      <enclosure url="https://pointnorthnews.com/red-cross-hq.jpg" length="410060" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/red-cross-hq.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>NW Ohio, NFL Playoff Picture</title>
       <link>https://pointnorthnews.com/stories/sports-nfl-week16</link>
@@ -267,15 +276,6 @@
       <description>Ohio State is already out. Toledo still has a path to the one automatic bid reserved for a Group of Six team, but winning the MAC title is only the first result the Rockets need.</description>
       <enclosure url="https://pointnorthnews.com/cfp-scenarios-toledo.jpg" length="124582" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/cfp-scenarios-toledo.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Warren Buffett Dies at 96, Remembered Most for the Fortune He Gave Away</title>
-      <link>https://pointnorthnews.com/stories/business-warren-buffett-tribute</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/business-warren-buffett-tribute</guid>
-      <pubDate>Wed, 02 Dec 2026 20:56:00 -0500</pubDate>
-      <description>The Omaha investor who built Berkshire Hathaway gave away tens of billions of dollars in stock and left nearly all of the rest to his three children to give away by the end of 2034. His last public message asked readers to thank someone who was kind to them.</description>
-      <enclosure url="https://pointnorthnews.com/buffett-tribute.jpg" length="183665" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/buffett-tribute.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
