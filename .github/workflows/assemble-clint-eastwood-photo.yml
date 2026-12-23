@@ -1,0 +1,27 @@
+name: Assemble Clint Eastwood photo (temporary)
+on:
+  push:
+    branches: ['story/leisure-clint-eastwood-tribute']
+    paths: ['.clint-eastwood-upload/**']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: story/leisure-clint-eastwood-tribute
+      - name: Assemble image, verify sha256, remove temporary files
+        run: |
+          set -euo pipefail
+          [ -d .clint-eastwood-upload ] || { echo "nothing to do"; exit 0; }
+          cat $(ls .clint-eastwood-upload/part_* | sort) | base64 -d > clint-eastwood-tribute.jpg
+          echo "6ee7f76250248fa013ab649652d4c6d2311e9f07b864ab67152d4d4fc336197d  clint-eastwood-tribute.jpg" | sha256sum -c -
+          git rm -r -q .clint-eastwood-upload
+          git rm -q .github/workflows/assemble-clint-eastwood-photo.yml
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add clint-eastwood-tribute.jpg
+          git commit -m "Add photo for the Clint Eastwood tribute (sha256 verified)"
+          git push origin HEAD:story/leisure-clint-eastwood-tribute
