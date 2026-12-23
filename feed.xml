@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 00:45:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 07:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Donald Trump is Not Allowed to Sell Federal Property to His Own Non-Profit</title>
+      <link>https://pointnorthnews.com/stories/politics-red-cross-hq-sale</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-red-cross-hq-sale</guid>
+      <pubDate>Wed, 23 Dec 2026 07:00:00 -0500</pubDate>
+      <description>Donald Trump has agreed to sell a Civil War memorial to women, and the permanent home of the American Red Cross, to his own library’s foundation for $25 million. The District assesses that block at $111.8 million, and federal law says the United States "shall retain ownership."</description>
+      <enclosure url="https://pointnorthnews.com/red-cross-hq.jpg" length="410060" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/red-cross-hq.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Clint Eastwood Dies at 96, the Star Who Became One of America's Great Directors</title>
       <link>https://pointnorthnews.com/stories/leisure-clint-eastwood-tribute</link>
@@ -267,15 +276,6 @@
       <description>Kalshi traders priced an 85 percent chance the bill becomes law this year after Congress passed it; it was at 77 percent Thursday evening. But the Justice Department opposes it, the White House will not say yes, and the bill limits the privilege claims the department has leaned on.</description>
       <enclosure url="https://pointnorthnews.com/epstein-bill-odds.jpg" length="144881" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/epstein-bill-odds.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>How the 12-Team Playoff Field Shakes Out This Weekend, and What Toledo Needs to Get In</title>
-      <link>https://pointnorthnews.com/stories/sports-cfp-scenarios-toledo</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/sports-cfp-scenarios-toledo</guid>
-      <pubDate>Thu, 03 Dec 2026 06:05:00 -0500</pubDate>
-      <description>Ohio State is already out. Toledo still has a path to the one automatic bid reserved for a Group of Six team, but winning the MAC title is only the first result the Rockets need.</description>
-      <enclosure url="https://pointnorthnews.com/cfp-scenarios-toledo.jpg" length="124582" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/cfp-scenarios-toledo.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
