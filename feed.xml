@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 22 Dec 2026 10:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:45:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Clint Eastwood Dies at 96, the Star Who Became One of America's Great Directors</title>
+      <link>https://pointnorthnews.com/stories/leisure-clint-eastwood-tribute</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/leisure-clint-eastwood-tribute</guid>
+      <pubDate>Wed, 23 Dec 2026 00:45:00 -0500</pubDate>
+      <description>From Rawhide and Sergio Leone's westerns to Dirty Harry, he became the face of a certain American toughness, then won Oscars for directing Unforgiven and Million Dollar Baby and kept making films into his 90s.</description>
+      <enclosure url="https://pointnorthnews.com/clint-eastwood-tribute.jpg" length="232341" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/clint-eastwood-tribute.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>NW Ohio, NFL Playoff Picture</title>
       <link>https://pointnorthnews.com/stories/sports-nfl-week16</link>
@@ -267,15 +276,6 @@
       <description>Ohio State is already out. Toledo still has a path to the one automatic bid reserved for a Group of Six team, but winning the MAC title is only the first result the Rockets need.</description>
       <enclosure url="https://pointnorthnews.com/cfp-scenarios-toledo.jpg" length="124582" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/cfp-scenarios-toledo.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Warren Buffett Dies at 96, Remembered Most for the Fortune He Gave Away</title>
-      <link>https://pointnorthnews.com/stories/business-warren-buffett-tribute</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/business-warren-buffett-tribute</guid>
-      <pubDate>Wed, 02 Dec 2026 20:56:00 -0500</pubDate>
-      <description>The Omaha investor who built Berkshire Hathaway gave away tens of billions of dollars in stock and left nearly all of the rest to his three children to give away by the end of 2034. His last public message asked readers to thank someone who was kind to them.</description>
-      <enclosure url="https://pointnorthnews.com/buffett-tribute.jpg" length="183665" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/buffett-tribute.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
