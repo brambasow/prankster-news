@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 23 Dec 2026 07:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 07:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Russian Strikes Kill Civilians Across Ukraine Hours Before Christmas Ceasefire</title>
+      <link>https://pointnorthnews.com/stories/world-ukraine-christmas-ceasefire-strikes</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/world-ukraine-christmas-ceasefire-strikes</guid>
+      <pubDate>Thu, 24 Dec 2026 07:00:00 -0500</pubDate>
+      <description>Missile and drone attacks killed at least 20 people across Ukraine and injured dozens, hours before a 48-hour Christmas ceasefire began Wednesday night.</description>
+      <enclosure url="https://pointnorthnews.com/kyiv-apartment-damage-dec1-2026-3x2.jpg" length="604204" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/kyiv-apartment-damage-dec1-2026-3x2.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Donald Trump is Not Allowed to Sell Federal Property to His Own Non-Profit</title>
       <link>https://pointnorthnews.com/stories/politics-red-cross-hq-sale</link>
@@ -267,15 +276,6 @@
       <description>The Army plans to shoot Nidal Hasan on Saturday, the military’s first execution in 65 years. Supporters call the method quicker than lethal injection, critics say no method makes an execution humane, and Ohio points to a third path.</description>
       <enclosure url="https://pointnorthnews.com/firing-squad-debate.jpg" length="166487" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/firing-squad-debate.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Traders Expect Trump to Sign the Second Epstein Bill. The Evidence Says Don’t Count on It</title>
-      <link>https://pointnorthnews.com/stories/politics-epstein-bill-veto-odds</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-epstein-bill-veto-odds</guid>
-      <pubDate>Thu, 03 Dec 2026 19:30:00 -0500</pubDate>
-      <description>Kalshi traders priced an 85 percent chance the bill becomes law this year after Congress passed it; it was at 77 percent Thursday evening. But the Justice Department opposes it, the White House will not say yes, and the bill limits the privilege claims the department has leaned on.</description>
-      <enclosure url="https://pointnorthnews.com/epstein-bill-odds.jpg" length="144881" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/epstein-bill-odds.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
