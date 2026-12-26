@@ -2,58 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
-    <loc>https://pointnorthnews.com/stories/world-ukraine-christmas-ceasefire-strikes</loc>
+    <loc>https://pointnorthnews.com/stories/us-uae-trump-crypto-divestment</loc>
     <news:news>
       <news:publication>
         <news:name>Point North News</news:name>
         <news:language>en</news:language>
       </news:publication>
-      <news:publication_date>2026-12-24T07:00:00-05:00</news:publication_date>
-      <news:title>Russian Strikes Kill Civilians Across Ukraine Hours Before Christmas Ceasefire</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/politics-red-cross-hq-sale</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T07:00:00-05:00</news:publication_date>
-      <news:title>Donald Trump is Not Allowed to Sell Federal Property to His Own Non-Profit</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/leisure-clint-eastwood-tribute</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-23T00:45:00-05:00</news:publication_date>
-      <news:title>Clint Eastwood Dies at 96, the Star Who Became One of America's Great Directors</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/sports-nfl-week16</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T10:00:00-05:00</news:publication_date>
-      <news:title>NW Ohio, NFL Playoff Picture</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/us-nationalized-healthcare</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-22T08:00:00-05:00</news:publication_date>
-      <news:title>What a Nationalized U.S. Healthcare System Would Change</news:title>
+      <news:publication_date>2026-12-26T09:00:00-05:00</news:publication_date>
+      <news:title>UAE Officials Unload Trump-Backed Crypto Stakes Ahead of Democratic Probes</news:title>
     </news:news>
   </url>
 </urlset>
