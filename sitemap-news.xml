@@ -12,15 +12,4 @@
       <news:title>UAE Officials Unload Trump-Backed Crypto Stakes Ahead of Democratic Probes</news:title>
     </news:news>
   </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/world-ukraine-christmas-ceasefire-strikes</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-24T07:00:00-05:00</news:publication_date>
-      <news:title>Russian Strikes Kill Civilians Across Ukraine Hours Before Christmas Ceasefire</news:title>
-    </news:news>
-  </url>
 </urlset>
