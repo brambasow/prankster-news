@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Sat, 26 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Sun, 27 Dec 2026 09:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Bengals Rout Colts to Reach 10 Wins and Take Control of the AFC North Race</title>
+      <link>https://pointnorthnews.com/stories/sports-bengals-playoff-scenarios</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/sports-bengals-playoff-scenarios</guid>
+      <pubDate>Sun, 27 Dec 2026 09:00:00 -0500</pubDate>
+      <description>The Bengals beat the Colts 41-23 to reach 10-5, improving their playoff odds ahead of home games against the Ravens and Browns.</description>
+      <enclosure url="https://pointnorthnews.com/bengals-joe-burrow-2026.jpg" length="242957" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/bengals-joe-burrow-2026.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>UAE Officials Unload Trump-Backed Crypto Stakes Ahead of Democratic Probes</title>
       <link>https://pointnorthnews.com/stories/us-uae-trump-crypto-divestment</link>
@@ -267,15 +276,6 @@
       <description>The Yashar leader told President Herzog with less than three hours left on his mandate. He will lead a minority government that depends on outside support from Arab parties, and talks with the ultra-Orthodox United Torah Judaism party are still open.</description>
       <enclosure url="https://pointnorthnews.com/eisenkot-prime-minister.jpg" length="177732" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/eisenkot-prime-minister.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Two Wrongs Still Don’t Make a Right</title>
-      <link>https://pointnorthnews.com/stories/us-two-wrongs-death-penalty</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/us-two-wrongs-death-penalty</guid>
-      <pubDate>Sat, 05 Dec 2026 13:20:00 -0500</pubDate>
-      <description>The Army is set to shoot Nidal Hasan this weekend. A publisher in Ohio explains why killing a killer settles nothing, and why the numbers back him up.</description>
-      <enclosure url="https://pointnorthnews.com/two-wrongs-column.jpg" length="222335" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/two-wrongs-column.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

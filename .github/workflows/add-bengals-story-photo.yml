@@ -1,0 +1,38 @@
+name: Add Bengals story photo
+on:
+  push:
+    branches: ['sports-bengals-playoff-scenarios']
+    paths: ['.github/workflows/add-bengals-story-photo.yml']
+permissions:
+  contents: write
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sports-bengals-playoff-scenarios
+      - name: Download and prepare licensed photo
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet Pillow==13.0.0
+          curl --fail --location --retry 4 --retry-delay 3 -A 'PointNorthNews/1.0 (https://pointnorthnews.com)' -o /tmp/burrow.jpg 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8f/Joe_Burrow_%26_Orlando_Brown_-_2026_Commanders_vs_Bengals.jpg/1920px-Joe_Burrow_%26_Orlando_Brown_-_2026_Commanders_vs_Bengals.jpg'
+          echo 'a2b9d23f6184f39162c004215120d9e29c4b82f924d8d582ededb70457b0caf0  /tmp/burrow.jpg' | sha256sum -c -
+          python3 - <<'PY'
+          from PIL import Image
+          from pathlib import Path
+          im=Image.open('/tmp/burrow.jpg').convert('RGB')
+          im=im.resize((1280,round(im.height*1280/im.width)),Image.Resampling.LANCZOS)
+          p=Path('bengals-joe-burrow-2026.jpg')
+          im.save(p,'JPEG',quality=86,optimize=True,progressive=True)
+          assert p.stat().st_size < 250000
+          f=Path('feed.xml')
+          s=f.read_text()
+          old='url="https://pointnorthnews.com/bengals-joe-burrow-2026.jpg" length="242957"'
+          assert old in s
+          f.write_text(s.replace(old, 'url="https://pointnorthnews.com/bengals-joe-burrow-2026.jpg" length="' + str(p.stat().st_size) + '"'))
+          PY
+          git rm -q .github/workflows/add-bengals-story-photo.yml
+          git add bengals-joe-burrow-2026.jpg feed.xml
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Add licensed Bengals story photo"
+          git push origin HEAD:sports-bengals-playoff-scenarios

@@ -457,3 +457,20 @@ img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;backgro
 @media (max-width:1000px){
   .lx-front .lx-lead img[src$="us-capitol-senate-wing.jpg"]{object-position:center top}
 }
+
+/* Show the Bengals photo whole and centered on the story page and in listing cards (no cropping). */
+.featured > img[src$="bengals-joe-burrow-2026.jpg"],
+.lx-top img[src$="bengals-joe-burrow-2026.jpg"],
+.lx-row img[src$="bengals-joe-burrow-2026.jpg"],
+.lx-also img[src$="bengals-joe-burrow-2026.jpg"],
+.lx-front img[src$="bengals-joe-burrow-2026.jpg"],
+.lx-sides img[src$="bengals-joe-burrow-2026.jpg"],
+.lx-picks img[src$="bengals-joe-burrow-2026.jpg"],
+.lx-strip img[src$="bengals-joe-burrow-2026.jpg"],
+.lx-front .lx-lead img[src$="bengals-joe-burrow-2026.jpg"]{object-fit:contain;object-position:center;background:url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAoHBwgHBgoICAgLCgoLDhgQDg0NDh0VFhEYIx8lJCIfIiEmKzcvJik0KSEiMEExNDk7Pj4+JS5ESUM8SDc9Pjv/2wBDAQoLCw4NDhwQEBw7KCIoOzs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozv/wAARCAArAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDgA5NSIctUO1o/vCrFtGZXAFQkaXLYQiPioTGxycVtQaewiBYVMNNDxnApWaK5kzl3Q5poU+la01iVm24q1FoxdMgUDa0uYBhYjOKFQg4rdmsDAh3LWayKHpshNmnr2liIny1qlo0BW5AYd66e+Cyy4eoo7BIv3iihMqysaM6ILMbeuKzIbrytwakuNR2/uyeKrNNCyE5GaoyKd9foLjPvW7ot7HMApxXK3sIlfKmrOmTm0PzHpU9Sr6HU67FELYsuOlcBcTFJTXQahrPnp5YbNYz2TT/MO9EmhwOwvAHbetV/toVNhNPiJMByc1iXbETHB71MnbUzbJb5NwLqaxZJJgSATWsWJi5NVGUc8Vj7RolMpwTybvmqzJvZcrTNoD9KuxKPL6Uc92DZkhX835q27NgEANUJVHmdKtW/SoqzbQnLQ//Z") center/cover no-repeat #151515}
+@media (min-width:901px){
+  .featured > img[src$="bengals-joe-burrow-2026.jpg"]{height:600px}
+}
+@media (max-width:900px){
+  .featured > img[src$="bengals-joe-burrow-2026.jpg"]{height:auto}
+}
