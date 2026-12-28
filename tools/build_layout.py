@@ -93,7 +93,20 @@ PICKS_EXCLUDED = frozenset({"politics-epstein-bill-veto-odds"})
 # Sunday, Dec 20, starting Dec 17. Before the first day and after the last day
 # the story rotates normally again. A pin applies only while the story is eligible
 # (not shown elsewhere on the homepage, not sports, not retired).
-PICKS_PINNED = {"business-ceo-pay": (date(2026, 12, 17), date(2026, 12, 20))}
+PICKS_PINNED = {
+    "business-ceo-pay": (date(2026, 12, 17), date(2026, 12, 20)),
+    # Bram, Dec 28, 2026: hold these stories through Sunday, Jan 3, 2027.
+    "leisure-clint-eastwood-tribute": (date(2026, 12, 28), date(2027, 1, 3)),
+    "politics-trump-ukraine-talk-is-cheap": (date(2026, 12, 28), date(2027, 1, 3)),
+    "us-heating-bill": (date(2026, 12, 28), date(2027, 1, 3)),
+}
+# Bram, Dec 28, 2026: only these stories, and only while their PICKS_PINNED
+# range is active, may appear in both Editor's Picks and a section strip.
+# The lead and side stories are never duplicated.
+PICKS_STRIP_DUPLICATES = frozenset({
+    "leisure-clint-eastwood-tribute",
+    "politics-trump-ukraine-talk-is-cheap",
+})
 # Homepage lead held for a range of Eastern dates, inclusive: slug -> (first
 # day, last day). Normally the newest story leads. The pin applies only once the
 # story is published; after the last day the newest story leads again.
@@ -399,12 +412,37 @@ def used_slugs(
     return used
 
 
-def front_leftover(cards: list[Card]) -> list[Card]:
-    """Non-sports, non-retired stories not already placed on the front page."""
+def is_pinned(slug: str, day: date) -> bool:
+    span = PICKS_PINNED.get(slug)
+    return span is not None and span[0] <= day <= span[1]
+
+
+def picks_blocked_slugs(
+    lead: Card | None,
+    sides: list[Card],
+    strips: list[tuple[str, str, list[Card]]],
+    day: date | None = None,
+) -> set[str]:
+    """Stories Editor's Picks may not repeat on day. Only an explicitly allowed
+    story that is pinned that day may also remain in its section strip."""
+    used = used_slugs(lead, sides, strips)
+    if day is None or lead is None:
+        return used
+    top = {lead.slug, *[c.slug for c in sides]}
+    for _name, _href, row in strips:
+        for c in row:
+            if c.slug in PICKS_STRIP_DUPLICATES and is_pinned(c.slug, day) and c.slug not in top:
+                used.discard(c.slug)
+    return used
+
+
+def front_leftover(cards: list[Card], day: date | None = None) -> list[Card]:
+    """Non-sports, non-retired stories not already placed on the front page,
+    plus any active pin allowed to appear in both picks and a section strip."""
     lead, sides, strips = assign_front(cards)
     if lead is None:
         return []
-    used = used_slugs(lead, sides, strips)
+    used = picks_blocked_slugs(lead, sides, strips, day)
     return [
         c
         for c in cards
@@ -476,7 +514,13 @@ def picks_pool(leftover: list[Card], day: date, avoid: set[str]) -> list[Card]:
             pool = [c for c in eligible if published_on(c) >= cutoff]
         best = pool
         if pool_can_rotate(pool, avoid):
-            return pool
+            break
+    # An active, eligible pin stays in the pool even when it is older than the
+    # preferred window.
+    in_best = {c.slug for c in best}
+    missing = [c for c in eligible if is_pinned(c.slug, day) and c.slug not in in_best]
+    if missing:
+        return best + missing
     return best
 
 
@@ -531,7 +575,7 @@ def historical_picks(cards: list[Card], end: date) -> dict[date, list[Card]]:
     while day <= end:
         corpus = home_order([c for c in dated if published_on(c) <= day], day)
         avoid = {c.slug for c in prior}
-        chosen = choose_picks(picks_pool(front_leftover(corpus), day, avoid), day, avoid)
+        chosen = choose_picks(picks_pool(front_leftover(corpus, day), day, avoid), day, avoid)
         out[day] = chosen
         prior = chosen
         day += timedelta(days=1)
@@ -550,7 +594,7 @@ def select_rendered_picks(cards: list[Card], picks_date: date) -> list[Card]:
     lead, sides, strips = assign_front(cards)
     if lead is None:
         return []
-    used = used_slugs(lead, sides, strips)
+    used = picks_blocked_slugs(lead, sides, strips, picks_date)
     page_left = [
         c
         for c in cards
@@ -563,7 +607,13 @@ def select_rendered_picks(cards: list[Card], picks_date: date) -> list[Card]:
     history = historical_picks(cards, picks_date)
     chosen = history.get(picks_date, [])
     page_slugs = {c.slug for c in page_left}
-    if len(chosen) >= 3 and all(c.slug in page_slugs for c in chosen):
+    required = {c.slug for c in page_left if is_pinned(c.slug, picks_date)}
+    chosen_slugs = {c.slug for c in chosen}
+    if (
+        len(chosen) >= 3
+        and all(c.slug in page_slugs for c in chosen)
+        and required <= chosen_slugs
+    ):
         return chosen
     prior = history.get(picks_date - timedelta(days=1), [])
     avoid = {c.slug for c in prior}
@@ -604,8 +654,9 @@ def picks_row_problem(doc: str, cards: list[Card], picks_date: date) -> str | No
     otherwise a short reason.
 
     Valid means three or four different stories that are all still eligible:
-    not shown elsewhere on the homepage, not sports, not retired, not excluded
-    and already published. A row that breaks one of those may be rebuilt, for
+    not shown elsewhere on the homepage (except an active pin explicitly allowed
+    to remain in its section strip), not sports, not retired, not excluded
+    and already published, and the row contains every eligible active pin. A row that breaks one of those may be rebuilt, for
     example when a publish moves a pick into the lead or a section strip.
     """
     slugs = current_pick_slugs(doc)
@@ -617,7 +668,7 @@ def picks_row_problem(doc: str, cards: list[Card], picks_date: date) -> str | No
     lead, sides, strips = assign_front(cards)
     if lead is None:
         return "homepage has no lead story"
-    used = used_slugs(lead, sides, strips)
+    used = picks_blocked_slugs(lead, sides, strips, picks_date)
     by_slug = {c.slug: c for c in cards}
     for slug in slugs:
         c = by_slug.get(slug)
@@ -633,6 +684,17 @@ def picks_row_problem(doc: str, cards: list[Card], picks_date: date) -> str | No
             return f"{slug} is retired"
         if published_on(c) > picks_date:
             return f"{slug} is not yet published on {picks_date.isoformat()}"
+    for c in cards:
+        if (
+            is_pinned(c.slug, picks_date)
+            and c.slug not in slugs
+            and c.slug not in used
+            and c.slug not in PICKS_EXCLUDED
+            and not is_sports_card(c)
+            and not is_retired(c)
+            and published_on(c) <= picks_date
+        ):
+            return f"row is missing pinned story {c.slug}"
     return None
 
 
@@ -656,8 +718,9 @@ def render_home(
 ) -> tuple[str, list[Card]]:
     """Front page: lead + two sides, Editor's Picks, house ad, then section strips.
 
-    Each story URL appears once. Assignment order is the top band, then one
-    strip per section, then Editor's Picks from whatever remains. Visual order
+    Each story URL appears once, except an active pin in PICKS_STRIP_DUPLICATES,
+    which may appear in Editor's Picks and its section strip. Assignment order
+    is the top band, then one strip per section, then Editor's Picks. Visual order
     stays lead, picks, house ad, strips. Picks are seeded by the America/New_York
     date (`picks_date`, or today in that zone).
     """
@@ -670,6 +733,10 @@ def render_home(
     if lead is None:
         return "", []
     picks = list(keep_picks) if keep_picks is not None else select_rendered_picks(cards, picks_date)
+    if keep_picks is not None:
+        kept_doc = START + "".join(pick_html(c) for c in picks) + END
+        if picks_row_problem(kept_doc, cards, picks_date) is not None:
+            picks = select_rendered_picks(cards, picks_date)
 
     shown: list[Card] = [lead] + sides + picks
     out = ['<section class="lx-front">', lead_html(lead, "h2", byline=True)]

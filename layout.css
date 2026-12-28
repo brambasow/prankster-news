@@ -474,3 +474,20 @@ img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;backgro
 @media (max-width:900px){
   .featured > img[src$="bengals-joe-burrow-2026.jpg"]{height:auto}
 }
+
+/* Emoluments Clause photo: show the whole image, centered, with no cropping. */
+.featured > img[src$="national-archives-charters-of-freedom-hall.jpg"],
+.lx-top img[src$="national-archives-charters-of-freedom-hall.jpg"],
+.lx-row img[src$="national-archives-charters-of-freedom-hall.jpg"],
+.lx-also img[src$="national-archives-charters-of-freedom-hall.jpg"],
+.lx-front img[src$="national-archives-charters-of-freedom-hall.jpg"],
+.lx-sides img[src$="national-archives-charters-of-freedom-hall.jpg"],
+.lx-picks img[src$="national-archives-charters-of-freedom-hall.jpg"],
+.lx-strip img[src$="national-archives-charters-of-freedom-hall.jpg"],
+.lx-front .lx-lead img[src$="national-archives-charters-of-freedom-hall.jpg"]{object-fit:contain;object-position:center;background:url("data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAsICAoIBwsKCQoNDAsNERwSEQ8PESIZGhQcKSQrKigkJyctMkA3LTA9MCcnOEw5PUNFSElIKzZPVU5GVEBHSEX/2wBDAQwNDREPESESEiFFLicuRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUVFRUX/wAARCAAkAEADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDjbKcowrpbKYuornbe2YMOK6CyBRQMVlKViki3ImRUBG2ryoWTOKpzoRmhSbBogPzVJFDk0yP71Xol+XNNuwJCGMqnFZd27A4rXaTAxiqE0fmN0qFJjsNt4oie1atvDFx0rmbd5M1rQPJgc1oyUbbeWqYBFUZlVgTTAJG705o221AyphVar1sVPBNUWgbNPjV0pXA0pI48dRVOTylPUVBPJIB1rLnmkz1NUgY6BRmtWADAoopsSL0YFSlRiiis2UQso9KhIAoooQEEw4NZdwozRRWiEz//2Q==") center/cover no-repeat #d8d6d0}
+@media (min-width:901px){
+  .featured > img[src$="national-archives-charters-of-freedom-hall.jpg"]{height:auto}
+}
+@media (max-width:900px){
+  .featured > img[src$="national-archives-charters-of-freedom-hall.jpg"]{height:auto}
+}
