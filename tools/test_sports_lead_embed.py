@@ -18,7 +18,147 @@ from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
-from bs4 import BeautifulSoup
+from html.parser import HTMLParser
+
+
+class Node:
+    def __init__(self, name, attrs=None, parent=None):
+        self.name = name
+        self.attrs = dict(attrs or [])
+        self.parent = parent
+        self.children = []
+
+    def get(self, key, default=None):
+        return self.attrs.get(key, default)
+
+    def __getitem__(self, key):
+        return self.attrs[key]
+
+    def get_text(self, sep="", strip=False):
+        parts = []
+
+        def walk(n):
+            for c in n.children:
+                if isinstance(c, str):
+                    parts.append(c)
+                else:
+                    walk(c)
+
+        walk(self)
+        text = sep.join(parts)
+        if strip:
+            text = " ".join(text.split())
+        return text
+
+    def find_parent(self, name=None, **kwargs):
+        href = kwargs.get("href")
+        n = self.parent
+        while n is not None and n.name != "[document]":
+            if (name is None or n.name == name) and (href is None or n.attrs.get("href") == href):
+                return n
+            n = n.parent
+        return None
+
+    def find(self, name=None, **kwargs):
+        found = self.find_all(name, **kwargs)
+        return found[0] if found else None
+
+    def find_all(self, name=None, **kwargs):
+        href = kwargs.get("href")
+        out = []
+
+        def walk(n):
+            for c in n.children:
+                if isinstance(c, Node):
+                    if (name is None or c.name == name) and (href is None or c.attrs.get("href") == href):
+                        out.append(c)
+                    walk(c)
+
+        walk(self)
+        return out
+
+    def select_one(self, selector):
+        found = self.select(selector)
+        return found[0] if found else None
+
+    def select(self, selector):
+        parts = selector.split()
+
+        def matches(n, part):
+            if part.startswith("."):
+                classes = n.attrs.get("class", "").split()
+                wanted = [w for w in part.split(".") if w]
+                return all(w in classes for w in wanted)
+            if "." in part:
+                tag, cls = part.split(".", 1)
+                classes = n.attrs.get("class", "").split()
+                return n.name == tag and all(w in classes for w in cls.split(".") if w)
+            return n.name == part
+
+        current = [self]
+        for part in parts:
+            nxt = []
+            for node in current:
+                def walk(n, part=part):
+                    for c in n.children:
+                        if isinstance(c, Node):
+                            if matches(c, part):
+                                nxt.append(c)
+                            walk(c)
+                walk(node)
+            current = nxt
+        return current
+
+
+class _TreeBuilder(HTMLParser):
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.root = Node("[document]")
+        self.stack = [self.root]
+
+    def handle_starttag(self, tag, attrs):
+        node = Node(tag, attrs, self.stack[-1])
+        self.stack[-1].children.append(node)
+        if tag not in self.VOID:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        node = Node(tag, attrs, self.stack[-1])
+        self.stack[-1].children.append(node)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].name == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        self.stack[-1].children.append(data)
+
+
+class BeautifulSoup:
+    """Minimal stdlib stand-in so this test runs in GitHub Actions without bs4."""
+
+    def __init__(self, markup, parser):
+        b = _TreeBuilder()
+        b.feed(markup)
+        b.close()
+        self.root = b.root
+
+    def find(self, *a, **k):
+        return self.root.find(*a, **k)
+
+    def find_all(self, *a, **k):
+        return self.root.find_all(*a, **k)
+
+    def select(self, selector):
+        return self.root.select(selector)
+
+    def select_one(self, selector):
+        return self.root.select_one(selector)
+
 
 TOOLS = Path(__file__).resolve().parent
 ROOT = TOOLS.parent
