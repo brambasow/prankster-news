@@ -8,7 +8,11 @@ Fails (exit 1) when:
   * the picks row is missing a story pinned on the Eastern date the row was
     built for (today, or --date / PICKS_DATE), unless that story is no longer
     eligible (shown elsewhere on the homepage, sports, retired or not yet
-    published);
+    published), except that the two stories Bram pinned from Dec 28, 2026
+    through Jan 3, 2027 may also appear in a section strip while pinned;
+  * the picks row repeats a story already shown elsewhere on the homepage,
+    other than those allowed pinned strip duplicates;
+  * the homepage JSON-LD story list does not match the rendered story cards;
   * the rotation itself would pick an excluded story, or drop an eligible
     pinned story, on the build date or any of the next CHECK_DAYS_AHEAD days;
   * index.html has no editors-picks-date marker, so a same-day rebuild could
@@ -27,6 +31,7 @@ Run from the site root after tools/build_layout.py:
 """
 from __future__ import annotations
 
+import json
 import re
 import shutil
 import subprocess
@@ -53,7 +58,7 @@ def rendered_picks(doc: str) -> list[str]:
 def eligible_slugs(cards: list[bl.Card], day: date) -> set[str]:
     cards = bl.home_order(cards, day)
     lead, sides, strips = bl.assign_front(cards)
-    used = bl.used_slugs(lead, sides, strips)
+    used = bl.picks_blocked_slugs(lead, sides, strips, day)
     return {
         c.slug
         for c in cards
@@ -68,6 +73,63 @@ def pinned_on(day: date) -> list[str]:
     return sorted(
         s for s, (first, last) in bl.PICKS_PINNED.items() if first <= day <= last
     )
+
+
+CARD_RE = re.compile(r'<article class="(lx-(?:lead|side|pick|card))"><a href="/stories/([^"]+)">')
+
+
+def duplicate_problems(doc: str, day: date) -> list[str]:
+    """Check the actual rendered homepage. Only the two stories Bram selected,
+    and only on days they are pinned, may appear in both picks and a strip."""
+    start, end = doc.find(bl.START), doc.find(bl.END)
+    block = doc[start:end] if start != -1 and end != -1 else doc
+    places: dict[str, list[str]] = {}
+    for kind, slug in CARD_RE.findall(block):
+        places.setdefault(slug, []).append(kind)
+    problems: list[str] = []
+    for slug, kinds in places.items():
+        if len(kinds) < 2:
+            continue
+        span = bl.PICKS_PINNED.get(slug)
+        allowed = (
+            slug in bl.PICKS_STRIP_DUPLICATES
+            and span is not None
+            and span[0] <= day <= span[1]
+            and sorted(kinds) == ["lx-card", "lx-pick"]
+        )
+        if not allowed:
+            problems.append(
+                f"homepage for {day.isoformat()} repeats {slug} "
+                f"({', '.join(kinds)}); only an active pin allowed in a section strip may repeat"
+            )
+    return problems
+
+
+def itemlist_problems(doc: str) -> list[str]:
+    start, end = doc.find(bl.START), doc.find(bl.END)
+    block = doc[start:end] if start != -1 and end != -1 else doc
+    cards = [slug for _kind, slug in CARD_RE.findall(block)]
+    a, b = doc.find(bl.ILSTART), doc.find(bl.ILEND)
+    if a == -1 or b == -1 or b < a:
+        return ["index.html has no homepage story-list JSON-LD"]
+    m = re.search(r'<script type="application/ld\+json">(.*?)</script>', doc[a:b], re.S)
+    if not m:
+        return ["index.html homepage story-list JSON-LD has no script"]
+    try:
+        listing = json.loads(m.group(1))["mainEntity"]
+        items = listing["itemListElement"]
+        urls = [item["url"] for item in items]
+        positions = [item["position"] for item in items]
+    except (ValueError, KeyError, TypeError) as e:
+        return [f"index.html homepage story-list JSON-LD is invalid: {e}"]
+    expected = [f"{seo.SITE}/stories/{slug}" for slug in cards]
+    if (
+        urls != expected
+        or listing.get("numberOfItems") != len(cards)
+        or positions != list(range(1, len(cards) + 1))
+    ):
+        return ["index.html homepage story-list JSON-LD does not match the rendered story cards"]
+    return []
 
 
 def same_day_rebuild_problems(cards: list[bl.Card]) -> list[str]:
@@ -107,6 +169,8 @@ def same_day_rebuild_problems(cards: list[bl.Card]) -> list[str]:
         )
     if bl.picks_marker_date(after_doc) != marker:
         problems.append(f"same-day rebuild for {marker.isoformat()} lost the picks date marker")
+    problems.extend(duplicate_problems(after_doc, marker))
+    problems.extend(itemlist_problems(after_doc))
     # The next Eastern date must rotate: its rebuild records the new date.
     next_day = marker + timedelta(days=1)
     with tempfile.TemporaryDirectory() as tmp:
@@ -128,6 +192,14 @@ def same_day_rebuild_problems(cards: list[bl.Card]) -> list[str]:
                 problems.append(
                     f"rebuild for {next_day.isoformat()} did not record the new date"
                 )
+            problems.extend(duplicate_problems(next_doc, next_day))
+            problems.extend(itemlist_problems(next_doc))
+            next_eligible = eligible_slugs(cards, next_day)
+            for slug in pinned_on(next_day):
+                if slug in next_eligible and slug not in got:
+                    problems.append(
+                        f"rebuild for {next_day.isoformat()} dropped pinned story {slug}"
+                    )
             if got != expected:
                 problems.append(
                     f"rebuild for {next_day.isoformat()} did not rotate to that date's "
@@ -141,7 +213,13 @@ def main(argv: list[str] | None = None) -> int:
     cards = [bl.Card(s) for s in seo.load_stories() if not s.noindex]
     problems: list[str] = []
 
-    shown = rendered_picks(seo.read_text(bl.ROOT / "index.html"))
+    doc = seo.read_text(bl.ROOT / "index.html")
+    shown = rendered_picks(doc)
+    # Judge the existing page by the date it was built for, so the short gap
+    # after midnight before the daily rotation does not fail an otherwise valid page.
+    page_day = bl.picks_marker_date(doc) or picks_date
+    problems.extend(duplicate_problems(doc, page_day))
+    problems.extend(itemlist_problems(doc))
     for slug in shown:
         if slug in bl.PICKS_EXCLUDED:
             problems.append(f"index.html Editor's Picks shows excluded story {slug}")
@@ -156,7 +234,16 @@ def main(argv: list[str] | None = None) -> int:
 
     for i in range(CHECK_DAYS_AHEAD + 1):
         day = picks_date + timedelta(days=i)
-        picked = {c.slug for c in bl.select_rendered_picks(cards, day)}
+        picked_list = [c.slug for c in bl.select_rendered_picks(cards, day)]
+        picked = set(picked_list)
+        if len(picked) != len(picked_list):
+            problems.append(f"rotation for {day.isoformat()} would repeat a story within Editor's Picks")
+        lead, sides, strips = bl.assign_front(bl.home_order(cards, day))
+        blocked = bl.picks_blocked_slugs(lead, sides, strips, day)
+        for slug in sorted(picked & blocked):
+            problems.append(
+                f"rotation for {day.isoformat()} would repeat {slug}, which is shown elsewhere on the homepage"
+            )
         for slug in sorted(picked & bl.PICKS_EXCLUDED):
             problems.append(f"rotation for {day.isoformat()} would pick excluded story {slug}")
         eligible = eligible_slugs(cards, day)
