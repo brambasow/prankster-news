@@ -211,7 +211,30 @@ def byline_html(c: Card) -> str:
     return f'<span class="lx-byline">By {name}</span>'
 
 
-def lead_html(c: Card, tag: str, byline: bool = False) -> str:
+# Sports page lead videos, independent of the article content: slug -> (iframe_html, caption_inner_html).
+SPORTS_VIDEO_LEAD_STORIES = {
+    "sports-broncos-disputed-fumble-afc-top-seed": (
+        "<iframe width=\"550\" height=\"309\" src=\"https://www.youtube.com/embed/dmfTnfHs5A4?feature=oembed\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" referrerpolicy=\"strict-origin-when-cross-origin\" allowfullscreen title=\"TD, PB13 🧊 #broncos #nfl #touchdown #highlight #christmas\"></iframe>",
+        "Video: <a href=\"https://www.youtube.com/watch?v=dmfTnfHs5A4\" target=\"_blank\" rel=\"noopener\">Denver Broncos on YouTube</a>",
+    ),
+}
+
+
+def lead_html(c: Card, tag: str, byline: bool = False, video_lead: bool = False) -> str:
+    if video_lead and c.slug in SPORTS_VIDEO_LEAD_STORIES:
+        iframe, caption = SPORTS_VIDEO_LEAD_STORIES[c.slug]
+        cap_html = f'<figcaption class="lx-lead-video-caption">{caption}</figcaption>' if caption else ""
+        media = (
+            '<figure class="lx-lead-video">'
+            f'<div class="lx-lead-video-player">{iframe}</div>'
+            f'{cap_html}</figure>'
+        )
+        return (
+            f'<article class="lx-lead lx-video-lead">{media}'
+            f'<a href="{c.href}">{c.kicker()}'
+            f'<{tag} class="lx-lead-title">{c.title}</{tag}>'
+            f'<p class="lx-deck">{c.deck}</p>{c.meta()}</a>{byline_html(c) if byline else ""}</article>'
+        )
     return (
         f'<article class="lx-lead"><a href="{c.href}">{c.img(True)}{c.kicker()}'
         f'<{tag} class="lx-lead-title">{c.title}</{tag}>'
@@ -817,7 +840,7 @@ def split_counts(n: int) -> tuple[int, int]:
     return RAIL_MAX, ROW
 
 
-def render_block(cards: list[Card], lead_tag: str, rail_title: str, house_ad: bool = False) -> tuple[str, list[Card]]:
+def render_block(cards: list[Card], lead_tag: str, rail_title: str, house_ad: bool = False, video_lead: bool = False) -> tuple[str, list[Card]]:
     """Return the markup and the stories actually shown.
 
     house_ad places the house ad after the lead (and rail), before the row of three.
@@ -830,7 +853,7 @@ def render_block(cards: list[Card], lead_tag: str, rail_title: str, house_ad: bo
     rail, row = rest[:rail_n], rest[rail_n : rail_n + row_n]
     shown = [lead] + rail + row
     top_cls = "lx-top" + ("" if rail else " lx-solo")
-    out = f'<section class="{top_cls}">{lead_html(lead, lead_tag)}'
+    out = f'<section class="{top_cls}">{lead_html(lead, lead_tag, video_lead=video_lead)}'
     if rail:
         out += rail_html(rail, rail_title)
     out += "</section>"
@@ -967,7 +990,7 @@ def main(argv: list[str] | None = None) -> None:
             print(f"{path.name}: {len(shown)} stories; editor's picks ({picks_date.isoformat()} ET): {summary}")
         else:
             label = SECTIONS[page][0] if page in SECTIONS else "Opinion"
-            body, shown = render_block(members, "h3", f"More in {label}", house_ad=(page == "us"))
+            body, shown = render_block(members, "h3", f"More in {label}", house_ad=(page == "us"), video_lead=(page == "sports"))
             new = replace_between(doc, START, END, body, path.name)
             new = hide_section_title(new, label)
             if ASTART in new:
