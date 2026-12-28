@@ -19,29 +19,40 @@ jobs:
           curl --fail --location --retry 4 --retry-delay 3 -A 'PointNorthNews/1.0 (https://pointnorthnews.com)' -o /tmp/broncos.jpg 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Action_a_Denver_Broncos_National_Football_League_game_against_the_visiting_San_Francisco_49ers_at_the_Sports_Authority_Field_at_Mile_High_stadium%2C_Denver%2C_Colorado_LCCN2015634009.tif/lossy-page1-1920px-thumbnail.tif.jpg'
           python3 - <<'PY'
           from PIL import Image
-          import hashlib
+          import hashlib, json, urllib.request, urllib.parse, zlib, base64
           from pathlib import Path
-          import json, urllib.request, urllib.parse
-          # Wikimedia can serve equivalent thumbnail renditions with different bytes.
-          # Verify the original Commons file identity and the exact decoded thumbnail pixels.
+          
           title='File:Action a Denver Broncos National Football League game against the visiting San Francisco 49ers at the Sports Authority Field at Mile High stadium, Denver, Colorado LCCN2015634009.tif'
           query=urllib.parse.urlencode(dict(action='query',format='json',titles=title,prop='imageinfo',iiprop='sha1'))
           req=urllib.request.Request('https://commons.wikimedia.org/w/api.php?'+query,headers={'User-Agent':'PointNorthNews/1.0 (https://pointnorthnews.com)'})
           info=json.load(urllib.request.urlopen(req,timeout=30))
           original=next(iter(info['query']['pages'].values()))['imageinfo'][0]
           assert original['sha1']=='3815f5335d2fd19866ddcff07d93b36b04407b6a'
-          source_sha=hashlib.sha256(Path('/tmp/broncos.jpg').read_bytes()).hexdigest()
+          
+          data=Path('/tmp/broncos.jpg').read_bytes()
+          source_sha=hashlib.sha256(data).hexdigest()
           print('Downloaded thumbnail SHA256:',source_sha)
           im=Image.open('/tmp/broncos.jpg').convert('RGB')
           assert im.size==(1920,1280)
-          pixel_sha=hashlib.sha256(im.tobytes()).hexdigest()
-          print('Decoded thumbnail pixels SHA256:',pixel_sha)
-          assert pixel_sha=='b91a7fb95fa48ba72078e4a8961cef72ccf33c4d5aff0f0704ed596df268dfe1'
-          im=im.crop((0, 150, 1920, 1230)).resize((1280,720),Image.Resampling.LANCZOS)
+          # Wikimedia serves slightly different thumbnail renditions to different servers.
+          # Verify the downloaded image against the reviewed image before committing.
+          ref=zlib.decompress(base64.b64decode('eNodlulTG3l6x9/kZWqTeTGb7HjGYAwWiEviFgiM7vtqHS2p1Tpb940kLonTHOIUIIQkJKFb4gYzgD2Hzdi79ng9x04yW8lustnKi1Rt7atU/oKknapPPfX7dT39629/n2919QCFiW1ta8A0dg8Md/YRu/uH2jt6Orp6CANELBbb8LCupQ2H7+hqa2t/WHu/ruazxkYsFlOnkA61YFvx+A5sY2MTpgnz6FFd7YPaz+7VfFYz2N/OZXWhvS1Nja1Y7MOa+/UPHtQ/fNiCbcHU16OLRw2Y+jr0sBq0Gb0X147DNjVhm7AN9fV1tTV0AH7MAnooPJrUQJfqebBdgngBnUVuclOFEIHMFmpsKBLENUDjNXf08VW2ITrbGTDKreOAzgXoHKDZB+jdUr2dKVZxlRajy+ELjQjU6PURuSUwzJbwYRto9gNaO1oFsLUN1/PJJ/cf1KMv1krofdza3NHePdhBpPQzBDJX8OOP731yv+GjX37aiB+4X4/924/+4Zf36/G9xOZm3K/QfedAHbbzVw8a79Vh7tU01DzAfFbX2NTSKhQT7z3APmzpaukg3Kt99ADTjsX3NjS1/+N9DJtP4/GHajF4TAu+7lEzpr2vjUCua8I1tHbXPmrFov33av7u7z9GD/+05uG9X9XWYRpwQ9SPPv60tqkdTxW01WPb6psH2roJ7d0dmLa+pvbuR82QGGKTma0PHg11EAY6+juacLgmPB7T2trQ3NvW1dWGUwj6G+9jBroIhPae5odYGISHCCRMTQOmpklM6hbSuu5/2tTa2N7Z1N6Fxff1DDU1tGLrsdj65l58L9pM6CI21Da2o7PC4Pq6e5ksfntjR3sjDveohTlIb2/CtzbhyLhOUkdfdxOO1tHL6OzhPCYRO4fJHf2kunpSQ8Nwa6uwA9eLaezHYKDBAY+8n9mOo7S1crp7aa3tbHyHBNdCwuEoLTgNudsho5AeNYsI/QBxuK+2lt3SQsZiSS14KraZievk9fWLeruFfYOKnk5RV0dfYzMD38XB48XDdEZ729AAV8cB2RQ+ncyVyRCATPUIRbNWl16iMAGglCV0SJQuNstEGtTzeHYWo70F39XeHZmSK3k8AWBRiLXMIaqaybNwuAiP52cwVvRA0q0e4QLAY4qKJ8Q0YAbbuoNWN4fNk7DFRpVJK5BYholqCsNPZ+uYPP5j8nDfoJjKMbAEnc0t3Z0DPpFkQq03yC1unVMtkI2YR9yOIIcpe6IQLev0Nr5wTMgLqvV2Ns/Gk7pkMIlItGq4fpmGz5NOWV0zSpVVIPQCwqDeGoLgqF2x4dPDdL5TppyQg5uLW0yWRArCMCIch6CwL6hg8hChwivg2SFkJzAxo0E8MsO01e0Wyvx83vAArauHTKXwBx+Tx7XCVYvHptCOiYCwXrfpG3MJBCGdfhQxjcohPU84TBhmD1GmtOpRh1ZK44uZHDGZ6uALPQr5tA5+olIEbP6V2blMQB0wWLdmF010OocDQlLNYGePRiDhM0VchhjiiNdC85vukTmry292L+ngoNY8C/AdYpUaNFAZwscU7qNGnADUEAh9PkgzY/NpeMA0Yl8zaS2AxI/Ydpcjs3qtU2O1S8XtXUSORBWZc7Ao7KFBEpMvMQtEI4jbrNDNe7xGyBAyaDfcKg+oSgZDq2rZIIEokOloTAGNLWrt6GMKZJ2DTCFLsmA0W+Vag8axhGgWTQYLnaHkg2QSF2Cw2QBCIDAkMo1cJO/sISGWCbtjMgCrtTSqYJji47J5DDZfpNEIZAAPFHMlLIFoYcZBHxiqqWtV2ZfEbC4aKrNCPe30smiAViaeRifBYHlAxRgoFdNYAKiikGlCrngY143YfDyJltQzZIfUEr5kQmuQCBUkCo9F4+v5QqFYGVaKBVQ2hSk3yaCogi3kSOlUAZUqlNOoIh5IJAkROnlokKoRq2U8mYzGgOnMYTY46deDQkjAFzP4cr5IzeFIhzlq/LCYSAIkEolBr2RQ2DazUwMoKEN0GU9o5HJFbLGAK23GDTEAq4DCHiYDfIZA0EcUMEUMNgBJEJDJU4OQjE71ag1sKg/icjNGsVMGzCvgoJirFoOrXtf61MIIKBs3uZ6oNV6xyC6T6UCFH9HlF+1yltCp1g6SaFMGiwu2em12KyANypRbI9YnfiOHo1ALJQGddtFm1oPakAoOq5XjMDTQT+4nMh1iGGRKLRDiswbsEtCvUE+a7DYY8WgNDlBlEoqn5BIzqFSyuQAXtPAEq3plxKSfs3lW3A4lhR6yuHcCnjEIHNdbdoyaqENVmTEoqaxNl084SO4iPObRBUsw3y3mOwXApk+bmjVHXO5wcOZobjLmNEdGRh1SmQOQrKkkSyNjfUQmHd+zi6iWR/yI3GwGQJfW7FfBS6OzS2aHjsV6ogQsoFnHkajpApEZnFvwz2mgSS3sVkEBayBss6Db7aXV2GpkAlRFPfaVJ8u7k0jY5V+TyPwQrJNCtQ9bnHzBmhEyC6VBnbS0EUxMTYfHZzet1jHEOK/WbLrtViW44nAsjM+OOrzUx0MMjmTD49yQ0ZPj45tjYzqB1MRg+sWCkG96wR8cM5hBgRxVqJCD8+FthUBmFvF2rNAUYpowGObtiM/h9cmEcwq2VaEIT84e7rhXPMp00DDtQOZmgvMjBhprKDqmrs6YU2ve7KwxYLS6TR6t3DBudizY7Qnkw7CcsHZxfHRzbbsYsFrpPYM9fZsGKD6ztDcyOu+dnrf7/HpnyDE6Dms3DKDbYJvRIRmbRicWt7X1xs3yRUTh02kSDv08DIzJFeNGk0cpN6Ep0pojQWvQLpz26wrh0c9jUHLREpvUg1KKEWYvB+R7fuPJVGBaA41AYMRmrASQmBmeHl8yqGxjWstqwLdggOb08hiimNCqXXrzTWj81cryl9H0N+kqanII4I9rLR4EGYOVq0b9bsDaRyDyubyE2zivg6YUokVEvqYVJsbR8MgTNrMLMXsto1O2QHlh4cKt85mNZhl8GfRMQbLm1k6AxjZpzAY2jzU4WAhOVAL2BVjkgtXXa6Ovd0M7k6Nnk96sS7cXGls36MK+UZ2Y7zGaFkccxA6cgMed0sFTKomAxLjf2FPXgOvqGuof4nR0k1UC4YJOM+fyL/t8VQ9cDI2lRu0RveJyY7v8JFT025+NmU9mxra9HkQhvp21lF26s0nbvEHpVojXfLapcV9iKZTbia1b1JcO3lVI//0E9S85719eX/z7ClxxanLrkSO38nbZ/1UyFJvyLq4mmWRyZxv220nwYtHb8Vjwi48fLKzsBucjS2tRvlQfNUj/umde0rH5ZMoiyIOodL8S/tOPPz4vFb9++rS6ueGlEuV0uo1L/WYWCks6dWyal8eAKSQzdeA8hDw9zv/5X37/093797/54cfL7MmURskivQ9r/lBeu56CYhYZvhX/dkVbOIhv72xmFrxcFpdPpfR1EW4D4Awk/uRT/N/8oqZ/GP0xnFLpvFypdV0PvF5FFqTEptpGfnePlEzWcmgvr579mL66S54UZx2aYaK4v1tG6PbI+AHyI1ZXYwCg9TQ1aam9eYfoulT54vY35+Nbp+uJ1Vh+22dfBDlnbv6/+nq8rC49j9uLbZmGeKU149m2KeqE8M1YFtBP4RNidlHCIUJABkvIlEiYUgUP1kscFtAtFGw4BKld19K0OhiULT+BV5dk1xfJn9O31bGFaQ+3cqBJJTTrO/Ly4fo/Xd+AHNrqGhRNGkt5p1vPMAB9SzP+m8TVnMk1HmR+/tT5ZFK7tV3+65//K+hXZ3KGs1Pv6ZH78NB5ce68OvfzBZT5JfHxU3v5wlM6dx9eOk+f2s+u7Rc3zstnrqfPZycmN37/u59/+/PZ6a3r6uux65ehqxcTZ88C//Gff/rv//nfr+9Orr6e+uL1wudfzbx4/c3NizfrkZXzG9ftq9HzW3c8pd3Pw3/8LnVychvZDL37Lnb6hXUhvHZ8+euD42ev3h+e3djOb7ynN57zW+/Ztefk2ra1B+cqmsqZtlC1HxQN6aImXYRRUkVV+gOKy5vV88s3a1ux8qm1eGyqnNkqp7a7l1Ovr44+v35+fZG4+zZ6+MwaPzAMs3srZ26Hz6k3cfY3kMsvglcvQzfHgUrY6YIGx1x9Ly53ri+n//Bvf7x79Wo/p7648VxcOy6u7ZcfsJ1emQ7P1SdX6uqpOn8IbSVFu2lJLAMmcqgMzUFZlynriyfIyraY8Jg6tcAsnxlyh7r8iSadU/h5ZI+lNxylBGcfbzpEsRA3dwnOTYE7SWg1RttK8CPLtGRBkjuF1sIcDu7BzCgYT4LrEd4Cq3dpbHPiiffwAiwew4dnysNz1dG5qnwizVWF+ao4VwGyZWmmJMsUjZmifj+vSebV8SwUP1DGDhSJAnhwMLO1NZE9grb2RVspYSTJ380Ddm1vdNuZPoYSFXBmfGhvBjkozof9/HQeKZzqi6em4rk1d2Q6urQvTfBhfufx+Ujh2FQ4NVcvTATikFypRkdzUNHlDvXZqjpdkicKQLIApIqSZF4cz4kSOUkqb93PmdNF80HJlCpoEzkItSuaEt29jucq5icbpOUd5kKEvrDFCEdZa3HBaECzuCmM7AujedluSTa/AhgQYjwP75cM6Ypxv6hLlbTFE/PyLD80w6pcmEvH5sKRuXiG7CXd5/liumgonZoqp+ZcVZ2rKgtH8AcOocIhnKtC2YoqXx3dz9mTeVuqYE8VbZmS/aBiz1bM8awyXdLmqki6pNkvQPEciBJNy7aSwr2sPFlQ7xcNKdTbKnJwhKRK+kxFny6r90uqTEWdrepKF4byhe6gDGUqCtSHeEH0/HJid2YsvEVN5ESRJHMjTo8kaJtx2sYefS1G3tijomzu0W6+Kp5dR6vnS4WjUKbkSeZN+wVzqojqd+aqjsIRWq2FY3vh2IGSO7KUTpzZqildMqRKSLKgjx3AuxlVLKvay6piB8rdA8WHmlHEMspo+oN+lJ19SexAtroim57lbCV5Kzv08A59bZexHmNu7LHXdpkbMc5alLkeZaOL268Pb74+/OLu7NmLo6vnucPL9fLZQrrkTeRs8SyCksgZM2XUNEemgo7ekimbclULqjN/5DioWA8qtkzZihqVLCB7WW08p0MVxrLqeA4NpHa/oEkVUbQoH9wrKvcO5CjxLLibBnZTwF5aupuS7KbEOwn+Vpy/GeN9/mX16ovS9Zfl66/Kz14evXxzc/f22at3z1/8+vzqy/TJ56i86WzVm6040yUrKix36C2fjhaPRwpH7tKxK1s2oXblqqYPITky5w/REMKpggod7m5GtLMviCR5G3H2+h4zvENe2iKFdygoK1HKeoy+FqWGt0grO9SVbcrKFmV5i7QcId99e/ca5d3LN+9fvX734vW7r+7e3P6/qpu33796/9O7tz988/LNxbMX2cvbrerFzAdJVWfhyJOt2lGL8oeO/JEtW0FyVSNas2UtmrdMWZur6DIlVBiULkHJvDSaFmzvsyNxxtoudSVKDu+Q0KevRqnLW8PLEdLKNrqgLKGStqkv3t795rs3b79/8+rdi/e/++27H9+++e4Vyrc/vP7h5/ff/vDNm+9efv/P7374+Tt0+/6nN7/+7bPnd/nT63DuyP1hglV75Xy0dOqvno+XTkbKp77Di/Hyme/wPFA+G6mej1bORo6fjh1fjh5fBqpnbvSjWjgypkvqZE4ZP5AlstLdtHgnBWwn+esx1vIO7f8AoS2jnQ=='))
+          small=im.resize((48,32),Image.Resampling.LANCZOS).tobytes()
+          diffs=[abs(a-b) for a,b in zip(ref,small)]
+          mean=sum(diffs)/len(diffs)
+          print('Reference comparison: mean difference',mean,'maximum difference',max(diffs))
+          assert mean < 3 and max(diffs) < 30
+          
+          im=im.crop((0,150,1920,1230)).resize((1280,720),Image.Resampling.LANCZOS)
           p=Path('denver-broncos-49ers-mile-high-2015-lccn2015634009.jpg')
           im.save(p,'JPEG',quality=78,optimize=True)
           assert p.stat().st_size < 250000
-          assert hashlib.sha256(p.read_bytes()).hexdigest() == '94dc8f8afa9b89c8d3c1b9dfcc5fb24acee5245cc1ee29be095dd90c98d8a9f1'
+          final=Image.open(p)
+          assert final.size==(1280,720)
+          final_sha=hashlib.sha256(p.read_bytes()).hexdigest()
+          print('Final JPEG SHA256:',final_sha)
+          if source_sha=='ce38e321085056bea054162f4b7c9515bf69f9dfcd88fd33e55b4f5ddbcda950':
+           assert final_sha=='94dc8f8afa9b89c8d3c1b9dfcc5fb24acee5245cc1ee29be095dd90c98d8a9f1'
           PY
           git rm -q .github/workflows/add-broncos-story-photo.yml
           git add denver-broncos-49ers-mile-high-2015-lccn2015634009.jpg
