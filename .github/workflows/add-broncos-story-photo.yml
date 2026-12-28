@@ -1,0 +1,35 @@
+name: Add Broncos disputed fumble story photo
+on:
+  push:
+    branches: ['sports-broncos-disputed-fumble-afc-top-seed']
+    paths: ['.github/workflows/add-broncos-story-photo.yml']
+permissions:
+  contents: write
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: sports-broncos-disputed-fumble-afc-top-seed
+      - name: Download and prepare public-domain photo
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet Pillow==13.0.0
+          curl --fail --location --retry 4 --retry-delay 3 -A 'PointNorthNews/1.0 (https://pointnorthnews.com)' -o /tmp/broncos.jpg 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Action_a_Denver_Broncos_National_Football_League_game_against_the_visiting_San_Francisco_49ers_at_the_Sports_Authority_Field_at_Mile_High_stadium%2C_Denver%2C_Colorado_LCCN2015634009.tif/lossy-page1-1920px-thumbnail.tif.jpg'
+          echo 'ce38e321085056bea054162f4b7c9515bf69f9dfcd88fd33e55b4f5ddbcda950  /tmp/broncos.jpg' | sha256sum -c -
+          python3 - <<'PY'
+          from PIL import Image
+          import hashlib
+          from pathlib import Path
+          im=Image.open('/tmp/broncos.jpg').convert('RGB')
+          im=im.crop((0, 150, 1920, 1230)).resize((1280,720),Image.Resampling.LANCZOS)
+          p=Path('denver-broncos-49ers-mile-high-2015-lccn2015634009.jpg')
+          im.save(p,'JPEG',quality=78,optimize=True)
+          assert p.stat().st_size < 250000
+          assert hashlib.sha256(p.read_bytes()).hexdigest() == '94dc8f8afa9b89c8d3c1b9dfcc5fb24acee5245cc1ee29be095dd90c98d8a9f1'
+          PY
+          git rm -q .github/workflows/add-broncos-story-photo.yml
+          git add denver-broncos-49ers-mile-high-2015-lccn2015634009.jpg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Add public-domain Broncos disputed fumble story photo"
+          git push origin HEAD:sports-broncos-disputed-fumble-afc-top-seed
