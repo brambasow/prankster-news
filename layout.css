@@ -491,3 +491,24 @@ img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;backgro
 @media (max-width:900px){
   .featured > img[src$="national-archives-charters-of-freedom-hall.jpg"]{height:auto}
 }
+/* Broncos disputed fumble logo and Sports lead YouTube embed */
+.lx-top img[src$="denver-broncos-logo.jpg"],
+.lx-row img[src$="denver-broncos-logo.jpg"],
+.lx-also img[src$="denver-broncos-logo.jpg"],
+.lx-front img[src$="denver-broncos-logo.jpg"],
+.lx-sides img[src$="denver-broncos-logo.jpg"],
+.lx-picks img[src$="denver-broncos-logo.jpg"],
+.lx-strip img[src$="denver-broncos-logo.jpg"],
+.lx-front .lx-lead img[src$="denver-broncos-logo.jpg"]{object-fit:contain;object-position:center;background:#fff;box-shadow:inset 0 0 0 1px #e3e3e3;outline:1px solid #e3e3e3;outline-offset:-1px}
+.featured > img[src$="denver-broncos-logo.jpg"]{height:auto;object-fit:contain;object-position:center;background:#fff;border-bottom:1px solid #e3e3e3}
+.lx-video-lead .lx-lead-video{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:24px;background:#f3f3f3;border-radius:2px;min-width:0;text-align:center}
+.lx-video-lead .lx-lead-video-player{width:100%;max-width:270px;margin:0 auto}
+.lx-video-lead .lx-lead-video iframe{display:block;width:100%;height:auto;aspect-ratio:9/16;border:0;border-radius:2px;margin:0 auto;background:#111}
+.lx-video-lead .lx-lead-video-caption{margin:8px 0 0;color:#666;font-size:.8rem;line-height:1.4;text-align:center;overflow-wrap:break-word}
+.lx-video-lead .lx-lead-video-caption a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.lx-video-lead > a{display:block;min-width:0}
+@media (max-width:700px){
+  .lx-video-lead .lx-lead-video{padding:16px}
+  .lx-video-lead .lx-lead-video-player{max-width:240px}
+}
+/* End Broncos disputed fumble logo and Sports lead YouTube embed. */
