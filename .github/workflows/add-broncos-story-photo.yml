@@ -17,12 +17,26 @@ jobs:
           set -euo pipefail
           python3 -m pip install --quiet Pillow==13.0.0
           curl --fail --location --retry 4 --retry-delay 3 -A 'PointNorthNews/1.0 (https://pointnorthnews.com)' -o /tmp/broncos.jpg 'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Action_a_Denver_Broncos_National_Football_League_game_against_the_visiting_San_Francisco_49ers_at_the_Sports_Authority_Field_at_Mile_High_stadium%2C_Denver%2C_Colorado_LCCN2015634009.tif/lossy-page1-1920px-thumbnail.tif.jpg'
-          echo 'ce38e321085056bea054162f4b7c9515bf69f9dfcd88fd33e55b4f5ddbcda950  /tmp/broncos.jpg' | sha256sum -c -
           python3 - <<'PY'
           from PIL import Image
           import hashlib
           from pathlib import Path
+          import json, urllib.request, urllib.parse
+          # Wikimedia can serve equivalent thumbnail renditions with different bytes.
+          # Verify the original Commons file identity and the exact decoded thumbnail pixels.
+          title='File:Action a Denver Broncos National Football League game against the visiting San Francisco 49ers at the Sports Authority Field at Mile High stadium, Denver, Colorado LCCN2015634009.tif'
+          query=urllib.parse.urlencode(dict(action='query',format='json',titles=title,prop='imageinfo',iiprop='sha1'))
+          req=urllib.request.Request('https://commons.wikimedia.org/w/api.php?'+query,headers={'User-Agent':'PointNorthNews/1.0 (https://pointnorthnews.com)'})
+          info=json.load(urllib.request.urlopen(req,timeout=30))
+          original=next(iter(info['query']['pages'].values()))['imageinfo'][0]
+          assert original['sha1']=='3815f5335d2fd19866ddcff07d93b36b04407b6a'
+          source_sha=hashlib.sha256(Path('/tmp/broncos.jpg').read_bytes()).hexdigest()
+          print('Downloaded thumbnail SHA256:',source_sha)
           im=Image.open('/tmp/broncos.jpg').convert('RGB')
+          assert im.size==(1920,1280)
+          pixel_sha=hashlib.sha256(im.tobytes()).hexdigest()
+          print('Decoded thumbnail pixels SHA256:',pixel_sha)
+          assert pixel_sha=='b91a7fb95fa48ba72078e4a8961cef72ccf33c4d5aff0f0704ed596df268dfe1'
           im=im.crop((0, 150, 1920, 1230)).resize((1280,720),Image.Resampling.LANCZOS)
           p=Path('denver-broncos-49ers-mile-high-2015-lccn2015634009.jpg')
           im.save(p,'JPEG',quality=78,optimize=True)
