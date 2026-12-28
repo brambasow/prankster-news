@@ -1,0 +1,35 @@
+name: Add Emoluments Clause story photo
+on:
+  push:
+    branches: ['us-the-emoluments-clause']
+    paths: ['.github/workflows/add-emoluments-story-photo.yml']
+permissions:
+  contents: write
+jobs:
+  photo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: us-the-emoluments-clause
+      - name: Download and prepare public-domain photo
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet Pillow==13.0.0
+          curl --fail --location --retry 4 --retry-delay 3 -A 'PointNorthNews/1.0 (https://pointnorthnews.com)' -o /tmp/charters.jpg 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Charters_of_Freedom_Hall%2C_National_Archives%2C_Washington%2C_D.C_LCCN2011630817.tif/lossy-page1-1920px-Charters_of_Freedom_Hall%2C_National_Archives%2C_Washington%2C_D.C_LCCN2011630817.tif.jpg'
+          echo '97c38abf9457154e21610a98b7213bc17fb7b285552d931fdb3085664074ae31  /tmp/charters.jpg' | sha256sum -c -
+          python3 - <<'PY'
+          from PIL import Image
+          import hashlib
+          from pathlib import Path
+          im=Image.open('/tmp/charters.jpg').convert('RGB')
+          im=im.crop((0,221,1920,1301)).resize((1280,720),Image.Resampling.LANCZOS)
+          p=Path('national-archives-charters-of-freedom-hall.jpg')
+          im.save(p,'JPEG',quality=90,optimize=True)
+          assert p.stat().st_size < 250000
+          assert hashlib.sha256(p.read_bytes()).hexdigest() == '12f5316b91b32b7e3cf806eecd1ef9d8b464b1cd62fbcfc2a0637acbd84c006c'
+          PY
+          git rm -q .github/workflows/add-emoluments-story-photo.yml
+          git add national-archives-charters-of-freedom-hall.jpg
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Add public-domain Emoluments Clause story photo"
+          git push origin HEAD:us-the-emoluments-clause

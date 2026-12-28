@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 27 Dec 2026 09:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 09:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>The Emoluments Clause</title>
+      <link>https://pointnorthnews.com/stories/us-the-emoluments-clause</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/us-the-emoluments-clause</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 -0500</pubDate>
+      <description>Domestic and Foreign Provisions: Origins, Purpose, and Importance in Democratic Governance</description>
+      <enclosure url="https://pointnorthnews.com/national-archives-charters-of-freedom-hall.jpg" length="233777" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/national-archives-charters-of-freedom-hall.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Bengals Rout Colts to Reach 10 Wins and Take Control of the AFC North</title>
       <link>https://pointnorthnews.com/stories/sports-bengals-playoff-scenarios</link>
@@ -267,15 +276,6 @@
       <description>President Trump signed a bipartisan overhaul of federal energy permitting on Thursday. Supporters say it will ease household power bills as data centers drive demand. The estimates vary widely, and any savings would take years.</description>
       <enclosure url="https://pointnorthnews.com/permitting-reform.jpg" length="171594" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/permitting-reform.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Eisenkot Says He Has Formed a Government, Setting Up a Knesset Vote to Replace Netanyahu</title>
-      <link>https://pointnorthnews.com/stories/world-eisenkot-prime-minister</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/world-eisenkot-prime-minister</guid>
-      <pubDate>Sun, 06 Dec 2026 18:25:00 -0500</pubDate>
-      <description>The Yashar leader told President Herzog with less than three hours left on his mandate. He will lead a minority government that depends on outside support from Arab parties, and talks with the ultra-Orthodox United Torah Judaism party are still open.</description>
-      <enclosure url="https://pointnorthnews.com/eisenkot-prime-minister.jpg" length="177732" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/eisenkot-prime-minister.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
