@@ -1,0 +1,27 @@
+name: Assemble Alex Pretti tribute photo (temporary)
+on:
+  push:
+    branches: ['story/opinion-alex-pretti-tribute']
+    paths: ['.alex-pretti-tribute-upload/**']
+permissions:
+  contents: write
+jobs:
+  assemble:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: story/opinion-alex-pretti-tribute
+      - name: Assemble image, verify sha256, remove temporary files
+        run: |
+          set -euo pipefail
+          [ -d .alex-pretti-tribute-upload ] || { echo "nothing to do"; exit 0; }
+          cat $(ls .alex-pretti-tribute-upload/part_* | sort) | base64 -d > alex-pretti-tribute.jpg
+          echo "aeb1914e4c2a52fd4b224bbd62defa0ebb37327fc70956366172b4d6a91b5146  alex-pretti-tribute.jpg" | sha256sum -c -
+          git rm -r -q .alex-pretti-tribute-upload
+          git rm -q .github/workflows/assemble-alex-pretti-tribute-photo.yml
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add alex-pretti-tribute.jpg
+          git commit -m "Add public-domain VA portrait for the Alex Pretti tribute (sha256 verified)"
+          git push origin HEAD:story/opinion-alex-pretti-tribute
