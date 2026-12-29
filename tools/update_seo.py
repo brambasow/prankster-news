@@ -1354,9 +1354,9 @@ def write_llms_txt(stories: list[Story]) -> None:
     lines = [
         f"# {SITE_NAME}",
         "",
-        f"> {SITE_NAME} is an independent digital news site based in Bowling Green, Ohio. "
-        "It covers world, U.S., politics, business, technology, sports, and life and leisure, "
-        "with a labeled opinion section and a few daily games.",
+        f"> {SITE_NAME} is an independent digital news site based in Bowling Green, Ohio, "
+        "covering world, U.S., politics, business, sports, and life & leisure. "
+        "We believe in truth in our reporting, and keeping the reader informed and empowered.",
         "",
         "Our news stories are straight news: what happened, why it matters, and where the facts come from. "
         "Key facts are confirmed with at least two independent news outlets or official records, "

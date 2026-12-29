@@ -1,6 +1,6 @@
 # Point North News
 
-> Point North News is an independent digital news site based in Bowling Green, Ohio. It covers world, U.S., politics, business, technology, sports, and life and leisure, with a labeled opinion section and a few daily games.
+> Point North News is an independent digital news site based in Bowling Green, Ohio, covering world, U.S., politics, business, sports, and life & leisure. We believe in truth in our reporting, and keeping the reader informed and empowered.
 
 Our news stories are straight news: what happened, why it matters, and where the facts come from. Key facts are confirmed with at least two independent news outlets or official records, stories are written in our own words, and each news story ends with links to its sources. Commentary is labeled Opinion and kept in its own section. AI-generated images are labeled "AI-generated illustration".
 
