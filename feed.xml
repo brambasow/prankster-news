@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Tue, 29 Dec 2026 08:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 07:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Final Eight Showdown: Matchups, Odds, and Storylines for the 2026–27 CFP Quarterfinals</title>
+      <link>https://pointnorthnews.com/stories/sports-cfp-final-eight-showdown-quarterfinals</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/sports-cfp-final-eight-showdown-quarterfinals</guid>
+      <pubDate>Wed, 30 Dec 2026 07:00:00 -0500</pubDate>
+      <description>From a Heisman-caliber shootout in the desert to a rain-soaked Rose Bowl clash, here is everything to know ahead of Wednesday night and New Year’s Day.</description>
+      <enclosure url="https://pointnorthnews.com/rose-bowl-pasadena-aerial-og.jpg" length="227257" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/rose-bowl-pasadena-aerial-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Alex Pretti, an American Hero to Be Remembered</title>
       <link>https://pointnorthnews.com/stories/opinion-alex-pretti-tribute</link>
@@ -267,15 +276,6 @@
       <description>The New York Democrat said Tuesday she will seek the seat Chuck Schumer is giving up, forgoing a presidential run. Her formal launch comes in the new year.</description>
       <enclosure url="https://pointnorthnews.com/ocasio-cortez-official-portrait-og.jpg" length="159591" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/ocasio-cortez-official-portrait-og.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>NFL Week 14 Matchups</title>
-      <link>https://pointnorthnews.com/stories/sports-nfl-week14</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/sports-nfl-week14</guid>
-      <pubDate>Tue, 08 Dec 2026 17:20:00 -0500</pubDate>
-      <description>Shedeur Sanders and the Browns host the Falcons, the Bengals host the Chiefs, and the Vikings visit the Patriots on Thursday night to open Week 14.</description>
-      <enclosure url="https://pointnorthnews.com/nfl-week14.jpg" length="170067" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/nfl-week14.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
