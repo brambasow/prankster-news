@@ -1,0 +1,27 @@
+name: Decode Final Eight Showdown story images
+on:
+  push:
+    branches: ['story/sports-cfp-final-eight-showdown-quarterfinals']
+    paths: ['**/*.b64']
+permissions:
+  contents: write
+jobs:
+  decode:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Decode photos, check sha256, remove b64 files and this workflow
+        run: |
+          set -euo pipefail
+          [ -f rose-bowl-pasadena-aerial.jpg.b64 ] || { echo "no b64; nothing to do"; exit 0; }
+          base64 -d rose-bowl-pasadena-aerial.jpg.b64 > rose-bowl-pasadena-aerial.jpg
+          base64 -d rose-bowl-pasadena-aerial-og.jpg.b64 > rose-bowl-pasadena-aerial-og.jpg
+          echo "f0660821133a5a46681f66fefc050d6cc4cbe81feffecd1302c4ff2fb69daf40  rose-bowl-pasadena-aerial.jpg" | sha256sum -c -
+          echo "44d6674ff042e6c0c1c7bce276c5407b11727f8db8f328268e2f60cdc78ab4cd  rose-bowl-pasadena-aerial-og.jpg" | sha256sum -c -
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f rose-bowl-pasadena-aerial.jpg.b64 rose-bowl-pasadena-aerial-og.jpg.b64
+          git rm -q -f .github/workflows/decode-final-eight-images.yml
+          git add rose-bowl-pasadena-aerial.jpg rose-bowl-pasadena-aerial-og.jpg
+          git commit -m "Add Final Eight Showdown story photo and share image"
+          git push
