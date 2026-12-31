@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Wed, 30 Dec 2026 07:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 07:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Orange and Brown, Bound for Pasadena: A Tribute to BGSU's Falcon Marching Band</title>
+      <link>https://pointnorthnews.com/stories/leisure-falcon-marching-band-rose-parade</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/leisure-falcon-marching-band-rose-parade</guid>
+      <pubDate>Fri, 01 Jan 2027 07:00:00 -0500</pubDate>
+      <description>Founded in 1923 with about 20 performers, Bowling Green State University's band will make its Rose Parade debut on Saturday, Jan. 2, 2027. BGSU says its 600 members make it the largest college marching band in the country.</description>
+      <enclosure url="https://pointnorthnews.com/falcon-marching-band-2019-og.jpg" length="241033" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/falcon-marching-band-2019-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Final Eight Showdown: Matchups, Odds, and Storylines for the 2026–27 CFP Quarterfinals</title>
       <link>https://pointnorthnews.com/stories/sports-cfp-final-eight-showdown-quarterfinals</link>
@@ -267,15 +276,6 @@
       <description>Americans aren’t sicker than people in other rich countries. We pay far more for the same brand-name drugs, including cancer medicines.</description>
       <enclosure url="https://pointnorthnews.com/paying-more-column.jpg" length="135500" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/paying-more-column.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Ocasio-Cortez Says She Will Run for Schumer’s Senate Seat in 2028</title>
-      <link>https://pointnorthnews.com/stories/politics-ocasio-cortez-senate-2028</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/politics-ocasio-cortez-senate-2028</guid>
-      <pubDate>Tue, 08 Dec 2026 18:40:00 -0500</pubDate>
-      <description>The New York Democrat said Tuesday she will seek the seat Chuck Schumer is giving up, forgoing a presidential run. Her formal launch comes in the new year.</description>
-      <enclosure url="https://pointnorthnews.com/ocasio-cortez-official-portrait-og.jpg" length="159591" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/ocasio-cortez-official-portrait-og.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>
