@@ -501,6 +501,8 @@ img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;backgro
 .lx-strip img[src$="denver-broncos-logo.jpg"],
 .lx-front .lx-lead img[src$="denver-broncos-logo.jpg"]{object-fit:contain;object-position:center;background:#fff;box-shadow:inset 0 0 0 1px #e3e3e3;outline:1px solid #e3e3e3;outline-offset:-1px}
 .featured > img[src$="denver-broncos-logo.jpg"]{height:auto;object-fit:contain;object-position:center;background:#fff;border-bottom:1px solid #e3e3e3}
+/* Homepage lead slot is taller than 16:9 on wide screens; show the Falcon band photo whole. */
+.lx-front .lx-lead img[src$="falcon-marching-band-2019.jpg"]{object-fit:contain;object-position:center;background:#f3f3f3}
 .lx-video-lead .lx-lead-video{display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0;padding:24px;background:#f3f3f3;border-radius:2px;min-width:0;text-align:center}
 .lx-video-lead .lx-lead-video-player{width:100%;max-width:270px;margin:0 auto}
 .lx-video-lead .lx-lead-video iframe{display:block;width:100%;height:auto;aspect-ratio:9/16;border:0;border-radius:2px;margin:0 auto;background:#111}
