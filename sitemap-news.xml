@@ -2,6 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://pointnorthnews.com/stories/opinion-trump-constitutional-rule-of-law</loc>
+    <news:news>
+      <news:publication>
+        <news:name>Point North News</news:name>
+        <news:language>en</news:language>
+      </news:publication>
+      <news:publication_date>2027-01-02T08:00:00-05:00</news:publication_date>
+      <news:title>Donald Trump's Disregard for the Constitutional Rule of Law Is a Danger to This Country and the American Public</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://pointnorthnews.com/stories/leisure-falcon-marching-band-rose-parade</loc>
     <news:news>
       <news:publication>
@@ -10,17 +21,6 @@
       </news:publication>
       <news:publication_date>2027-01-01T07:00:00-05:00</news:publication_date>
       <news:title>Orange and Brown, Bound for Pasadena: BGSU's Falcon Marching Band Heads to the Rose Parade</news:title>
-    </news:news>
-  </url>
-  <url>
-    <loc>https://pointnorthnews.com/stories/sports-cfp-final-eight-showdown-quarterfinals</loc>
-    <news:news>
-      <news:publication>
-        <news:name>Point North News</news:name>
-        <news:language>en</news:language>
-      </news:publication>
-      <news:publication_date>2026-12-30T07:00:00-05:00</news:publication_date>
-      <news:title>Final Eight Showdown: Matchups, Odds, and Storylines for the 2026–27 CFP Quarterfinals</news:title>
     </news:news>
   </url>
 </urlset>

@@ -514,3 +514,6 @@ img[src$="france-turmoil.jpg"]{object-fit:contain;object-position:center;backgro
   .lx-video-lead .lx-lead-video-player{max-width:240px}
 }
 /* End Broncos disputed fumble logo and Sports lead YouTube embed. */
+
+/* Fill the frame with the Oval Office photo while keeping the president whole. */
+.featured > img[src$="trump-oval-office-signing-2025.jpg"]{height:auto}
