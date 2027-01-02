@@ -5,8 +5,17 @@
     <link>https://pointnorthnews.com/</link>
     <description>Point North News covers world, U.S., politics, business, technology, sports, life and leisure, and opinion.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 01 Jan 2027 07:00:00 -0500</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 08:00:00 -0500</lastBuildDate>
     <atom:link href="https://pointnorthnews.com/feed.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Donald Trump's Disregard for the Constitutional Rule of Law Is a Danger to This Country and the American Public</title>
+      <link>https://pointnorthnews.com/stories/opinion-trump-constitutional-rule-of-law</link>
+      <guid isPermaLink="true">https://pointnorthnews.com/stories/opinion-trump-constitutional-rule-of-law</guid>
+      <pubDate>Sat, 02 Jan 2027 08:00:00 -0500</pubDate>
+      <description>Trump took the country into three wars in 2026 without Congress's approval. His disregard for the constitutional rule of law puts Americans at risk.</description>
+      <enclosure url="https://pointnorthnews.com/trump-oval-office-signing-2025-og.jpg" length="176897" type="image/jpeg"/>
+      <media:content url="https://pointnorthnews.com/trump-oval-office-signing-2025-og.jpg" medium="image" type="image/jpeg"/>
+    </item>
     <item>
       <title>Orange and Brown, Bound for Pasadena: BGSU's Falcon Marching Band Heads to the Rose Parade</title>
       <link>https://pointnorthnews.com/stories/leisure-falcon-marching-band-rose-parade</link>
@@ -267,15 +276,6 @@
       <description>Democratic socialism is gaining ground in the U.S. Here is why, and how Finland and Denmark pay for universal services with high taxes.</description>
       <enclosure url="https://pointnorthnews.com/democratic-socialism-explainer.jpg" length="163265" type="image/jpeg"/>
       <media:content url="https://pointnorthnews.com/democratic-socialism-explainer.jpg" medium="image" type="image/jpeg"/>
-    </item>
-    <item>
-      <title>Americans Aren’t Sicker. We’re Just Paying More.</title>
-      <link>https://pointnorthnews.com/stories/us-paying-more-for-medicine</link>
-      <guid isPermaLink="true">https://pointnorthnews.com/stories/us-paying-more-for-medicine</guid>
-      <pubDate>Wed, 09 Dec 2026 07:00:00 -0500</pubDate>
-      <description>Americans aren’t sicker than people in other rich countries. We pay far more for the same brand-name drugs, including cancer medicines.</description>
-      <enclosure url="https://pointnorthnews.com/paying-more-column.jpg" length="135500" type="image/jpeg"/>
-      <media:content url="https://pointnorthnews.com/paying-more-column.jpg" medium="image" type="image/jpeg"/>
     </item>
   </channel>
 </rss>

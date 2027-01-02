@@ -1,0 +1,64 @@
+name: Add constitutional rule of law story images
+on:
+  push:
+    branches: ['cursor/trump-constitutional-rule-of-law']
+    paths: ['.github/workflows/add-constitutional-rule-of-law-images.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  add-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download verified public-domain photo and create story images
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet Pillow==13.0.0
+          python3 - <<'PY'
+          from PIL import Image
+          import hashlib, os, re, urllib.request
+          from pathlib import Path
+          
+          title = 'File:President Donald Trump signs Executive Orders in the Oval Office (54476066970).jpg'
+          import json, urllib.parse
+          headers = {'User-Agent': 'PointNorthNews/1.0 (https://pointnorthnews.com)'}
+          def get(url):
+              last = None
+              import time
+              for attempt in range(4):
+                  try:
+                      with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=60) as r:
+                          return r.read()
+                  except Exception as e:
+                      last = e
+                      time.sleep(3)
+              raise last
+          
+          query = urllib.parse.urlencode(dict(action='query', format='json', titles=title, prop='imageinfo', iiprop='sha1'))
+          info = json.loads(get('https://commons.wikimedia.org/w/api.php?' + query))
+          original = next(iter(info['query']['pages'].values()))['imageinfo'][0]
+          assert original['sha1'] == 'ac2e04597cd672173f9a5329b62641c7b3d87281'
+          Path('/tmp/oval.jpg').write_bytes(get('https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/President_Donald_Trump_signs_Executive_Orders_in_the_Oval_Office_%2854476066970%29.jpg/1280px-President_Donald_Trump_signs_Executive_Orders_in_the_Oval_Office_%2854476066970%29.jpg'))
+          im = Image.open('/tmp/oval.jpg').convert('RGB')
+          assert im.size == (1280, 853)
+          assert hashlib.sha256(im.tobytes()).hexdigest() == 'e0ef457079306b3678d3c4ec303bc8fa0bb4a2899e93361f4a07f04c8f471e2e', 'Wikimedia thumbnail pixels differ'
+          crop = im.crop((0, 0, 1280, 720))
+          crop.save('trump-oval-office-signing-2025.jpg', 'JPEG', quality=89, optimize=True, progressive=True)
+          crop.resize((1200, 630), Image.Resampling.LANCZOS).save('trump-oval-office-signing-2025-og.jpg', 'JPEG', quality=89, optimize=True, progressive=True)
+          for p in ['trump-oval-office-signing-2025.jpg', 'trump-oval-office-signing-2025-og.jpg']:
+              assert os.path.getsize(p) < 250000
+              print(p, os.path.getsize(p), hashlib.sha256(Path(p).read_bytes()).hexdigest())
+          feed = Path('feed.xml')
+          text = feed.read_text()
+          size = os.path.getsize('trump-oval-office-signing-2025-og.jpg')
+          text, n = re.subn(r'(<enclosure url="https://pointnorthnews.com/trump-oval-office-signing-2025-og.jpg" length=")\d+(")', lambda m: m.group(1) + str(size) + m.group(2), text)
+          assert n == 1
+          feed.write_text(text)
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q -f .github/workflows/add-constitutional-rule-of-law-images.yml
+          git add trump-oval-office-signing-2025.jpg trump-oval-office-signing-2025-og.jpg feed.xml
+          git commit -m "Add constitutional rule of law story photo and share image"
+          git push
